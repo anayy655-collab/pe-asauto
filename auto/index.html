@@ -3,105 +3,166 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aplicar melhorias — Auto Parts</title>
+<title>Auto Parts Distribuidora — Peças Novas Hyundai e Kia</title>
+<meta name="description" content="Peças novas Hyundai e Kia com garantia informada, nota fiscal e envio para todo o Brasil. Faça sua cotação pelo WhatsApp: (11) 95158-2671.">
+<meta property="og:title" content="Auto Parts Distribuidora — Peças Novas Hyundai e Kia">
+<meta property="og:description" content="Consulte disponibilidade pelo WhatsApp.">
+<meta property="og:image" content="https://files.manuscdn.com/search-media/310519663919726407/5Ev1VUtH6ZhF9jkrxCNFiT/LbTrWkkMVyw5R5PLP3tV34.jpg">
+<meta name="theme-color" content="#071A3F">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoPartsStore","name":"Auto Parts Distribuidora","telephone":"+55-11-95158-2671","openingHours":"Mo-Sa 08:00-18:00","areaServed":"BR"}</script>
 <style>
-:root{--bg:#fff;--fg:#0F172A}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0F172A;--fg:#F1F5F9}}
-body{font:16px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--fg);max-width:1140px;margin:24px auto;padding:0 20px}
+:root{--navy:#071A3F;--blue:#00287A;--wa:#12823F;--bg:#fff;--soft:#F5F7FB;--ink:#0F172A;--muted:#55627A;--line:#DFE5EF;--link:#00287A}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0B1222;--soft:#111A2E;--ink:#F1F5F9;--muted:#A8B4CA;--line:#26324D;--link:#8DB8FF}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:16px/1.6 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3,.logo,.btn{font-family:Manrope,system-ui,sans-serif;line-height:1.2}
+a{color:inherit;text-decoration:none}
+.w{width:min(1100px,100% - 32px);margin:auto}
+.btn{display:inline-block;background:var(--wa);color:#fff;border:0;border-radius:12px;padding:14px 22px;font-weight:800;font-size:16px;text-align:center;cursor:pointer}
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800}
+.logo i{font-style:normal;background:var(--blue);color:#fff;border-radius:10px;padding:8px 10px}
+nav{display:flex;gap:26px;font-weight:600;font-size:14px}
+header .btn{padding:10px 16px;font-size:14px}
+.hero{background:var(--navy);color:#fff;padding:56px 0}
+.hero .w,.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:center}
+h1{font-size:clamp(32px,4.5vw,50px)}
+.hero p{color:#C3D2EE;margin:18px 0 24px}
+form{background:var(--bg);color:var(--ink);border-radius:18px;padding:26px;display:grid;gap:12px;box-shadow:0 30px 60px #0006}
+label{font-size:13px;font-weight:600;display:grid;gap:5px}
+input,select{font:inherit;width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+small{color:var(--muted);text-align:center}
+section.s{padding:64px 0}
+.alt{background:var(--soft)}
+h2{font-size:clamp(25px,3vw,34px);margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--bg);color:var(--ink);font:inherit;text-align:left}
+.card p{color:var(--muted);font-size:14.5px;margin-top:8px}
+button.card{cursor:pointer}
+button.card:hover,.chip:hover{border-color:var(--link)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;font:600 14px Inter,sans-serif;cursor:pointer}
+.banner{border-radius:14px;width:100%;height:260px;object-fit:cover;margin-top:36px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:600;cursor:pointer}
+details p{color:var(--muted);margin-top:8px}
+.final{background:var(--blue);color:#fff;text-align:center;padding:56px 0}
+.final h2{margin-bottom:20px}
+footer{background:var(--navy);color:#A9BCE0;font-size:14px;padding:36px 0 100px}
+.bar{display:none}
+@media(max-width:760px){nav,header .btn{display:none}.hero{padding:32px 0}.bar{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:10}}
 </style>
 </head>
 <body>
-<h1>Aplicar melhorias ao site</h1>
-<p>Selecione o arquivo HTML atual do site. Veja a prévia e baixe a cópia melhorada; o original não muda.</p>
-<input type="file" id="f" accept=".html,.htm">
-<p id="out" role="status"></p>
-<p><a id="dl" download="index-melhorado.html" hidden style="color:inherit;font-weight:700">Baixar o site melhorado</a></p>
-<iframe id="pv" title="Prévia do site" sandbox="allow-scripts" hidden style="width:100%;height:80vh;border:1px solid #94A3B8;border-radius:8px;background:#fff"></iframe>
+<header><div class="w">
+  <a class="logo" href="#"><i>AP</i> Auto Parts Distribuidora</a>
+  <nav><a href="#pecas">Peças</a><a href="#como">Como funciona</a><a href="#avaliacoes">Avaliações</a><a href="#duvidas">Dúvidas</a></nav>
+  <a class="btn" data-wa="topo">Cotar no WhatsApp</a>
+</div></header>
+
+<section class="hero"><div class="w">
+  <div>
+    <h1>Peças novas para seu Hyundai ou Kia, com garantia e nota fiscal</h1>
+    <p>Informe o carro e a peça. Confirmamos disponibilidade, código, garantia e envio para todo o Brasil antes de você fechar.</p>
+    <a class="btn" data-wa="inicio">Cotar no WhatsApp</a>
+    <p id="status">Seg a sáb, das 8h às 18h</p>
+    <p>★★★★★ 5,0 · mais de 5.000 clientes atendidos</p>
+  </div>
+  <form id="cotacao">
+    <h2 style="margin:0;font-size:22px">Cotação rápida</h2>
+    <div class="row">
+      <label>Marca<select id="marca"><option>Hyundai</option><option>Kia</option></select></label>
+      <label>Ano<input id="ano" required inputmode="numeric" pattern="(199[5-9]|20[0-2][0-9])" maxlength="4" placeholder="2020" title="Ano com 4 dígitos, a partir de 1995"></label>
+    </div>
+    <label>Modelo<input id="modelo" required placeholder="HB20, Creta, Sportage..."></label>
+    <label>Peça<input id="peca" required placeholder="Farol, alternador, amortecedor..."></label>
+    <label>Cidade ou observações (opcional)<input id="obs" placeholder="Lado esquerdo, chassi, Campinas/SP"></label>
+    <button class="btn">Enviar cotação pelo WhatsApp</button>
+    <small>Sem compromisso · (11) 95158-2671</small>
+  </form>
+</div></section>
+
+<section class="s" id="pecas"><div class="w">
+  <h2>Que peça você procura?</h2>
+  <div class="grid">
+    <button class="card" data-part="motor e câmbio"><h3>Motor e câmbio</h3><p>Componentes de motor, câmbio, embreagem e transmissão.</p></button>
+    <button class="card" data-part="lataria"><h3>Lataria e exterior</h3><p>Para-choques, faróis, lanternas, portas, capô e retrovisores.</p></button>
+    <button class="card" data-part="suspensão e freios"><h3>Suspensão e freios</h3><p>Amortecedores, bandejas, pivôs, discos e pastilhas.</p></button>
+    <button class="card" data-part="elétrica"><h3>Elétrica e acessórios</h3><p>Motor de partida, alternador, baterias, sensores e módulos.</p></button>
+  </div>
+  <div class="chips">
+    <button class="chip">HB20</button><button class="chip">Creta</button><button class="chip">Tucson</button><button class="chip">i30</button><button class="chip">Santa Fe</button><button class="chip" data-kia>Sportage</button><button class="chip" data-kia>Cerato</button><button class="chip" data-kia>Sorento</button>
+  </div>
+  <img class="banner" loading="lazy" alt="SUV Hyundai azul em estrada" src="https://files.manuscdn.com/search-media/310519663919726407/5Ev1VUtH6ZhF9jkrxCNFiT/LbTrWkkMVyw5R5PLP3tV34.jpg">
+</div></section>
+
+<section class="s alt" id="como"><div class="w">
+  <h2>Como funciona</h2>
+  <div class="grid">
+    <div class="card"><h3>1. Envie o carro e a peça</h3><p>Pelo formulário ou direto no WhatsApp.</p></div>
+    <div class="card"><h3>2. Receba código e condições</h3><p>Disponibilidade, valor, garantia e envio explicados antes.</p></div>
+    <div class="card"><h3>3. Aprove e receba</h3><p>Pagamento só depois da sua aprovação, com nota fiscal.</p></div>
+  </div>
+</div></section>
+
+<section class="s" id="avaliacoes"><div class="w">
+  <h2>Quem comprou, aprovou</h2>
+  <div class="grid">
+    <div class="card">★★★★★<p>"Consultei uma peça nova para meu HB20 e recebi todas as informações para avaliar antes de comprar. Atendimento objetivo."</p><p><b>Ricardo S.</b> · São Paulo, SP</p></div>
+    <div class="card">★★★★★<p>"Comprei farol novo para o Creta com preço justo. Peça chegou rápido e bem embalada. Empresa séria e confiável!"</p><p><b>Luciana P.</b> · Suzano, SP</p></div>
+    <div class="card">★★★★★<p>"Atendimento rápido e peça original Hyundai. Saí com nota fiscal e garantia do fabricante."</p><p><b>João B.</b> · Ribeirão Preto, SP</p></div>
+  </div>
+</div></section>
+
+<section class="s alt" id="duvidas"><div class="w">
+  <h2>Perguntas frequentes</h2>
+  <details><summary>Preciso saber o código da peça?</summary><p>Não. Com marca, modelo e ano localizamos a peça. Foto, placa ou chassi ajudam a confirmar mais rápido.</p></details>
+  <details><summary>Vocês enviam para todo o Brasil?</summary><p>Sim. Transportadora, prazo e custo são combinados antes do fechamento.</p></details>
+  <details><summary>A peça tem garantia e nota fiscal?</summary><p>As condições de garantia são informadas antes da compra e a NF-e é emitida na venda.</p></details>
+  <details><summary>Quais modelos vocês atendem?</summary><p>HB20, Creta, Tucson, i30, Santa Fe, Azera, Sportage, Cerato, Picanto, Sorento e outros Hyundai e Kia.</p></details>
+</div></section>
+
+<section class="final"><div class="w">
+  <h2>Precisa de uma peça para seu Hyundai ou Kia?</h2>
+  <a class="btn" data-wa="final">Cotar no WhatsApp</a>
+</div></section>
+
+<footer><div class="w">
+  <p><b>Auto Parts Distribuidora</b> · (11) 95158-2671 · Seg a sáb, 8h às 18h</p>
+  <p>© 2026. Hyundai e Kia são marcas de seus respectivos proprietários.</p>
+</div></footer>
+
+<a class="btn bar" data-wa="barra-movel">Cotar no WhatsApp</a>
+
 <script>
-var msg = encodeURIComponent("Olá! Quero cotar uma peça.\nMarca e modelo: \nAno: \nPeça: ");
-var css = `
-/* Revisão v7: contraste, hierarquia e mobile */
-:root{--wa:#12823F;--wa-dark:#0D6431}
-.form-note,.field label .opt,.quick-parts>span{color:#64748B}
-.brand-banner{margin-bottom:74px}
-.mobile-cta.show a{animation-iteration-count:3}
-@media(min-width:901px){.hero-cta a[href="#cotacao"]{display:none}}
-@media(max-width:768px){.floating-wa{display:none}.hero-grid{padding:30px 0 44px;gap:28px}.hero p.lead{margin:14px 0 18px}.hero-proof{margin-top:18px;padding-top:16px}}
-@media(max-width:560px){.hero-cta .btn{width:100%}.brand-banner{margin-bottom:54px}}
-</style>`;
-
-var visual = `
-/* Visual v8 */
-.hero{background:var(--navy);border:0}
-.hero::before,.form-card::before,.final-band::before,.section-head .kicker{display:none}
-.hero h1,.hero-proof b{color:#fff}
-.hero h1 span{color:#8DB8FF}
-.hero p.lead,.hero-proof{color:#C3D2EE}
-.hero-proof{border-color:rgba(255,255,255,.14)}
-.eyebrow{background:rgba(255,255,255,.08);color:#CFE0FF;text-transform:none;letter-spacing:0;font-size:14px}
-.hero .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
-.form-card{border:0;box-shadow:0 30px 60px rgba(0,0,0,.35)}
-.btn,.pill,.field input,.field textarea{border-radius:12px}
-.cat-card,.step,.testi,.models-box,.brand-banner,.final-band{border-radius:14px}
-.cat-icon,.step .num{background:var(--blue);color:#fff}
-.cat-card:hover{transform:none}
-.trust-bar{border-bottom:1px solid var(--line)}
-.section-head h2{letter-spacing:-.025em}
-.reveal{opacity:1;transform:none}
-</style>`;
-
-var rules = [
- ["estilos", "</style>", css],
- ["topo mais enxuto", /<div class="hero-points">[\s\S]*?<\/div>/, ""],
- ["status duplicado", '<p class="cta-micro" id="ctaStatus"><span class="dot"></span>Online agora · resposta em minutos</p>', ""],
- ["script do status", 'var el = document.getElementById("ctaStatus");', 'var el = document.getElementById("formStatus");'],
- ["texto do status", "Online agora · resposta em minutos", "Atendimento aberto agora"],
- ["botão do topo", /Consultar peça no WhatsApp/g, "Cotar no WhatsApp"],
- ["botão do formulário", "Receber cotação no WhatsApp", "Enviar cotação pelo WhatsApp"],
- ["botão final", "Falar no WhatsApp agora", "Cotar no WhatsApp"],
- ["botão móvel", "Cotar peça no WhatsApp<small>", "Cotar no WhatsApp<small>"],
- ["mensagem pronta", /(https:\/\/wa\.me\/5511951582671\?text=)[^"]*(" target="_blank" rel="noopener" data-cta="(?!faq))/g, "$1" + msg + "$2"],
- ["nota fiscal", /a NF-e é informada na venda/g, "a nota fiscal (NF-e) é emitida na venda"],
- ["envio", /Sim, o envio é sob consulta\. /g, "Sim. "],
- ["texto das categorias", "Toque em uma categoria para preencher a cotação. Depois é só informar modelo e ano.", "Toque em uma categoria e informe modelo, ano e a peça."],
- ["categoria não preenche peça genérica", 'pecaInput.value = card.getAttribute("data-part");', 'pecaInput.placeholder = "Qual peça de " + card.getAttribute("data-part").toLowerCase() + "?";'],
- ["aviso da categoria", "Categoria selecionada — agora informe modelo e ano.", "Informe modelo, ano e a peça que você precisa."],
- ["campo de observações", "Detalhes ou cidade para envio", "Cidade ou observações"],
- ["exemplo do campo", "Ex: lado esquerdo · envio para Campinas/SP", "Ex: lado esquerdo, chassi, Campinas/SP"],
- ["bloqueio de pop-up", 'window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");', 'var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);\n    var w = window.open(url, "_blank");\n    if(w){ w.opener = null; } else { location.href = url; }'],
- ["barra fixa 1", "var visibleCount = 0;", "var visible = new Set();"],
- ["barra fixa 2", "visibleCount += en.isIntersecting ? 1 : -1;", 'visible[en.isIntersecting ? "add" : "delete"](en.target);'],
- ["barra fixa 3", "visibleCount = Math.max(0, visibleCount);", ""],
- ["barra fixa 4", "hideBar = visibleCount > 0;", "hideBar = visible.size > 0;"]
-];
-
-document.getElementById("f").onchange = function(){
-  var file = this.files[0];
-  if(!file) return;
-  file.text().then(function(t){
-    var out = document.getElementById("out");
-    if(t.indexOf("Visual v8") > -1){ out.textContent = "Este arquivo já recebeu as melhorias."; return; }
-    var jaV7 = t.indexOf("Revisão v7") > -1;
-    t = t.replace(/\r\n/g, "\n");
-    var falhas = [];
-    (jaV7 ? [] : rules).forEach(function(r){
-      var before = t;
-      t = typeof r[1] === "string" ? t.split(r[1]).join(r[2]) : t.replace(r[1], r[2]);
-      if(t === before) falhas.push(r[0]);
-    });
-    /* banner passa para depois das categorias */
-    var banner = t.match(/<!-- Brand banner -->[\s\S]*?(?=<!-- Categories -->)/);
-    if(jaV7){ /* banner já movido */ }
-    else if(banner && t.indexOf("<!-- How it works -->") > -1){
-      t = t.replace(banner[0], "").replace("<!-- How it works -->", function(m){ return banner[0] + m; });
-    } else { falhas.push("posição do banner"); }
-    if(t.indexOf("</style>") > -1){ t = t.replace("</style>", function(){ return visual; }); } else { falhas.push("visual"); }
-    var dl = document.getElementById("dl"), pv = document.getElementById("pv");
-    dl.href = URL.createObjectURL(new Blob([t], {type:"text/html"}));
-    dl.hidden = false; pv.hidden = false; pv.srcdoc = t;
-    out.textContent = falhas.length ? "Atenção: estes ajustes não encaixaram: " + falhas.join(", ") + "." : "Pronto. Confira a prévia abaixo.";
-  });
+var $=function(id){return document.getElementById(id)};
+var base="https://wa.me/5511951582671?text=";
+function track(e,l){(window.dataLayer=window.dataLayer||[]).push({event:e,cta:l})}
+document.querySelectorAll("[data-wa]").forEach(function(a){
+  a.href=base+encodeURIComponent("Olá! Quero cotar uma peça.\nMarca e modelo: \nAno: \nPeça: ");
+  a.target="_blank";a.rel="noopener";
+  a.onclick=function(){track("whatsapp_click",a.dataset.wa)};
+});
+document.querySelectorAll("[data-part]").forEach(function(b){
+  b.onclick=function(){$("peca").placeholder="Qual peça de "+b.dataset.part+"?";$("cotacao").scrollIntoView();$("modelo").focus({preventScroll:true})};
+});
+document.querySelectorAll(".chip").forEach(function(c){
+  c.onclick=function(){$("marca").value=c.hasAttribute("data-kia")?"Kia":"Hyundai";$("modelo").value=c.textContent;$("cotacao").scrollIntoView();$("ano").focus({preventScroll:true})};
+});
+$("cotacao").onsubmit=function(e){
+  e.preventDefault();
+  var m="Olá, quero consultar uma peça.\n• Marca: "+$("marca").value+"\n• Modelo: "+$("modelo").value+"\n• Ano: "+$("ano").value+"\n• Peça: "+$("peca").value+($("obs").value?"\n• Detalhes: "+$("obs").value:"");
+  var url=base+encodeURIComponent(m);
+  track("form_submit",$("marca").value);
+  var w=window.open(url,"_blank");
+  if(w){w.opener=null}else{location.href=url}
 };
+var d=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Sao_Paulo"}));
+$("status").textContent=d.getDay()>0&&d.getHours()>=8&&d.getHours()<18?"Atendimento aberto agora":"Fora do horário: envie sua cotação e respondemos na abertura (seg a sáb, 8h às 18h)";
 </script>
 </body>
 </html>

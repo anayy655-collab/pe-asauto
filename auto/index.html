@@ -76,6 +76,36 @@
 .inline-link{display:inline-flex;align-items:center;gap:6px;border-bottom:1px solid rgba(0,127,163,.3);padding-bottom:3px}
 .floating-whatsapp{padding-left:19px;padding-right:19px}
 
+/* Linguagem de loja de autopeças: oficina, estoque e aplicação */
+.hero-section{background:linear-gradient(116deg,#07131f 0%,#0b2035 58%,#073b5a 100%);color:#fff}
+.hero-section:before{background-image:linear-gradient(135deg,rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(45deg,rgba(0,170,210,.05) 1px,transparent 1px);background-size:34px 34px,68px 68px;opacity:.8;mask-image:linear-gradient(90deg,#000,transparent 92%)}
+.hero-glow-one{background:radial-gradient(circle,rgba(0,170,210,.24),transparent 68%)}
+.hero-glow-two{background:radial-gradient(circle,rgba(242,140,40,.18),transparent 65%)}
+.hero h1{color:#fff}
+.hero-lead{color:#c4d2df}
+.hero-proof{color:#b7c7d6}
+.hero-section .eyebrow{color:#7ddcf1}
+.hero-section .eyebrow span{background:#f28c28}
+.hero-section .brand-highlight{color:#7ddcf1!important;border-bottom-color:#f28c28}
+.hero-proof strong{color:#fff!important}
+.button-ghost{color:#fff;border-color:rgba(255,255,255,.28)}
+.button-ghost:hover{border-color:#f28c28;color:#f8b264}
+.quote-card{border-top-color:#f28c28;box-shadow:0 25px 75px rgba(0,0,0,.28)}
+.card-kicker{color:#006b8f}
+.quote-benefit{border-left:3px solid #f28c28}
+.catalog-section{background:#fbfcfd}
+.catalog-card{border-top-width:4px;background:linear-gradient(145deg,#fff 0%,#f7fafc 100%)}
+.category-label{font-family:monospace;letter-spacing:.14em}
+.category-icon{border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,44,95,.05)}
+.stat-card{border-radius:10px}
+.models-section{background:linear-gradient(120deg,#07131f,#0b2942)}
+.models-section:after{background:radial-gradient(circle,rgba(242,140,40,.18),transparent 68%)}
+.model-chip{border-radius:9px}
+.cta-section{background:linear-gradient(135deg,#eaf5fb 0%,#f8f5ed 100%)}
+.cta-section .eyebrow span{background:#f28c28}
+.floating-whatsapp{background:#00aad2;border-bottom:3px solid #f28c28}
+@media(max-width:760px){.hero-section{background:linear-gradient(150deg,#07131f,#0b2942)}}
+
   </style>
 </head>
 <body>
@@ -115,7 +145,7 @@
       <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span></span> Peças originais e compatíveis Hyundai</p>
+          <p class="eyebrow"><span></span> Autopeças Hyundai • originais e compatíveis</p>
           <h1 id="hero-title">Peças para o seu <span class="brand-highlight">Hyundai.</span></h1>
           <p class="hero-lead">Informe o modelo, o ano e a peça que procura. Nossa equipe confere a aplicação e envia seu orçamento diretamente pelo WhatsApp.</p>
           <div class="hero-actions">
@@ -126,7 +156,7 @@
         </div>
 
         <div class="quote-card" id="consulta">
-          <div class="card-kicker"><span class="live-dot"></span> Resposta rápida pelo WhatsApp</div>
+          <div class="card-kicker"><span class="live-dot"></span> Orçamento de autopeças pelo WhatsApp</div>
           <h2>Busque sua peça</h2>
           <p>Quanto mais detalhes você enviar, mais rápido encontramos a aplicação correta.</p>
           <div class="quote-benefit"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Consulta direta com nossa equipe de peças Hyundai</span></div>

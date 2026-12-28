@@ -101,6 +101,15 @@ nav.main a:hover{color:var(--navy)}
 .field.error .err-msg{display:block}
 .form-submit{width:100%;margin-top:4px}
 .form-note{text-align:center;font-size:.8rem;color:var(--faint);margin-top:17px;padding-top:16px;border-top:1px solid var(--line);line-height:1.5}
+.trust-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:16px;font-size:.82rem;font-weight:600;color:var(--muted)}
+.trust-row span{display:inline-flex;align-items:center;gap:6px}
+.trust-row svg{width:15px;height:15px;color:var(--blue);flex-shrink:0}
+.micro-trust{font-size:.8rem;color:var(--faint);text-align:center;margin-top:8px;line-height:1.5}
+.cta-final .micro-trust{margin:8px auto 0}
+.online-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22C55E;margin-right:7px;vertical-align:1px}
+.stars-row{color:#E8A020;letter-spacing:2px;font-size:.92rem;margin-right:7px}
+.field-hint{font-size:.78rem;color:var(--faint);line-height:1.45}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @keyframes shake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
 .shake{animation:shake .4s}
 
@@ -257,13 +266,13 @@ footer a:hover{color:#fff}
         </a>
         <a class="btn-text" href="#cotacao">Pedir cotação em 30s ↓</a>
       </div>
-      <p class="hero-proof"><b>5.000+ clientes</b> atendidos · Seg a Sáb, 8h às 18h</p>
+      <p class="hero-proof"><span class="stars-row" aria-hidden="true">★★★★★</span><b>5.000+ clientes</b> atendidos · Seg a Sáb, 8h às 18h</p>
     </div>
 
     <div class="form-card" id="cotacao">
       <p class="k">Cotação rápida · sem compromisso</p>
       <h2>Receba preço e disponibilidade</h2>
-      <p class="sub">A mensagem chega pronta no nosso WhatsApp.</p>
+      <p class="sub">Informe modelo e peça. Respondemos com disponibilidade, código, garantia e envio — sem compromisso.</p>
       <form id="formCotacao" novalidate>
         <div class="segment" role="radiogroup" aria-label="Marca do veículo">
           <button type="button" class="active" data-brand="Hyundai" role="radio" aria-checked="true">Hyundai</button>
@@ -285,17 +294,29 @@ footer a:hover{color:#fff}
           <span class="err-msg">Descreva a peça em poucas palavras.</span>
         </div>
 
-        <div class="field" id="f-ano" style="margin-bottom:18px">
-          <label for="ano">Ano <small>(opcional)</small></label>
-          <input id="ano" type="text" inputmode="numeric" maxlength="4" placeholder="Ex: 2021">
-          <span class="err-msg">Confira o ano ou deixe em branco.</span>
+        <div class="row2" style="margin-bottom:2px">
+          <div class="field" id="f-ano">
+            <label for="ano">Ano <small>(opcional)</small></label>
+            <input id="ano" type="text" inputmode="numeric" maxlength="4" placeholder="Ex: 2021">
+            <span class="err-msg">Confira o ano ou deixe em branco.</span>
+          </div>
+          <div class="field">
+            <label for="cidade">Cidade/UF <small>(opcional)</small></label>
+            <input id="cidade" type="text" placeholder="Ex: São Paulo/SP" autocomplete="address-level2">
+          </div>
         </div>
+        <p class="field-hint" style="margin:0 0 16px">Não sabe o código da peça? Sem problema — confirmamos para você.</p>
 
         <button type="submit" class="btn-wa form-submit" data-track="form">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           Enviar e receber cotação
         </button>
-        <p class="form-note">NF-e na venda · Garantia informada antes · Envio todo o Brasil*</p>
+        <div class="trust-row" aria-label="Garantias">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l4 4v16H6z"/><path d="M14 2v5h5"/></svg>NF-e na venda</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4.5"/></svg>Garantia informada antes</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7z"/><circle cx="6.5" cy="18.5" r="1.8"/><circle cx="17" cy="18.5" r="1.8"/></svg>Envio todo o Brasil*</span>
+        </div>
+        <p class="form-note">Você só confirma após ver código, preço e condições por escrito.</p>
       </form>
     </div>
   </div>
@@ -309,8 +330,8 @@ footer a:hover{color:#fff}
     <p class="sec-sub">Três passos, tudo pelo WhatsApp.</p>
     <div class="steps3">
       <div class="step"><p class="n">PASSO 1</p><h3>Envie modelo e peça</h3><p>Pelo formulário acima ou direto no WhatsApp (11) 96539-7101.</p></div>
-      <div class="step"><p class="n">PASSO 2</p><h3>Receba código e condições</h3><p>Disponibilidade, preço, garantia e envio por escrito — antes de qualquer pagamento.</p></div>
-      <div class="step"><p class="n">PASSO 3</p><h3>Aprove e receba</h3><p>Fechamos pagamento, nota fiscal e o envio combinado com você.</p></div>
+      <div class="step"><p class="n">PASSO 2</p><h3>Receba código e condições</h3><p>Disponibilidade, preço, garantia e envio por escrito — antes de qualquer pagamento. Se não servir, não fechamos.</p></div>
+      <div class="step"><p class="n">PASSO 3</p><h3>Aprove e receba</h3><p>Só então fechamos pagamento, emitimos a NF-e e combinamos o envio com você.</p></div>
     </div>
   </div>
 </section>
@@ -447,7 +468,7 @@ footer a:hover{color:#fff}
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         Falar no WhatsApp agora
       </a>
-      <p class="note">Seg a Sáb · 8h às 18h · (11) 96539-7101</p>
+      <p class="note"><span class="online-dot" aria-hidden="true"></span>Seg a Sáb · 8h às 18h · (11) 96539-7101</p><p class="micro-trust">Sem compromisso · Código, garantia e envio informados antes de fechar</p>
     </div>
   </div>
 </section>
@@ -560,6 +581,7 @@ footer a:hover{color:#fff}
     if(q.get("modelo")) $("#modelo").value = q.get("modelo");
     if(q.get("peca")) $("#peca").value = q.get("peca");
     if(q.get("ano")) $("#ano").value = q.get("ano").replace(/[^0-9]/g,"").slice(0,4);
+    if(q.get("cidade")) $("#cidade").value = q.get("cidade");
   }catch(e){}
 
   var anoInput = $("#ano");
@@ -588,13 +610,15 @@ footer a:hover{color:#fff}
       if(first) first.focus();
       return;
     }
+    var cidade = $("#cidade").value.trim();
     var msg = "Olá, quero uma cotação de peça nova.\n\n" +
               "Marca: " + marca + "\n" +
               "Modelo: " + modelo + "\n" +
               (ano ? "Ano: " + ano + "\n" : "") +
+              (cidade ? "Cidade/UF: " + cidade + "\n" : "") +
               "Peça: " + peca + "\n\n" +
               "Pode me confirmar disponibilidade, código, garantia e envio?";
-    track("submit_cotacao", {marca:marca, modelo:modelo, peca:peca, ano:ano});
+    track("submit_cotacao", {marca:marca, modelo:modelo, peca:peca, ano:ano, cidade:cidade});
     window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank");
   });
 

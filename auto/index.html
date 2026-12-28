@@ -113,6 +113,16 @@ h1,h2,h3,strong,.brand,.button,.nav-cta,.model-chip,.category-label,.eyebrow,.ca
 .button,.nav-cta{letter-spacing:.005em}
 .brand-copy strong{letter-spacing:.015em}
 
+/* Conversão imediata e sinais visuais de autopeças */
+.service-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 27px}
+.service-tags span{display:inline-flex;align-items:center;gap:7px;color:#d5e2ed;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:7px 9px;font:600 10px/1 Barlow,Inter,sans-serif}
+.service-tags i{color:#f28c28;font-size:11px}
+.hero-actions .button-ghost{font-size:12px}
+.hero-actions .button-ghost i{color:#00aad2;font-size:16px}
+.quote-card:after{content:'SEM COMPLICAÇÃO';position:absolute;top:-12px;right:25px;background:#f28c28;color:#07131f;border-radius:4px;padding:5px 8px;font:800 9px/1 Barlow,Inter,sans-serif;letter-spacing:.08em}
+.quote-card{position:relative}
+@media(max-width:760px){.service-tags{gap:6px;margin-bottom:22px}.service-tags span{font-size:9px}.quote-card:after{right:18px}}
+
   </style>
 </head>
 <body>
@@ -155,15 +165,20 @@ h1,h2,h3,strong,.brand,.button,.nav-cta,.model-chip,.category-label,.eyebrow,.ca
           <p class="eyebrow"><span></span> Autopeças Hyundai • originais e compatíveis</p>
           <h1 id="hero-title">Peças para o seu <span class="brand-highlight">Hyundai.</span></h1>
           <p class="hero-lead">Informe o modelo, o ano e a peça que procura. Nossa equipe confere a aplicação e envia seu orçamento diretamente pelo WhatsApp.</p>
+          <div class="service-tags" aria-label="Diferenciais do atendimento">
+            <span><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Aplicação conferida</span>
+            <span><i class="fa-solid fa-box-open" aria-hidden="true"></i> Original ou compatível</span>
+            <span><i class="fa-solid fa-truck" aria-hidden="true"></i> Envio nacional</span>
+          </div>
           <div class="hero-actions">
             <a class="button button-primary" href="#consulta">Pedir orçamento grátis <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a class="button button-ghost" href="tel:+5511946358091"><i class="fa-solid fa-phone" aria-hidden="true"></i> (11) 94635-8091</a>
+            <a class="button button-ghost" href="https://wa.me/5511946358091?text=Olá%2C%20quero%20um%20orçamento%20de%20autopeça%20para%20meu%20Hyundai." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Abrir WhatsApp agora</a>
           </div>
           <div class="hero-proof"><span class="proof-avatars" aria-hidden="true"><b>H</b><b>+</b><b>★</b></span><span><strong>4,9/5</strong> na avaliação dos clientes</span></div>
         </div>
 
         <div class="quote-card" id="consulta">
-          <div class="card-kicker"><span class="live-dot"></span> Orçamento de autopeças pelo WhatsApp</div>
+          <div class="card-kicker"><span class="live-dot"></span> Orçamento de autopeças em poucos passos</div>
           <h2>Busque sua peça</h2>
           <p>Quanto mais detalhes você enviar, mais rápido encontramos a aplicação correta.</p>
           <div class="quote-benefit"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Consulta direta com nossa equipe de peças Hyundai</span></div>

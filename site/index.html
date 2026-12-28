@@ -296,6 +296,42 @@ button,input,select{font:inherit}
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
+/* ===== Melhorias de conversão (orçamentos no WhatsApp) ===== */
+/* Prova social no hero */
+.hero-social{display:flex;align-items:center;gap:14px;margin-top:26px;flex-wrap:wrap}
+.avatars{display:flex}
+.avatars span{width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:linear-gradient(135deg,var(--hyundai-2),var(--blue-light));color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-left:-9px}
+.avatars span:first-child{margin-left:0}
+.hero-social .hs-stars{color:#F5A623;font-size:14px;letter-spacing:2px;line-height:1}
+.hero-social .hs-text{font-size:13.5px;color:#C9D8F2;line-height:1.45}
+.hero-social .hs-text b{color:#fff}
+/* Modelos clicáveis */
+.models{margin-top:44px}
+.model-chips{display:flex;flex-wrap:wrap;gap:10px}
+.model-chip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:11px 18px;font-size:14px;font-weight:700;color:#33405C;cursor:pointer;transition:all .18s;display:inline-flex;align-items:center;gap:8px}
+.model-chip:hover{border-color:var(--hyundai);color:var(--hyundai);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.model-chip svg{width:15px;height:15px;color:var(--blue)}
+.model-chip.active{background:var(--hyundai);border-color:var(--hyundai);color:#fff}
+.model-chip.active svg{color:#8FC0FF}
+/* Campo opcional do formulário */
+.field textarea{width:100%;padding:13px 15px;border-radius:12px;border:1.5px solid var(--line);background:#F9FBFD;font-size:15px;color:var(--text);resize:vertical;min-height:44px;transition:border .18s,background .18s,box-shadow .18s;font-family:inherit}
+.field textarea:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(0,114,206,.14)}
+.form-row-2{margin-top:13px}
+.optional-tag{font-size:10px;font-weight:700;color:#8A94AA;background:var(--silver-light);border-radius:6px;padding:2px 7px;margin-left:7px;text-transform:none;letter-spacing:0;vertical-align:1px}
+/* Barra fixa mobile */
+.mobile-cta{display:none}
+.mobile-cta a{display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,#2BE071,#14A34A);color:#fff;font-weight:800;font-size:16px;padding:16px;border-radius:999px;box-shadow:0 12px 28px rgba(20,163,74,.4);width:100%}
+.mobile-cta a svg{width:21px;height:21px}
+@media(max-width:640px){
+  body{padding-bottom:86px}
+  .mobile-cta{display:block;position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:65;transform:translateY(130%);opacity:0;transition:transform .35s ease,opacity .35s ease;pointer-events:none}
+  .mobile-cta.show{transform:translateY(0);opacity:1;pointer-events:auto}
+  .floating-wa{display:none}
+  .hero-social{margin-top:22px}
+}
+/* Toast de confirmação */
+.toast{position:fixed;left:50%;top:86px;transform:translate(-50%,-12px);background:var(--navy);color:#fff;font-size:14px;font-weight:600;padding:14px 22px;border-radius:14px;box-shadow:var(--shadow);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:calc(100% - 40px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -374,6 +410,13 @@ button,input,select{font:inherit}
         <div class="trust-item"><b>Envio</b><span>Para todo o Brasil, sob consulta</span></div>
         <div class="trust-item"><b>Garantia</b><span>Informada antes da compra</span></div>
       </div>
+      <div class="hero-social">
+        <div class="avatars" aria-hidden="true"><span>RS</span><span>AC</span><span>LP</span><span>JB</span><span>+</span></div>
+        <div>
+          <div class="hs-stars">★★★★★</div>
+          <div class="hs-text"><b>5,0</b> · mais de <b>5.000 clientes</b> atendidos em todo o Brasil</div>
+        </div>
+      </div>
     </div>
 
     <div class="hero-media">
@@ -422,6 +465,12 @@ button,input,select{font:inherit}
           <input id="peca" type="text" placeholder="Ex: Motor de partida, farol, câmbio..." autocomplete="off">
         </div>
       </div>
+      <div class="form-row-2">
+        <div class="field">
+          <label for="detalhes">Detalhes ou cidade para envio <span class="optional-tag">opcional</span></label>
+          <textarea id="detalhes" rows="2" placeholder="Ex: HB20 1.0 2019, lado esquerdo · envio para Campinas/SP"></textarea>
+        </div>
+      </div>
       <div class="form-submit">
         <button type="submit" class="btn btn-wa btn-submit">
           <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -442,6 +491,30 @@ button,input,select{font:inherit}
     <span>Motor</span><span>Câmbio</span><span>Lataria</span><span>Suspensão</span><span>Elétrica</span><span>Acessórios</span><span>Freios</span><span>Direção</span><span>Arrefecimento</span><span>Transmissão</span>
   </div>
 </div>
+
+<!-- Categories -->
+<!-- Modelos atendidos -->
+<section class="models" id="modelos">
+  <div class="container">
+    <div class="section-head reveal" style="margin-bottom:22px">
+      <div class="label">Modelos atendidos</div>
+      <h2>Seu modelo está <span class="accent">aqui?</span></h2>
+      <p>Toque no seu Hyundai ou Kia para preencher a cotação na hora. Não achou o seu? Chame no WhatsApp — atendemos toda a linha.</p>
+    </div>
+    <div class="model-chips reveal" id="modelChips">
+      <button type="button" class="model-chip" data-brand="Hyundai" data-model="HB20"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>HB20</button>
+      <button type="button" class="model-chip" data-brand="Hyundai" data-model="Creta"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>Creta</button>
+      <button type="button" class="model-chip" data-brand="Hyundai" data-model="Tucson"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>Tucson</button>
+      <button type="button" class="model-chip" data-brand="Hyundai" data-model="i30"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>i30</button>
+      <button type="button" class="model-chip" data-brand="Hyundai" data-model="Santa Fe"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>Santa Fe</button>
+      <button type="button" class="model-chip" data-brand="Hyundai" data-model="Azera"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>Azera</button>
+      <button type="button" class="model-chip" data-brand="Kia" data-model="Sportage"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>Sportage</button>
+      <button type="button" class="model-chip" data-brand="Kia" data-model="Cerato"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>Cerato</button>
+      <button type="button" class="model-chip" data-brand="Kia" data-model="Picanto"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>Picanto</button>
+      <button type="button" class="model-chip" data-brand="Kia" data-model="Sorento"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>Sorento</button>
+    </div>
+  </div>
+</section>
 
 <!-- Categories -->
 <section class="section" id="categorias" style="padding-bottom:20px">
@@ -699,6 +772,17 @@ button,input,select{font:inherit}
 </footer>
 
 <!-- Floating WhatsApp -->
+<!-- Barra fixa mobile (conversão) -->
+<div class="mobile-cta" id="mobileCta">
+  <a href="https://wa.me/5511951582671?text=Ol%C3%A1%2C%20quero%20consultar%20uma%20pe%C3%A7a." target="_blank" rel="noopener">
+    <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Consultar peça no WhatsApp
+  </a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Floating WhatsApp -->
 <a class="floating-wa" href="https://wa.me/5511951582671?text=Ol%C3%A1%2C%20quero%20consultar%20uma%20pe%C3%A7a." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
   <span class="wa-icon">
     <svg fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -713,9 +797,60 @@ button,input,select{font:inherit}
 
   /* Header shadow on scroll */
   var header = document.getElementById("header");
-  function onScroll(){ header.classList.toggle("scrolled", window.scrollY > 8); }
+  var mobileCta = document.getElementById("mobileCta");
+  var formVisible = false;
+  function onScroll(){
+    header.classList.toggle("scrolled", window.scrollY > 8);
+    if(mobileCta){
+      var nearBottom = (window.innerHeight + window.scrollY) > (document.body.scrollHeight - 500);
+      mobileCta.classList.toggle("show", window.scrollY > 420 && !nearBottom && !formVisible);
+    }
+  }
   window.addEventListener("scroll", onScroll, {passive:true});
   onScroll();
+
+  /* Esconde a barra fixa enquanto o formulário está na tela */
+  var cotacaoEl = document.getElementById("cotacao");
+  if("IntersectionObserver" in window && cotacaoEl){
+    new IntersectionObserver(function(entries){
+      formVisible = entries[0].isIntersecting;
+      onScroll();
+    }, {threshold:.12}).observe(cotacaoEl);
+  }
+
+  /* Toast helper */
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(text){
+    if(!toastEl) return;
+    toastEl.textContent = text;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 3200);
+  }
+
+  /* Model chips -> prefill brand + model */
+  var modeloInput = document.getElementById("modelo");
+  function setBrand(brand){
+    selectedBrand = brand;
+    document.querySelectorAll(".pill").forEach(function(p){
+      p.classList.toggle("active", p.getAttribute("data-brand") === brand);
+    });
+  }
+  document.querySelectorAll(".model-chip").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      var brand = chip.getAttribute("data-brand");
+      var model = chip.getAttribute("data-model");
+      document.querySelectorAll(".model-chip").forEach(function(c){ c.classList.remove("active"); });
+      chip.classList.add("active");
+      setBrand(brand);
+      modeloInput.value = model;
+      document.getElementById("fieldModelo").classList.remove("error");
+      document.getElementById("cotacao").scrollIntoView({behavior:"smooth", block:"center"});
+      showToast("Modelo " + brand + " " + model + " selecionado — agora informe ano e peça.");
+      setTimeout(function(){ document.getElementById("ano").focus({preventScroll:true}); }, 650);
+    });
+  });
 
   /* Mobile menu */
   var menuBtn = document.getElementById("menuBtn");
@@ -753,9 +888,7 @@ button,input,select{font:inherit}
   var pills = document.querySelectorAll(".pill");
   pills.forEach(function(pill){
     pill.addEventListener("click", function(){
-      pills.forEach(function(p){ p.classList.remove("active"); });
-      pill.classList.add("active");
-      selectedBrand = pill.getAttribute("data-brand");
+      setBrand(pill.getAttribute("data-brand"));
     });
   });
 
@@ -800,13 +933,17 @@ button,input,select{font:inherit}
     if(!valid){
       var firstError = document.querySelector(".field.error input");
       if(firstError) firstError.focus();
+      showToast("Faltou preencher: " + (document.querySelector(".field.error label") ? document.querySelector(".field.error label").textContent.trim() : "verifique os campos") + ".");
       return;
     }
+    var detalhes = document.getElementById("detalhes").value.trim();
     var msg = "Olá, quero consultar uma peça.\n\n" +
               "• Marca: " + selectedBrand + "\n" +
               "• Modelo: " + modelo + "\n" +
               "• Ano: " + ano + "\n" +
-              "• Peça: " + peca;
+              "• Peça: " + peca +
+              (detalhes ? "\n• Detalhes: " + detalhes : "");
+    showToast("Abrindo o WhatsApp com sua cotação...");
     window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
   });
 

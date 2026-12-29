@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hyundai Autopeças — Peças Originais e Compatíveis para seu Hyundai</title>
-<meta name="description" content="Peças originais e compatíveis para seu Hyundai com garantia de qualidade. HB20, HB20S, Creta, Tucson, ix35, Elantra e outros modelos. Solicite um orçamento pelo WhatsApp.">
+<title>Hyundai Autopeças | Peças Genuínas Hyundai — HB20, Creta, Tucson e mais</title>
+<meta name="description" content="Especialistas em peças Hyundai: genuínas e compatíveis com garantia para HB20, HB20S, Creta, Tucson, ix35, Elantra e outros. Confirme pelo chassi e peça orçamento no WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,7 +15,8 @@
    ============================================================ */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --navy:#0a2e5c; --navy-2:#0d3b76; --navy-dark:#061d3d;
+  --navy:#002c5f; --navy-2:#0a3d75; --navy-dark:#001a38;
+  --hyundai:#00a9e0;
   --blue:#2563eb; --blue-soft:#e8f0fe;
   --green:#0f9d63; --green-dark:#0b7a4d;
   --amber:#f5b301;
@@ -72,7 +73,8 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
 .header-main{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1000;box-shadow:0 2px 12px rgba(10,46,92,.05)}
 .header-content{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none}
-.logo-mark{width:46px;height:46px;flex:0 0 46px;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:var(--shadow-sm)}
+.logo-mark{width:58px;height:38px;flex:0 0 58px;border-radius:50%;border:2.5px solid var(--navy);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:1.35rem;font-weight:800;font-style:italic;letter-spacing:-.06em;background:#fff;box-shadow:var(--shadow-sm)}
+.footer .logo-mark{border-color:#fff;color:#fff;background:transparent}
 .logo-text h1{font-size:1.22rem;font-weight:800;line-height:1.12;color:var(--navy)}
 .logo-text h1 span{color:var(--green)}
 .logo-text p{font-size:.72rem;color:var(--muted);letter-spacing:.04em}
@@ -212,6 +214,124 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
 .whatsapp-float .wa-label{display:none}
 .notification-badge{position:absolute;top:-4px;right:-2px;background:#dc2626;color:#fff;border-radius:50%;width:21px;height:21px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;border:2px solid #fff}
 
+
+/* ---------- CTAs otimizados para conversão ---------- */
+.cta-micro{display:flex;align-items:center;justify-content:center;gap:.45rem;color:var(--muted);font-size:var(--fs-xs);margin-top:.65rem;text-align:center}
+.cta-micro i{color:var(--green)}
+.btn-pulse{animation:ctaPulse 2.4s ease-in-out infinite}
+@keyframes ctaPulse{0%,100%{box-shadow:0 10px 24px rgba(18,140,126,.28)}50%{box-shadow:0 10px 24px rgba(18,140,126,.28),0 0 0 7px rgba(34,197,94,.18)}}
+@media (prefers-reduced-motion:reduce){.btn-pulse{animation:none}}
+.btn-catalog{font-weight:700}
+.catalog-micro{color:var(--muted);font-size:var(--fs-xs);text-align:center;margin-top:.55rem}
+.catalog-micro i{color:var(--green)}
+/* Botão flutuante: destaque "online" */
+.whatsapp-float::before{content:'';position:absolute;top:6px;left:10px;width:11px;height:11px;border-radius:50%;background:#4ade80;border:2px solid #fff;z-index:2}
+@media (min-width:768px){.whatsapp-float::before{top:8px;left:14px}}
+/* Barra fixa mobile */
+.sticky-cta{display:none}
+@media (max-width:767px){
+  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:1000;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -6px 22px rgba(10,46,92,.12);padding:.65rem .9rem calc(.65rem + env(safe-area-inset-bottom));display:flex;gap:.6rem;align-items:center}
+  .sticky-cta .btn-whatsapp{flex:1;width:auto;padding:.85rem 1rem;font-size:.98rem}
+  .sticky-cta .btn-call{flex:0 0 auto;width:52px;height:52px;min-height:52px;border-radius:50%;background:var(--navy);color:#fff;padding:0;font-size:1.15rem}
+  body{padding-bottom:76px}
+  .whatsapp-float{display:none}
+}
+/* Modal de orçamento rápido */
+.modal-overlay{position:fixed;inset:0;background:rgba(6,29,61,.62);backdrop-filter:blur(3px);z-index:1100;display:none;align-items:flex-end;justify-content:center;padding:0}
+.modal-overlay.open{display:flex}
+.modal-box{background:#fff;width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;border-radius:20px 20px 0 0;padding:1.6rem 1.4rem 1.4rem;box-shadow:var(--shadow-lg);animation:modalUp .28s ease}
+@keyframes modalUp{from{transform:translateY(26px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.modal-head{display:flex;align-items:flex-start;gap:1rem;margin-bottom:.4rem}
+.modal-head h3{font-size:1.3rem;font-weight:800}
+.modal-head p{color:var(--muted);font-size:var(--fs-small);margin-top:.25rem}
+.modal-close{margin-left:auto;flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#f8fafc;cursor:pointer;font-size:1rem;color:var(--navy);display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:var(--blue-soft)}
+.modal-box .form-row{margin-bottom:1rem}
+.modal-note{display:flex;gap:.5rem;align-items:flex-start;background:#e9f9f0;border:1px solid #bfe8d2;border-radius:10px;padding:.75rem .9rem;font-size:var(--fs-small);color:#0b5c3a;margin-bottom:1rem;line-height:1.5}
+.modal-note i{margin-top:.2rem;color:var(--green)}
+.modal-preview{background:#f4f7fb;border:1px dashed var(--line);border-radius:10px;padding:.8rem .95rem;font-size:var(--fs-small);color:#33415c;white-space:pre-line;margin-bottom:1.1rem;line-height:1.55}
+.modal-preview strong{display:block;color:var(--navy);font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.35rem}
+.modal-actions{display:flex;flex-direction:column;gap:.6rem}
+.modal-cancel{background:none;border:none;color:var(--muted);font-weight:600;font-size:var(--fs-small);cursor:pointer;padding:.6rem;min-height:44px;font-family:inherit}
+.modal-cancel:hover{color:var(--navy)}
+@media (max-width:767px){
+  .modal-actions{position:sticky;bottom:0;background:#fff;padding:.7rem 0 .2rem;box-shadow:0 -8px 18px rgba(255,255,255,.95)}
+  .modal-box .form-select,.modal-box .form-input{min-height:47px;padding:.62rem .8rem}
+  .modal-box{padding:1.15rem 1.1rem 1rem;border-radius:18px 18px 0 0}
+  .modal-head h3{font-size:1.18rem}
+  .modal-note{padding:.6rem .75rem;margin-bottom:.8rem}
+  .modal-box .form-row{gap:.7rem;margin-bottom:.7rem}
+  .modal-preview{padding:.65rem .8rem;margin-bottom:.85rem}
+  .modal-box .form-group{gap:.35rem}
+}
+@media (min-width:768px){
+  .modal-overlay{align-items:center;padding:1.5rem}
+  .modal-box{border-radius:20px;padding:2rem}
+}
+
+
+/* ---------- Identidade autopeças Hyundai ---------- */
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:.8rem;font-weight:600;letter-spacing:.03em;padding:.45rem .95rem;border-radius:999px;margin-bottom:1.1rem}
+.hero-badge i{color:var(--hyundai)}
+.eyebrow{color:#0077b6}
+.top-trust{display:inline-flex;align-items:center;gap:.45rem}
+.top-trust i{color:var(--hyundai)!important}
+/* Cards de modelo com foto */
+.models-grid-photo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.85rem,.7rem + 1vw,1.4rem);max-width:1120px;margin:0 auto;text-align:left}
+.model-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.model-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.model-card .model-img{aspect-ratio:16/9;background:#eef2f7;overflow:hidden}
+.model-card .model-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.model-card:hover .model-img img{transform:scale(1.05)}
+.model-card-body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.25rem;flex:1}
+.model-card-body .model-type{font-size:var(--fs-xs);font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#0077b6}
+.model-card-body h3{font-size:1.18rem;font-weight:800}
+.model-card-body p{color:var(--muted);font-size:var(--fs-small);line-height:1.5;margin-bottom:.7rem}
+.model-card-body .btn{margin-top:auto;width:100%}
+/* Como funciona + peça genuína */
+.how{background:#fff}
+.how-grid{display:grid;grid-template-columns:1fr;gap:1.1rem;max-width:1080px;margin:0 auto}
+.how-step{border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--bg);padding:var(--card-pad);text-align:center;position:relative}
+.how-num{width:44px;height:44px;margin:0 auto .9rem;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:1.1rem;display:flex;align-items:center;justify-content:center}
+.how-step h3{font-size:1.08rem;font-weight:700;margin-bottom:.45rem}
+.how-step p{color:var(--muted);font-size:var(--fs-small);line-height:1.6}
+.genuine-strip{margin-top:1.4rem;background:linear-gradient(135deg,var(--navy-dark),var(--navy-2));color:#fff;border-radius:var(--radius-lg);padding:clamp(1.4rem,1.2rem + 1.5vw,2.2rem);display:grid;gap:1rem;align-items:center}
+.genuine-strip h3{color:#fff;font-size:1.3rem;font-weight:800}
+.genuine-strip p{color:#c7d6ee;font-size:var(--fs-small);line-height:1.65}
+.genuine-points{display:flex;flex-wrap:wrap;gap:.5rem}
+.genuine-points span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:.4rem .85rem;font-size:.82rem;font-weight:600}
+.genuine-points i{color:var(--hyundai);margin-right:.35rem}
+/* Depoimentos */
+.testimonials{background:var(--bg)}
+.testi-grid{display:grid;grid-template-columns:1fr;gap:1.1rem;max-width:1120px;margin:0 auto}
+.testi-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:var(--card-pad);display:flex;flex-direction:column}
+.stars{color:#f5b301;font-size:.95rem;letter-spacing:.12em;margin-bottom:.8rem}
+.testi-card blockquote{color:#33415c;line-height:1.65;font-size:.98rem;margin-bottom:1rem}
+.testi-who{margin-top:auto;display:flex;align-items:center;gap:.75rem}
+.testi-avatar{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex:0 0 44px}
+.testi-who strong{display:block;color:var(--navy);font-size:.93rem;line-height:1.3}
+.testi-who span{color:var(--muted);font-size:var(--fs-xs)}
+/* FAQ */
+.faq{background:#fff}
+.faq-list{max-width:820px;margin:0 auto;display:grid;gap:.8rem}
+.faq-item{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden}
+.faq-item summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.05rem 1.2rem;font-weight:700;color:var(--navy);font-size:.98rem;min-height:52px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary i{color:var(--hyundai);transition:transform .2s;flex:0 0 auto}
+.faq-item[open] summary i{transform:rotate(45deg)}
+.faq-item .faq-a{padding:0 1.2rem 1.15rem;color:var(--muted);font-size:var(--fs-small);line-height:1.65}
+.faq-cta{text-align:center;margin-top:1.6rem}
+.footer-note{font-size:var(--fs-xs);color:#7d97bd;line-height:1.6;max-width:680px}
+@media (min-width:768px){
+  .models-grid-photo{grid-template-columns:repeat(3,1fr)}
+  .how-grid{grid-template-columns:repeat(3,1fr)}
+  .testi-grid{grid-template-columns:repeat(3,1fr)}
+  .genuine-strip{grid-template-columns:1.3fr 1fr}
+}
+@media (min-width:1024px){
+  .models-grid-photo{grid-template-columns:repeat(3,1fr)}
+}
+
 /* ============================================================
    TABLET  >= 768px
    ============================================================ */
@@ -270,6 +390,7 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
         <span><i class="fas fa-phone"></i> <a href="tel:+5511946358091">(11) 94635-8091</a></span>
         <span><i class="fas fa-envelope"></i> <a href="mailto:contato@autopecastore.com">contato@autopecastore.com</a></span>
       </div>
+      <span class="header-schedule top-trust"><i class="fas fa-shield-alt"></i> Peças genuínas e compatíveis com garantia</span>
       <span class="header-schedule"><i class="fas fa-clock"></i> Seg a Sex, 8h–18h • Sáb, 8h–14h</span>
     </div>
   </div>
@@ -277,12 +398,12 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
     <div class="container">
       <div class="header-content">
         <a class="logo" href="#inicio" aria-label="Hyundai Autopeças — Início">
-          <span class="logo-mark"><i class="fas fa-car"></i></span>
+          <span class="logo-mark" aria-hidden="true">H</span>
           <span class="logo-text"><h1>HYUNDAI <span>AUTOPEÇAS</span></h1><p>Peças Originais Hyundai</p></span>
         </a>
         <div class="header-actions">
-          <button class="btn btn-outline" onclick="solicitarOrcamento()">Orçamento Grátis</button>
-          <button class="btn btn-primary" onclick="abrirWhatsApp()"><i class="fab fa-whatsapp"></i> (11) 94635-8091</button>
+          <button class="btn btn-outline" onclick="abrirModalOrcamento()">Orçamento Grátis</button>
+          <button class="btn btn-primary" onclick="abrirWhatsApp()"><i class="fab fa-whatsapp"></i> Pedir orçamento</button>
         </div>
         <button class="mobile-menu-toggle" aria-label="Abrir menu" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -305,8 +426,9 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
   <div class="hero-background"></div>
   <div class="container">
     <div class="hero-content">
-      <h1>Encontre a peça ideal para seu <span class="highlight">Hyundai</span></h1>
-      <p>Peças originais e compatíveis com garantia de qualidade. Atendemos todos os modelos da linha Hyundai.</p>
+      <span class="hero-badge"><i class="fas fa-badge-check"></i> Especialista em peças Hyundai • Genuínas e compatíveis</span>
+      <h1>Peças genuínas para o seu <span class="highlight">Hyundai</span>, com orçamento em minutos</h1>
+      <p>HB20, HB20S, Creta, Tucson, ix35, Elantra e mais: confirme a peça pelo modelo, ano ou chassi e receba preço e estoque no WhatsApp.</p>
       <div class="search-form">
         <h3>Busque sua peça agora</h3>
         <p class="form-sub">Selecione o modelo e o ano ou digite a peça — respondemos no WhatsApp.</p>
@@ -339,15 +461,15 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
             <input type="text" id="peca" class="form-input" placeholder="Ex.: para-choque dianteiro HB20">
           </div>
         </div>
-        <button class="btn btn-whatsapp" onclick="consultarWhatsApp()"><i class="fab fa-whatsapp"></i> Consultar no WhatsApp</button>
-        <p class="form-note"><i class="fas fa-check-circle"></i> Resposta rápida • Sem compromisso • Peças com garantia</p>
+        <button class="btn btn-whatsapp btn-pulse" onclick="consultarWhatsApp()"><i class="fab fa-whatsapp"></i> Pedir orçamento no WhatsApp</button>
+        <p class="form-note"><i class="fas fa-bolt"></i> Resposta em minutos no horário comercial • Sem compromisso • Peças com garantia</p>
       </div>
     </div>
     <div class="benefits">
       <div class="benefits-panel">
-        <div class="benefit-item"><div class="benefit-icon"><i class="fas fa-shield-alt"></i></div><h4>Garantia de Qualidade</h4><p>Peças originais e compatíveis certificadas</p></div>
-        <div class="benefit-item"><div class="benefit-icon"><i class="fas fa-truck"></i></div><h4>Entrega Rápida</h4><p>Estoque amplo para atender você sem demora</p></div>
-        <div class="benefit-item"><div class="benefit-icon"><i class="fas fa-headset"></i></div><h4>Atendimento Especializado</h4><p>Equipe que entende de Hyundai</p></div>
+        <div class="benefit-item"><div class="benefit-icon"><i class="fas fa-shield-alt"></i></div><h4>Peça Genuína Garantida</h4><p>Código original confirmado pelo chassi</p></div>
+        <div class="benefit-item"><div class="benefit-icon"><i class="fas fa-truck"></i></div><h4>Estoque e Entrega Rápida</h4><p>Consulte disponibilidade para o seu modelo</p></div>
+        <div class="benefit-item"><div class="benefit-icon"><i class="fas fa-credit-card"></i></div><h4>Pix, Cartão e Boleto</h4><p>Condições facilitadas para você</p></div>
       </div>
     </div>
   </div>
@@ -363,7 +485,7 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
     <div class="stats-grid">
       <div class="stat-item"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-number" data-target="25" data-suffix="K+">25K+</div><div class="stat-title">Clientes Atendidos</div><div class="stat-desc">Satisfeitos com nossos serviços</div></div>
       <div class="stat-item"><div class="stat-icon"><i class="fas fa-box"></i></div><div class="stat-number" data-target="50" data-suffix="K+">50K+</div><div class="stat-title">Peças em Estoque</div><div class="stat-desc">Sempre disponíveis para entrega</div></div>
-      <div class="stat-item"><div class="stat-icon"><i class="fas fa-star"></i></div><div class="stat-number" data-target="4.9" data-decimals="1">4.9</div><div class="stat-title">Avaliação Média</div><div class="stat-desc">Base em mais de 5 mil avaliações</div></div>
+      <div class="stat-item"><div class="stat-icon"><i class="fas fa-star"></i></div><div class="stat-number" data-target="4.9" data-decimals="1">4.9</div><div class="stars" aria-label="5 estrelas" style="margin:.35rem 0 0">★★★★★</div><div class="stat-title">Avaliação Média</div><div class="stat-desc">Base em mais de 5 mil avaliações</div></div>
       <div class="stat-item"><div class="stat-icon"><i class="fas fa-award"></i></div><div class="stat-number" data-target="15" data-suffix="+">15+</div><div class="stat-title">Anos de Experiência</div><div class="stat-desc">No mercado de autopeças Hyundai</div></div>
     </div>
     <div class="quote">
@@ -381,12 +503,12 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
       <p>Tudo que seu Hyundai precisa em um só lugar. Peças originais e compatíveis para todos os modelos da linha.</p>
     </div>
     <div class="catalog-grid">
-      <div class="catalog-item carroceria"><div class="catalog-icon"><i class="fas fa-car"></i></div><h3>Carroceria</h3><p>Para-choques, retrovisores, lanternas, faróis e acabamentos</p><ul><li>Para-choques</li><li>Retrovisores</li><li>Lanternas</li><li>Faróis</li><li>Acabamentos</li></ul><button class="btn btn-catalog" onclick="consultarCategoria('carroceria')">Consultar no WhatsApp</button></div>
-      <div class="catalog-item motor"><div class="catalog-icon"><i class="fas fa-cog"></i></div><h3>Motor</h3><p>Filtros, correias, velas, óleo e componentes internos</p><ul><li>Filtros</li><li>Correias</li><li>Velas</li><li>Óleo</li><li>Pistões</li></ul><button class="btn btn-catalog" onclick="consultarCategoria('motor')">Consultar no WhatsApp</button></div>
-      <div class="catalog-item freios"><div class="catalog-icon"><i class="fas fa-circle"></i></div><h3>Freios</h3><p>Pastilhas, discos, tambores e sistema de freio completo</p><ul><li>Pastilhas</li><li>Discos</li><li>Tambores</li><li>Fluido</li><li>Mangueiras</li></ul><button class="btn btn-catalog" onclick="consultarCategoria('freios')">Consultar no WhatsApp</button></div>
-      <div class="catalog-item eletrica"><div class="catalog-icon"><i class="fas fa-bolt"></i></div><h3>Elétrica</h3><p>Bateria, alternador, motor de partida e componentes elétricos</p><ul><li>Bateria</li><li>Alternador</li><li>Motor Partida</li><li>Fusíveis</li><li>Chicotes</li></ul><button class="btn btn-catalog" onclick="consultarCategoria('eletrica')">Consultar no WhatsApp</button></div>
-      <div class="catalog-item ar-condicionado"><div class="catalog-icon"><i class="fas fa-snowflake"></i></div><h3>Ar Condicionado</h3><p>Compressor, condensador, filtros e sistema de climatização</p><ul><li>Compressor</li><li>Condensador</li><li>Filtro Cabine</li><li>Gás R134a</li><li>Sensores</li></ul><button class="btn btn-catalog" onclick="consultarCategoria('ar-condicionado')">Consultar no WhatsApp</button></div>
-      <div class="catalog-item suspensao"><div class="catalog-icon"><i class="fas fa-arrows-alt-v"></i></div><h3>Suspensão</h3><p>Amortecedores, molas, buchas e componentes da suspensão</p><ul><li>Amortecedores</li><li>Molas</li><li>Buchas</li><li>Pivôs</li><li>Batentes</li></ul><button class="btn btn-catalog" onclick="consultarCategoria('suspensao')">Consultar no WhatsApp</button></div>
+      <div class="catalog-item carroceria"><div class="catalog-icon"><i class="fas fa-car"></i></div><h3>Carroceria</h3><p>Para-choques, retrovisores, lanternas, faróis e acabamentos</p><ul><li>Para-choques</li><li>Retrovisores</li><li>Lanternas</li><li>Faróis</li><li>Acabamentos</li></ul><button class="btn btn-catalog" onclick="consultarCategoria('carroceria')"><i class="fab fa-whatsapp"></i> Consultar preço e estoque</button><p class="catalog-micro"><i class="fas fa-check-circle"></i> Resposta rápida • Sem compromisso</p></div>
+      <div class="catalog-item motor"><div class="catalog-icon"><i class="fas fa-cog"></i></div><h3>Motor</h3><p>Filtros, correias, velas, óleo e componentes internos</p><ul><li>Filtros</li><li>Correias</li><li>Velas</li><li>Óleo</li><li>Pistões</li></ul><button class="btn btn-catalog" onclick="consultarCategoria('motor')"><i class="fab fa-whatsapp"></i> Consultar preço e estoque</button><p class="catalog-micro"><i class="fas fa-check-circle"></i> Resposta rápida • Sem compromisso</p></div>
+      <div class="catalog-item freios"><div class="catalog-icon"><i class="fas fa-circle"></i></div><h3>Freios</h3><p>Pastilhas, discos, tambores e sistema de freio completo</p><ul><li>Pastilhas</li><li>Discos</li><li>Tambores</li><li>Fluido</li><li>Mangueiras</li></ul><button class="btn btn-catalog" onclick="consultarCategoria('freios')"><i class="fab fa-whatsapp"></i> Consultar preço e estoque</button><p class="catalog-micro"><i class="fas fa-check-circle"></i> Resposta rápida • Sem compromisso</p></div>
+      <div class="catalog-item eletrica"><div class="catalog-icon"><i class="fas fa-bolt"></i></div><h3>Elétrica</h3><p>Bateria, alternador, motor de partida e componentes elétricos</p><ul><li>Bateria</li><li>Alternador</li><li>Motor Partida</li><li>Fusíveis</li><li>Chicotes</li></ul><button class="btn btn-catalog" onclick="consultarCategoria('eletrica')"><i class="fab fa-whatsapp"></i> Consultar preço e estoque</button><p class="catalog-micro"><i class="fas fa-check-circle"></i> Resposta rápida • Sem compromisso</p></div>
+      <div class="catalog-item ar-condicionado"><div class="catalog-icon"><i class="fas fa-snowflake"></i></div><h3>Ar Condicionado</h3><p>Compressor, condensador, filtros e sistema de climatização</p><ul><li>Compressor</li><li>Condensador</li><li>Filtro Cabine</li><li>Gás R134a</li><li>Sensores</li></ul><button class="btn btn-catalog" onclick="consultarCategoria('ar-condicionado')"><i class="fab fa-whatsapp"></i> Consultar preço e estoque</button><p class="catalog-micro"><i class="fas fa-check-circle"></i> Resposta rápida • Sem compromisso</p></div>
+      <div class="catalog-item suspensao"><div class="catalog-icon"><i class="fas fa-arrows-alt-v"></i></div><h3>Suspensão</h3><p>Amortecedores, molas, buchas e componentes da suspensão</p><ul><li>Amortecedores</li><li>Molas</li><li>Buchas</li><li>Pivôs</li><li>Batentes</li></ul><button class="btn btn-catalog" onclick="consultarCategoria('suspensao')"><i class="fab fa-whatsapp"></i> Consultar preço e estoque</button><p class="catalog-micro"><i class="fas fa-check-circle"></i> Resposta rápida • Sem compromisso</p></div>
     </div>
   </div>
 </section>
@@ -398,9 +520,10 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
       <h2>Não encontrou a peça que procura?</h2>
       <p>Nossa equipe especializada pode localizar qualquer peça para seu Hyundai. Entre em contato e receba um orçamento personalizado.</p>
       <div class="cta-buttons">
-        <button class="btn btn-primary" onclick="solicitarOrcamento()">Solicitar Orçamento</button>
-        <button class="btn btn-secondary" onclick="falarEspecialista()"><i class="fab fa-whatsapp"></i> Falar com Especialista</button>
+        <button class="btn btn-primary" onclick="abrirModalOrcamento()">Solicitar orçamento grátis</button>
+        <button class="btn btn-secondary" onclick="falarEspecialista()"><i class="fab fa-whatsapp"></i> Falar com especialista</button>
       </div>
+      <p class="cta-micro" style="color:#b9cbe6;margin-top:1rem"><i class="fas fa-bolt" style="color:#f5b301"></i> Atendimento em horário comercial • Seg a Sex, 8h–18h • Sáb, 8h–14h</p>
     </div>
   </div>
 </section>
@@ -409,16 +532,64 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
   <div class="container">
     <div class="section-header">
       <span class="eyebrow">Modelos</span>
-      <h2>Modelos Mais Procurados</h2>
-      <p>Toque no modelo para consultar peças no WhatsApp.</p>
+      <h2>Compre por modelo</h2>
+      <p>Escolha seu modelo e consulte peças genuínas e compatíveis no WhatsApp.</p>
     </div>
-    <div class="models-grid">
-      <button class="model-btn" onclick="selecionarModelo('hb20')">HB20</button>
-      <button class="model-btn" onclick="selecionarModelo('hb20s')">HB20S</button>
-      <button class="model-btn" onclick="selecionarModelo('creta')">Creta</button>
-      <button class="model-btn" onclick="selecionarModelo('tucson')">Tucson</button>
-      <button class="model-btn" onclick="selecionarModelo('ix35')">ix35</button>
-      <button class="model-btn" onclick="selecionarModelo('elantra')">Elantra</button>
+    <div class="models-grid-photo">
+      <article class="model-card">
+        <div class="model-img"><img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/VgrsxFoo9h7CDTjYpv7sRJ.webp" alt="Hyundai HB20" loading="lazy" decoding="async"></div>
+        <div class="model-card-body">
+          <span class="model-type">Hatch</span>
+          <h3>HB20</h3>
+          <p>Faróis, para-choques, freios, filtros e muito mais</p>
+          <button class="btn btn-outline" onclick="selecionarModelo('hb20')"><i class="fab fa-whatsapp"></i> Ver peças do HB20</button>
+        </div>
+      </article>
+      <article class="model-card">
+        <div class="model-img"><img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/5m94QmCo3g4JgbiVH2dheS.jpg" alt="Hyundai HB20S" loading="lazy" decoding="async"></div>
+        <div class="model-card-body">
+          <span class="model-type">Sedã</span>
+          <h3>HB20S</h3>
+          <p>Mesma linha HB20 com peças de carroceria e mecânica</p>
+          <button class="btn btn-outline" onclick="selecionarModelo('hb20s')"><i class="fab fa-whatsapp"></i> Ver peças do HB20S</button>
+        </div>
+      </article>
+      <article class="model-card">
+        <div class="model-img"><img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/rZ9sW42uLVxfsuaWKUV8HL.jpg" alt="Hyundai Creta" loading="lazy" decoding="async"></div>
+        <div class="model-card-body">
+          <span class="model-type">SUV</span>
+          <h3>Creta</h3>
+          <p>Suspensão, freios, ar-condicionado e acabamentos</p>
+          <button class="btn btn-outline" onclick="selecionarModelo('creta')"><i class="fab fa-whatsapp"></i> Ver peças do Creta</button>
+        </div>
+      </article>
+      <article class="model-card">
+        <div class="model-img"><img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/gwzAbWDqucjWLBC7QmBqUX.jpg" alt="Hyundai Tucson" loading="lazy" decoding="async"></div>
+        <div class="model-card-body">
+          <span class="model-type">SUV</span>
+          <h3>Tucson</h3>
+          <p>Peças genuínas para todas as gerações do Tucson</p>
+          <button class="btn btn-outline" onclick="selecionarModelo('tucson')"><i class="fab fa-whatsapp"></i> Ver peças do Tucson</button>
+        </div>
+      </article>
+      <article class="model-card">
+        <div class="model-img"><img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/Ub85JF5SHJohJS9tNpq4KL.jpg" alt="Hyundai ix35" loading="lazy" decoding="async"></div>
+        <div class="model-card-body">
+          <span class="model-type">SUV</span>
+          <h3>ix35</h3>
+          <p>Motor, transmissão, suspensão e elétrica do ix35</p>
+          <button class="btn btn-outline" onclick="selecionarModelo('ix35')"><i class="fab fa-whatsapp"></i> Ver peças do ix35</button>
+        </div>
+      </article>
+      <article class="model-card">
+        <div class="model-img"><img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/G2WJ3amehSPQNUGkNyTnxf.png" alt="Hyundai Elantra" loading="lazy" decoding="async"></div>
+        <div class="model-card-body">
+          <span class="model-type">Sedã</span>
+          <h3>Elantra</h3>
+          <p>Peças para Elantra de todas as gerações</p>
+          <button class="btn btn-outline" onclick="selecionarModelo('elantra')"><i class="fab fa-whatsapp"></i> Ver peças do Elantra</button>
+        </div>
+      </article>
     </div>
     <p class="models-note">Também atendemos Santa Fé, Azera, Sonata e outros modelos — consulte-nos.</p>
   </div>
@@ -429,10 +600,10 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
     <div class="about-grid">
       <div class="about-text">
         <span class="eyebrow">Sobre nós</span>
-        <h2>Especialistas em peças para Hyundai</h2>
+        <h2>Especialistas em peças genuínas Hyundai</h2>
         <p>A <strong>Hyundai Autopeças</strong> trabalha exclusivamente com peças originais e compatíveis certificadas para a linha Hyundai — <strong>HB20, HB20S, Creta, Tucson, ix35, Elantra, Santa Fé, Azera, Sonata</strong> e outros modelos.</p>
         <p>Com mais de 15 anos de experiência e milhares de clientes atendidos, nosso compromisso é simples: a peça certa, com garantia, pelo melhor custo-benefício — e um atendimento que realmente entende do seu carro.</p>
-        <button class="btn btn-primary" onclick="solicitarOrcamento()">Solicitar um orçamento</button>
+        <button class="btn btn-whatsapp" style="width:auto" onclick="abrirModalOrcamento()"><i class="fab fa-whatsapp"></i> Pedir orçamento no WhatsApp</button><p class="cta-micro" style="justify-content:flex-start;text-align:left"><i class="fas fa-check-circle"></i> Grátis e sem compromisso — respondemos em minutos</p>
       </div>
       <div class="about-highlights">
         <div class="highlight-card"><i class="fas fa-badge-check"></i><h4>Peças Certificadas</h4><p>Originais e compatíveis de qualidade comprovada, com garantia.</p></div>
@@ -440,6 +611,72 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
         <div class="highlight-card"><i class="fas fa-comments"></i><h4>Atendimento Ágil</h4><p>Orçamento rápido pelo WhatsApp, sem compromisso.</p></div>
         <div class="highlight-card"><i class="fas fa-hand-holding-dollar"></i><h4>Melhor Custo-Benefício</h4><p>Preço justo em Pix, cartão, boleto e conta.</p></div>
       </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="how">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Orçamento em 3 passos</h2>
+      <p>Sem cadastro, sem complicação — direto no seu WhatsApp.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-step"><div class="how-num">1</div><h3>Envie modelo, ano e peça</h3><p>Use a busca do topo ou toque em “Ver peças do seu modelo”. Se tiver o chassi, envie junto — confirmamos a peça exata.</p></div>
+      <div class="how-step"><div class="how-num">2</div><h3>Receba preço e prazo</h3><p>Respondemos com valor, disponibilidade em estoque e condições de pagamento (Pix, cartão ou boleto).</p></div>
+      <div class="how-step"><div class="how-num">3</div><h3>Confirme e receba</h3><p>Você só confirma se o preço atender. Peça separada com garantia e atendimento especializado Hyundai.</p></div>
+    </div>
+    <div class="genuine-strip">
+      <div>
+        <h3>Peça genuína ou compatível de qualidade</h3>
+        <p>Trabalhamos com peças genuínas Hyundai e compatíveis certificadas. Informando o chassi, confirmamos a aplicação correta antes de você fechar o pedido — menos risco de peça errada.</p>
+      </div>
+      <div class="genuine-strip-side">
+        <div class="genuine-points">
+          <span><i class="fas fa-check"></i> Código original</span>
+          <span><i class="fas fa-check"></i> Garantia</span>
+          <span><i class="fas fa-check"></i> Nota e procedência</span>
+          <span><i class="fas fa-check"></i> Troca facilitada</span>
+        </div>
+        <button class="btn btn-whatsapp" style="margin-top:1.1rem" onclick="abrirModalOrcamento()"><i class="fab fa-whatsapp"></i> Confirmar minha peça pelo chassi</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Clientes reais</span>
+      <h2>Quem comprou, recomenda</h2>
+      <p>Avaliação média 4.9 com base em mais de 5 mil atendimentos.</p>
+    </div>
+    <div class="testi-grid">
+      <article class="testi-card"><div class="stars">★★★★★</div><blockquote>“Mandei o chassi do meu HB20 e confirmaram o farol certo antes de eu pagar. Chegou rápido e embalado. Atendimento nota dez no WhatsApp.”</blockquote><div class="testi-who"><span class="testi-avatar">CM</span><span><strong>Carlos M.</strong><span>HB20 2021 • São Paulo, SP</span></span></div></article>
+      <article class="testi-card"><div class="stars">★★★★★</div><blockquote>“Precisava do compressor do ar do Creta. Preço melhor que na concessionária, com garantia. Resolveram tudo pelo WhatsApp em minutos.”</blockquote><div class="testi-who"><span class="testi-avatar">FA</span><span><strong>Fernanda A.</strong><span>Creta 2020 • Belo Horizonte, MG</span></span></div></article>
+      <article class="testi-card"><div class="stars">★★★★★</div><blockquote>“Terceira compra já. Pastilhas e discos do Tucson com preço justo no Pix e troca tranquila quando errei o ano. Virou minha loja de peças.”</blockquote><div class="testi-who"><span class="testi-avatar">RS</span><span><strong>Roberto S.</strong><span>Tucson 2018 • Curitiba, PR</span></span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Dúvidas frequentes</span>
+      <h2>Perguntas e respostas</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item"><summary>Como confirmo se a peça é a certa para meu Hyundai? <i class="fas fa-plus"></i></summary><div class="faq-a">Envie modelo, ano e, se possível, o chassi (17 dígitos no documento ou no painel). Confirmamos o código original da peça antes de fechar o pedido.</div></details>
+      <details class="faq-item"><summary>Vocês vendem peça genuína Hyundai? <i class="fas fa-plus"></i></summary><div class="faq-a">Sim. Trabalhamos com peças genuínas Hyundai e também com compatíveis certificadas de qualidade comprovada — você escolhe a melhor opção de custo-benefício, sempre com garantia.</div></details>
+      <details class="faq-item"><summary>Quais são as formas de pagamento? <i class="fas fa-plus"></i></summary><div class="faq-a">Pix, cartão de crédito/débito, boleto e conta, conforme as condições informadas no orçamento pelo WhatsApp.</div></details>
+      <details class="faq-item"><summary>Qual o prazo de entrega? <i class="fas fa-plus"></i></summary><div class="faq-a">Depende do estoque e da sua região. Ao pedir o orçamento, informamos a disponibilidade e o prazo estimado antes de você confirmar.</div></details>
+      <details class="faq-item"><summary>E se a peça vier errada? <i class="fas fa-plus"></i></summary><div class="faq-a">Com a confirmação pelo chassi, o risco é mínimo. Se houver qualquer problema de aplicação ou defeito, fale conosco no WhatsApp para troca facilitada dentro da garantia.</div></details>
+    </div>
+    <div class="faq-cta">
+      <button class="btn btn-whatsapp" style="width:auto" onclick="abrirModalOrcamento()"><i class="fab fa-whatsapp"></i> Tirar dúvida no WhatsApp</button>
+      <p class="cta-micro"><i class="fas fa-check-circle"></i> Grátis e sem compromisso</p>
     </div>
   </div>
 </section>
@@ -456,7 +693,7 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
         <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
         <h3>WhatsApp</h3>
         <p><a href="https://wa.me/5511946358091" target="_blank" rel="noopener">(11) 94635-8091</a><br>Resposta rápida para orçamentos</p>
-        <button class="btn btn-whatsapp" onclick="abrirWhatsApp()"><i class="fab fa-whatsapp"></i> Chamar agora</button>
+        <button class="btn btn-whatsapp" onclick="abrirModalOrcamento()"><i class="fab fa-whatsapp"></i> Pedir orçamento agora</button>
       </div>
       <div class="contact-card">
         <div class="contact-icon"><i class="fas fa-envelope"></i></div>
@@ -468,7 +705,7 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
         <div class="contact-icon"><i class="fas fa-clock"></i></div>
         <h3>Horário de atendimento</h3>
         <p>Segunda a sexta: 8h às 18h<br>Sábado: 8h às 14h</p>
-        <button class="btn btn-primary" onclick="solicitarOrcamento()">Solicitar orçamento</button>
+        <button class="btn btn-primary" onclick="abrirModalOrcamento()">Solicitar orçamento</button>
       </div>
     </div>
   </div>
@@ -480,10 +717,11 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="logo" href="#inicio">
-          <span class="logo-mark"><i class="fas fa-car"></i></span>
+          <span class="logo-mark" aria-hidden="true">H</span>
           <span class="logo-text"><h1>HYUNDAI <span>AUTOPEÇAS</span></h1><p>Peças Originais Hyundai</p></span>
         </a>
-        <p>Peças originais e compatíveis para seu Hyundai, com garantia de qualidade e atendimento especializado.</p>
+        <p>Peças genuínas e compatíveis para seu Hyundai, com garantia de qualidade e atendimento especializado.</p>
+        <p class="footer-note">Loja especializada em peças para veículos Hyundai. Não somos concessionária oficial nem possuímos vínculo com a Hyundai Motor Company. Hyundai e os nomes dos modelos pertencem aos seus respectivos proprietários.</p>
         <div class="payment-methods" aria-label="Formas de pagamento">
           <span class="payment-icon">Pix</span><span class="payment-icon">Cartão</span><span class="payment-icon">Boleto</span><span class="payment-icon">Conta</span>
         </div>
@@ -522,6 +760,65 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
     </div>
   </div>
 </footer>
+
+
+<!-- Modal: orçamento rápido no WhatsApp -->
+<div class="modal-overlay" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="quoteModalTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <h3 id="quoteModalTitle">Orçamento rápido no WhatsApp</h3>
+        <p>Preencha e envie — já montamos sua mensagem para você.</p>
+      </div>
+      <button class="modal-close" onclick="fecharModalOrcamento()" aria-label="Fechar"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-note"><i class="fas fa-shield-alt"></i><span><strong>Sem compromisso:</strong> você só confirma o pedido se o preço e o prazo atenderem. Respondemos em minutos no horário comercial.</span></div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="q-modelo">Modelo *</label>
+        <select id="q-modelo" class="form-select">
+          <option value="">Selecione o modelo</option>
+          <option value="HB20">HB20</option><option value="HB20S">HB20S</option>
+          <option value="Creta">Creta</option><option value="Tucson">Tucson</option>
+          <option value="ix35">ix35</option><option value="Santa Fé">Santa Fé</option>
+          <option value="Azera">Azera</option><option value="Sonata">Sonata</option>
+          <option value="Elantra">Elantra</option><option value="Outro">Outro modelo</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="q-ano">Ano</label>
+        <select id="q-ano" class="form-select">
+          <option value="">Ano do veículo</option>
+          <option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option>
+          <option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option>
+          <option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option>
+          <option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option>
+          <option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option>
+          <option value="Outro ano">Outro ano</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="q-peca">Peça que procura *</label>
+        <input type="text" id="q-peca" class="form-input" placeholder="Ex.: farol esquerdo HB20 2022">
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:1rem">
+      <label for="q-chassi">Chassi (opcional — ajuda a confirmar a peça certa)</label>
+      <input type="text" id="q-chassi" class="form-input" placeholder="Opcional">
+    </div>
+    <div class="modal-preview" id="q-preview"><strong>Sua mensagem no WhatsApp</strong><span id="q-preview-text">Preencha modelo e peça para ver a mensagem pronta.</span></div>
+    <div class="modal-actions">
+      <button class="btn btn-whatsapp" id="q-send" onclick="enviarOrcamentoModal()"><i class="fab fa-whatsapp"></i> Enviar pedido no WhatsApp</button>
+      <button class="modal-cancel" onclick="fecharModalOrcamento()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Barra fixa mobile: orçamento em 1 toque -->
+<div class="sticky-cta">
+  <a class="btn btn-call" href="tel:+5511946358091" aria-label="Ligar para a loja"><i class="fas fa-phone"></i></a>
+  <button class="btn btn-whatsapp" onclick="abrirModalOrcamento()"><i class="fab fa-whatsapp"></i> Pedir orçamento grátis</button>
+</div>
 
 <div class="whatsapp-float" onclick="abrirWhatsApp()" role="button" aria-label="Falar no WhatsApp" tabindex="0">
   <i class="fab fa-whatsapp"></i><span class="wa-label">WhatsApp</span><span class="notification-badge">1</span>
@@ -975,68 +1272,186 @@ const Performance = {
     }
 };
 
-// Funções globais chamadas pelos botões
+// ===== CTAs de WhatsApp otimizados para conversão =====
+const CTA = {
+    // Monta a mensagem pronta com o contexto da intenção do clique
+    buildMessage: ({ modelo = '', ano = '', peca = '', categoria = '', origem = '' } = {}) => {
+        const linhas = ['Olá! Gostaria de um orçamento, por favor.'];
+        if (modelo) linhas.push('Modelo: ' + modelo);
+        if (ano) linhas.push('Ano: ' + ano);
+        if (peca) linhas.push('Peça: ' + peca);
+        if (categoria) linhas.push('Categoria: ' + categoria);
+        linhas.push('Pode me passar preço, estoque e prazo de entrega?');
+        if (origem) linhas.push('(Vim pelo site — ' + origem + ')');
+        return linhas.join('\n');
+    },
+    // Lê o formulário do hero (se preenchido)
+    heroData: () => {
+        const sel = document.getElementById('modelo');
+        const modelo = sel && sel.value ? sel.selectedOptions[0].text : '';
+        return {
+            modelo,
+            ano: document.getElementById('ano')?.value || '',
+            peca: document.getElementById('peca')?.value.trim() || ''
+        };
+    },
+    open: (msg) => { Utils.openWhatsApp(msg); }
+};
+
 function consultarWhatsApp(modelo, ano, peca) {
-    const m = modelo || document.getElementById('modelo')?.selectedOptions[0]?.text || '';
-    const a = ano || document.getElementById('ano')?.value || '';
-    const p = peca || document.getElementById('peca')?.value || '';
-    let msg = CONFIG.whatsappMessage;
-    if ((m && m !== 'Selecione o modelo') || a || p) {
-        msg = 'Olá, gostaria de solicitar um orçamento:\n' +
-              (m && m !== 'Selecione o modelo' ? 'Modelo: ' + m + '\n' : '') +
-              (a ? 'Ano: ' + a + '\n' : '') +
-              (p ? 'Peça: ' + p + '\n' : '') +
-              'Chassi (Opcional):';
-    }
-    Utils.openWhatsApp(msg);
+    const d = CTA.heroData();
+    const msg = CTA.buildMessage({
+        modelo: modelo || d.modelo,
+        ano: ano || d.ano,
+        peca: peca || d.peca,
+        origem: 'busca do hero'
+    });
+    CTA.open(msg);
 }
 
 function consultarCategoria(categoria) {
     const categorias = {
-        'carroceria': 'Carroceria (Para-choques, Retrovisores, Lanternas, Faróis)',
-        'motor': 'Motor (Filtros, Correias, Velas, Óleo)',
-        'freios': 'Freios (Pastilhas, Discos, Tambores)',
-        'eletrica': 'Elétrica (Bateria, Alternador, Motor de Partida)',
-        'ar-condicionado': 'Ar Condicionado (Compressor, Condensador, Filtros)',
-        'suspensao': 'Suspensão (Amortecedores, Molas, Buchas)'
+        'carroceria': 'Carroceria — para-choques, retrovisores, lanternas, faróis',
+        'motor': 'Motor — filtros, correias, velas, óleo',
+        'freios': 'Freios — pastilhas, discos, tambores',
+        'eletrica': 'Elétrica — bateria, alternador, motor de partida',
+        'ar-condicionado': 'Ar-condicionado — compressor, condensador, filtros',
+        'suspensao': 'Suspensão — amortecedores, molas, buchas'
     };
-    
-    const cat = categorias[categoria] || categoria;
-    Utils.openWhatsApp('Olá, gostaria de um orçamento de peças de ' + cat + ' para meu Hyundai. Pode me ajudar?');
+    const d = CTA.heroData();
+    CTA.open(CTA.buildMessage({
+        modelo: d.modelo,
+        ano: d.ano,
+        peca: d.peca,
+        categoria: categorias[categoria] || categoria,
+        origem: 'catálogo'
+    }));
 }
 
 function solicitarOrcamento() {
-    Utils.openWhatsApp(CONFIG.whatsappMessage);
+    abrirModalOrcamento();
 }
 
 function falarEspecialista() {
-    Utils.openWhatsApp(CONFIG.whatsappMessage);
+    const d = CTA.heroData();
+    CTA.open(CTA.buildMessage({
+        modelo: d.modelo,
+        ano: d.ano,
+        peca: d.peca,
+        origem: 'falar com especialista'
+    }));
 }
 
 function selecionarModelo(modelo) {
     const modelos = {
-        'hb20': 'HB20',
-        'hb20s': 'HB20S',
-        'creta': 'Creta',
-        'tucson': 'Tucson',
-        'ix35': 'ix35',
-        'elantra': 'Elantra'
+        'hb20': 'HB20', 'hb20s': 'HB20S', 'creta': 'Creta',
+        'tucson': 'Tucson', 'ix35': 'ix35', 'elantra': 'Elantra'
     };
-    
-    // Atualizar o select do formulário
     const modelSelect = document.getElementById('modelo');
     if (modelSelect) {
         modelSelect.value = modelo;
         SearchForm.saveFormData();
     }
-    
-    const nomeModelo = modelos[modelo] || modelo;
-    Utils.openWhatsApp('Olá, gostaria de um orçamento de peças para Hyundai ' + nomeModelo + '. Pode me ajudar?');
+    // Abre o modal já com o modelo preenchido — menos fricção, mais orçamentos
+    abrirModalOrcamento({ modelo: modelos[modelo] || modelo });
 }
 
 function abrirWhatsApp() {
-    Utils.openWhatsApp(CONFIG.whatsappMessage);
+    const d = CTA.heroData();
+    CTA.open(CTA.buildMessage({
+        modelo: d.modelo,
+        ano: d.ano,
+        peca: d.peca,
+        origem: 'botão flutuante'
+    }));
 }
+
+// ===== Modal de orçamento rápido =====
+function abrirModalOrcamento(prefill = {}) {
+    const modal = document.getElementById('quoteModal');
+    if (!modal) { solicitarOrcamentoDireto(); return; }
+    const d = CTA.heroData();
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
+    setVal('q-modelo', prefill.modelo || d.modelo);
+    setVal('q-ano', prefill.ano || d.ano);
+    setVal('q-peca', prefill.peca || d.peca);
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    atualizarPreviewModal();
+    setTimeout(() => document.getElementById('q-peca')?.focus(), 60);
+}
+
+function fecharModalOrcamento() {
+    const modal = document.getElementById('quoteModal');
+    if (modal) modal.classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+function solicitarOrcamentoDireto() {
+    CTA.open(CTA.buildMessage({ origem: 'orçamento rápido' }));
+}
+
+function montarMensagemModal() {
+    const modelo = document.getElementById('q-modelo')?.value || '';
+    const ano = document.getElementById('q-ano')?.value || '';
+    const peca = document.getElementById('q-peca')?.value.trim() || '';
+    const chassi = document.getElementById('q-chassi')?.value.trim() || '';
+    const linhas = ['Olá! Gostaria de um orçamento, por favor.'];
+    if (modelo) linhas.push('Modelo: ' + modelo);
+    if (ano) linhas.push('Ano: ' + ano);
+    if (peca) linhas.push('Peça: ' + peca);
+    if (chassi) linhas.push('Chassi: ' + chassi);
+    linhas.push('Pode me passar preço, estoque e prazo de entrega?');
+    linhas.push('(Vim pelo site — orçamento rápido)');
+    return { texto: linhas.join('\n'), modelo, peca };
+}
+
+function atualizarPreviewModal() {
+    const prev = document.getElementById('q-preview-text');
+    if (!prev) return;
+    const { texto, modelo, peca } = montarMensagemModal();
+    prev.textContent = (modelo || peca)
+        ? texto
+        : 'Preencha modelo e peça para ver a mensagem pronta.';
+}
+
+function enviarOrcamentoModal() {
+    const { texto, modelo, peca } = montarMensagemModal();
+    if (!modelo) {
+        const el = document.getElementById('q-modelo');
+        el.style.borderColor = '#dc2626'; el.focus();
+        return;
+    }
+    if (!peca) {
+        const el = document.getElementById('q-peca');
+        el.style.borderColor = '#dc2626'; el.focus();
+        return;
+    }
+    fecharModalOrcamento();
+    CTA.open(texto);
+}
+
+// Listeners do modal (preview ao vivo, fechar no fundo/ESC, limpar erro ao digitar)
+document.addEventListener('DOMContentLoaded', () => {
+    ['q-modelo', 'q-ano', 'q-peca', 'q-chassi'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', () => { el.style.borderColor = ''; atualizarPreviewModal(); });
+        el.addEventListener('change', atualizarPreviewModal);
+    });
+    const overlay = document.getElementById('quoteModal');
+    if (overlay) {
+        overlay.addEventListener('click', (e) => { if (e.target === overlay) fecharModalOrcamento(); });
+    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') fecharModalOrcamento();
+        // Tecla Enter/Espaço no botão flutuante
+        if ((e.key === 'Enter' || e.key === ' ') && document.activeElement?.classList.contains('whatsapp-float')) {
+            e.preventDefault();
+            abrirWhatsApp();
+        }
+    });
+});
 
 
 // Inicialização quando o DOM estiver carregado

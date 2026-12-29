@@ -800,7 +800,7 @@ section{padding-block:var(--space-section)}
 /* ===== V17 — flutuante na 1ª tela, some após o hero ===== */
 .whatsapp-float{transition:opacity .3s ease,transform .3s ease;animation:waIn .45s ease both}
 @keyframes waIn{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
-.whatsapp-float.is-hidden{opacity:0;pointer-events:none;transform:translateY(16px) scale(.94)}
+.whatsapp-float.is-hidden{animation:none!important;opacity:0!important;pointer-events:none;transform:translateY(16px) scale(.94)!important}
 .whatsapp-float.show-hero{box-shadow:0 12px 30px rgba(18,140,126,.45)}
 @media (max-width:767px){
   /* Na 1ª tela o flutuante aparece também no mobile; some ao rolar (sticky assume) */
@@ -1853,38 +1853,36 @@ document.addEventListener('DOMContentLoaded', () => {
     aplicarStatusLoja();
     setInterval(aplicarStatusLoja, 60000);
     // O botão flutuante aparece na primeira tela e some quando o card
-    // “Pedir orçamento grátis” entrar no campo de visão, evitando CTAs duplicados.
+    // “Pedir orçamento grátis” entra na área visível. A posição é calculada
+    // diretamente no scroll para funcionar de forma consistente em todos os navegadores.
     const alvoHero = document.querySelector('.hero-v4 .search-form') || document.querySelector('.hero-v4');
     const blocoOrcamento = document.querySelector('.part-cta-card');
     const flutuante = document.querySelector('.whatsapp-float');
     const stickyBar = document.querySelector('.sticky-cta');
-    let heroVisivel = false;
-    let orcamentoVisivel = false;
+    let atualizacaoAgendada = false;
     const atualizarCTAsFixos = () => {
+        atualizacaoAgendada = false;
         const mobile = window.matchMedia('(max-width: 767px)').matches;
-        // Mobile: o botão redondo fica só na primeira tela; depois o sticky assume.
-        // No card de orçamento, ambos somem para deixar o CTA do próprio card em foco.
+        const heroRect = alvoHero?.getBoundingClientRect();
+        const orcamentoRect = blocoOrcamento?.getBoundingClientRect();
+        const heroVisivel = !!heroRect && heroRect.bottom > 0 && heroRect.top < window.innerHeight;
+        const orcamentoVisivel = !!orcamentoRect && orcamentoRect.bottom > 0 && orcamentoRect.top < window.innerHeight;
+        // Mobile: depois do hero, a barra fixa assume. No card de orçamento,
+        // barra e botão flutuante somem para destacar o CTA do próprio card.
         const esconderFlutuante = orcamentoVisivel || (mobile && !heroVisivel);
         flutuante?.classList.toggle('is-hidden', esconderFlutuante);
         flutuante?.classList.toggle('show-hero', heroVisivel && !orcamentoVisivel);
         stickyBar?.classList.toggle('is-hidden', heroVisivel || orcamentoVisivel);
     };
-    if ('IntersectionObserver' in window) {
-        if (alvoHero) {
-            const heroObserver = new IntersectionObserver((entries) => {
-                heroVisivel = entries[0].isIntersecting;
-                atualizarCTAsFixos();
-            }, { threshold: 0.08 });
-            heroObserver.observe(alvoHero);
-        }
-        if (blocoOrcamento) {
-            const orcamentoObserver = new IntersectionObserver((entries) => {
-                orcamentoVisivel = entries[0].isIntersecting;
-                atualizarCTAsFixos();
-            }, { threshold: 0.12 });
-            orcamentoObserver.observe(blocoOrcamento);
-        }
-    }
+    const agendarAtualizacaoCTAs = () => {
+        if (atualizacaoAgendada) return;
+        atualizacaoAgendada = true;
+        window.requestAnimationFrame(atualizarCTAsFixos);
+    };
+    window.addEventListener('scroll', agendarAtualizacaoCTAs, { passive: true });
+    window.addEventListener('resize', agendarAtualizacaoCTAs);
+    // Define o estado correto assim que a página abre.
+    atualizarCTAsFixos();
     // Inicializar todos os módulos
     MobileMenu.init();
     SearchForm.init();

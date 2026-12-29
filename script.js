@@ -407,13 +407,13 @@ const Performance = {
 const CTA = {
     // Monta a mensagem pronta com o contexto da intenção do clique
     buildMessage: ({ modelo = '', ano = '', peca = '', categoria = '', origem = '' } = {}) => {
-        const linhas = ['Olá! Gostaria de um orçamento, por favor.'];
+        const linhas = ['Olá! Gostaria de solicitar um orçamento.'];
         if (modelo) linhas.push('Modelo: ' + modelo);
         if (ano) linhas.push('Ano: ' + ano);
         if (peca) linhas.push('Peça: ' + peca);
         if (categoria) linhas.push('Categoria: ' + categoria);
-        linhas.push('Pode me passar preço, estoque e prazo de entrega?');
-        if (origem) linhas.push('(Vim pelo site)');
+        linhas.push('');
+        if (origem) linhas.push('');
         return linhas.join('\n');
     },
     // Lê o formulário do hero (se preenchido)
@@ -573,13 +573,13 @@ function montarMensagemModal() {
     const ano = document.getElementById('q-ano')?.value || '';
     const peca = document.getElementById('q-peca')?.value.trim() || '';
     const chassi = document.getElementById('q-chassi')?.value.trim() || '';
-    const linhas = ['Olá! Gostaria de um orçamento, por favor.'];
+    const linhas = ['Olá! Gostaria de solicitar um orçamento.'];
     if (modelo) linhas.push('Modelo: ' + modelo);
     if (ano) linhas.push('Ano: ' + ano);
     if (peca) linhas.push('Peça: ' + peca);
     if (chassi) linhas.push('Chassi: ' + chassi);
-    linhas.push('Pode me passar preço, estoque e prazo de entrega?');
-    linhas.push('(Vim pelo site)');
+    linhas.push('');
+    linhas.push('');
     return { texto: linhas.join('\n'), modelo, peca };
 }
 

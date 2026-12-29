@@ -34,6 +34,29 @@
       </div>
       <span class="header-schedule top-trust"><i class="fas fa-store"></i> Loja especializada Hyundai • Peça genuína com código original</span>
       <span class="header-schedule" id="storeStatus"><i class="fas fa-clock"></i> <span class="status-dot" aria-hidden="true"></span><span class="status-txt" id="storeStatusTxt">Seg a Sex, 8h–18h • Sáb, 8h–14h</span></span>
+<script>
+(() => {
+  try {
+    const agora = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
+    const dia = agora.getDay();
+    const hora = agora.getHours() + agora.getMinutes() / 60;
+    let st;
+    if (dia >= 1 && dia <= 5) st = hora >= 8 && hora < 18
+      ? { aberto: true, txt: 'Aberto agora • fecha às 18h' }
+      : { aberto: false, txt: 'Fechado agora • abre às 8h' };
+    else if (dia === 6) st = hora >= 8 && hora < 14
+      ? { aberto: true, txt: 'Aberto agora • fecha às 14h' }
+      : { aberto: false, txt: 'Fechado agora • abre seg às 8h' };
+    else st = { aberto: false, txt: 'Fechado agora • abre seg às 8h' };
+    window.__statusLojaInicial = st;
+    const status = document.getElementById('storeStatus');
+    const texto = document.getElementById('storeStatusTxt');
+    if (status) status.classList.toggle('is-open', st.aberto);
+    if (texto) texto.textContent = st.txt;
+  } catch (_) { /* O script principal aplica o status como fallback. */ }
+})();
+</script>
+
     </div>
   </div>
   <div class="header-main">
@@ -124,7 +147,15 @@
             <button type="button" class="quick-chip" aria-pressed="false" onclick="buscaRapida(this,'bateria')">Bateria</button>
           </div>
           <button class="btn btn-whatsapp btn-pulse" onclick="consultarWhatsApp()"><i class="fab fa-whatsapp"></i> Consultar preço no WhatsApp</button>
-          <p class="form-note"><i class="fas fa-bolt"></i> <span class="status-inline" id="heroStatus">Resposta em minutos no horário comercial</span> • Sem compromisso • Peças com garantia</p>
+          <p class="form-note"><i class="fas fa-bolt"></i> <span class="status-inline" id="heroStatus">Resposta em minutos no horário comercial</span>
+            <script>
+              if (window.__statusLojaInicial) {
+                const heroStatusInicial = document.getElementById('heroStatus');
+                if (heroStatusInicial) heroStatusInicial.textContent = window.__statusLojaInicial.aberto
+                  ? 'Estamos online agora — resposta em minutos'
+                  : 'Fora do horário: deixe seu pedido e respondemos na abertura';
+              }
+            </script> • Sem compromisso • Peças com garantia</p>
         </div>
       </div>
       <div class="hero-store-card">
@@ -414,7 +445,7 @@
 </div>
 
 <!-- Barra fixa mobile: orçamento em 1 toque -->
-<div class="sticky-cta">
+<div class="sticky-cta is-hidden">
   <a class="btn btn-call" href="https://wa.me/5511951582671" aria-label="Enviar mensagem pelo WhatsApp"><i class="fab fa-whatsapp"></i></a>
   <button class="btn btn-whatsapp" onclick="abrirModalOrcamento()"><i class="fab fa-whatsapp"></i> Pedir orçamento grátis</button>
 </div>

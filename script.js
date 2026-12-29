@@ -415,7 +415,7 @@ const CTA = {
         if (peca) linhas.push('Peça: ' + peca);
         if (categoria) linhas.push('Categoria: ' + categoria);
         linhas.push('Pode me passar preço, estoque e prazo de entrega?');
-        if (origem) linhas.push('(Vim pelo site — ' + origem + ')');
+        if (origem) linhas.push('(Vim pelo site)');
         return linhas.join('\n');
     },
     // Lê o formulário do hero (se preenchido)
@@ -581,7 +581,7 @@ function montarMensagemModal() {
     if (peca) linhas.push('Peça: ' + peca);
     if (chassi) linhas.push('Chassi: ' + chassi);
     linhas.push('Pode me passar preço, estoque e prazo de entrega?');
-    linhas.push('(Vim pelo site — orçamento rápido)');
+    linhas.push('(Vim pelo site)');
     return { texto: linhas.join('\n'), modelo, peca };
 }
 

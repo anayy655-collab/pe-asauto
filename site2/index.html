@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://files.manuscdn.com">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"AutoPartsStore","name":"Hyundai Autopeças","description":"Loja especializada em peças genuínas e compatíveis Hyundai com garantia.","telephone":"+55-11-95158-2671","email":"contato@autopecastore.com","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"14:00"}],"areaServed":"BR","makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Product","name":"Peças genuínas Hyundai"}},{"@type":"Offer","itemOffered":{"@type":"Product","name":"Peças compatíveis Hyundai"}}]}
+{"@context":"https://schema.org","@type":"AutoPartsStore","name":"Hyundai Autopeças","description":"Loja especializada em peças genuínas e compatíveis Hyundai com garantia.","telephone":"+55-11-95158-2671","email":"contato@autopecastore.com","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"07:00","closes":"21:00"}],"areaServed":"BR","makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Product","name":"Peças genuínas Hyundai"}},{"@type":"Offer","itemOffered":{"@type":"Product","name":"Peças compatíveis Hyundai"}}]}
 </script>
 <title>Hyundai Autopeças | Peças Genuínas Hyundai — HB20, Creta, Tucson e mais</title>
 <meta name="description" content="Especialistas em peças Hyundai: genuínas e compatíveis com garantia para HB20, HB20S, Creta, Tucson, ix35, Elantra e outros. Confirme pelo chassi e peça orçamento no WhatsApp.">
@@ -33,7 +33,7 @@
         <span><i class="fas fa-envelope"></i> <a href="mailto:contato@autopecastore.com">contato@autopecastore.com</a></span>
       </div>
       <span class="header-schedule top-trust"><i class="fas fa-store"></i> Loja especializada Hyundai • Peça genuína com código original</span>
-      <span class="header-schedule" id="storeStatus"><i class="fas fa-clock"></i> <span class="status-dot" aria-hidden="true"></span><span class="status-txt" id="storeStatusTxt">Seg a Sex, 8h–18h • Sáb, 8h–14h</span></span>
+      <span class="header-schedule" id="storeStatus"><i class="fas fa-clock"></i> <span class="status-dot" aria-hidden="true"></span><span class="status-txt" id="storeStatusTxt">Todos os dias, 7h–21h</span></span>
 <script>
 (() => {
   try {
@@ -41,13 +41,9 @@
     const dia = agora.getDay();
     const hora = agora.getHours() + agora.getMinutes() / 60;
     let st;
-    if (dia >= 1 && dia <= 5) st = hora >= 8 && hora < 18
-      ? { aberto: true, txt: 'Aberto agora • fecha às 18h' }
-      : { aberto: false, txt: 'Fechado agora • abre às 8h' };
-    else if (dia === 6) st = hora >= 8 && hora < 14
-      ? { aberto: true, txt: 'Aberto agora • fecha às 14h' }
-      : { aberto: false, txt: 'Fechado agora • abre seg às 8h' };
-    else st = { aberto: false, txt: 'Fechado agora • abre seg às 8h' };
+    st = hora >= 7 && hora < 21
+      ? { aberto: true, txt: 'Aberto agora • fecha às 21h' }
+      : { aberto: false, txt: 'Fechado agora • abre às 7h' };
     window.__statusLojaInicial = st;
     const status = document.getElementById('storeStatus');
     const texto = document.getElementById('storeStatusTxt');
@@ -335,7 +331,7 @@
       <div class="contact-card">
         <div class="contact-icon"><i class="fas fa-clock"></i></div>
         <h3>Horário de atendimento</h3>
-        <p>Segunda a sexta: 8h às 18h<br>Sábado: 8h às 14h</p>
+        <p>Todos os dias: 7h às 21h</p>
         <button class="btn btn-primary" onclick="abrirModalOrcamento()">Solicitar orçamento</button>
       </div>
     </div>
@@ -380,7 +376,7 @@
         <ul>
           <li><a href="https://wa.me/5511951582671"><i class="fab fa-whatsapp"></i> (11) 95158-2671</a></li>
           <li><a href="mailto:contato@autopecastore.com"><i class="fas fa-envelope"></i> contato@autopecastore.com</a></li>
-          <li><i class="fas fa-clock"></i> Seg a Sex, 8h–18h • Sáb, 8h–14h</li>
+          <li><i class="fas fa-clock"></i> Todos os dias, 7h–21h</li>
         </ul>
       </div>
     </div>

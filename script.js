@@ -1,8 +1,9 @@
-// ConfiguraÃ§Ãµes globais
+/* ===== JS embutido (script.js) ===== */
+// Configurações globais
 const CONFIG = {
     whatsappNumber: '5511946358091',
     whatsappBaseUrl: 'https://wa.me/',
-    whatsappMessage: 'OlÃ¡, gostaria de solicitar um orÃ§amento:\nAno/Modelo do VeÃ­culo:\nPeÃ§a/s:\nChassi (Opcional):',
+    whatsappMessage: 'Olá, gostaria de solicitar um orçamento:\nAno/Modelo do Veículo:\nPeça/s:\nChassi (Opcional):',
     businessHours: {
         start: 8,
         end: 18,
@@ -11,22 +12,22 @@ const CONFIG = {
     }
 };
 
-// UtilitÃ¡rios
+// Utilitários
 const Utils = {
     // Formatar mensagem para WhatsApp
     formatWhatsAppMessage: (message) => {
         return encodeURIComponent(message);
     },
 
-    // Verificar se estÃ¡ em horÃ¡rio comercial
+    // Verificar se está em horário comercial
     isBusinessHours: () => {
         const now = new Date();
-        const day = now.getDay(); // 0 = domingo, 6 = sÃ¡bado
+        const day = now.getDay(); // 0 = domingo, 6 = sábado
         const hour = now.getHours();
 
         if (day === 0) return false; // Domingo fechado
         
-        if (day === 6) { // SÃ¡bado
+        if (day === 6) { // Sábado
             return hour >= CONFIG.businessHours.saturday.start && hour < CONFIG.businessHours.saturday.end;
         }
         
@@ -64,7 +65,7 @@ const Utils = {
         };
     },
 
-    // Detectar se Ã© dispositivo mÃ³vel
+    // Detectar se é dispositivo móvel
     isMobile: () => {
         return window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
     }
@@ -78,8 +79,9 @@ const MobileMenu = {
         
         if (toggle && nav) {
             toggle.addEventListener('click', () => {
-                toggle.classList.toggle('active');
-                nav.classList.toggle('active');
+                const aberto = nav.classList.toggle('active');
+                toggle.classList.toggle('active', aberto);
+                toggle.setAttribute('aria-expanded', aberto ? 'true' : 'false');
             });
 
             // Fechar menu ao clicar em um link
@@ -102,37 +104,12 @@ const MobileMenu = {
     }
 };
 
-// AnimaÃ§Ãµes e efeitos visuais
+// Animações e efeitos visuais
 const Animations = {
-    // Contador animado para estatÃ­sticas
-    animateCounters: () => {
-        const counters = document.querySelectorAll('.stat-number');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const counter = entry.target;
-                    const target = parseInt(counter.textContent.replace(/[^\d]/g, ''));
-                    const suffix = counter.textContent.replace(/[\d]/g, '');
-                    let current = 0;
-                    const increment = target / 100;
-                    const timer = setInterval(() => {
-                        current += increment;
-                        if (current >= target) {
-                            counter.textContent = target + suffix;
-                            clearInterval(timer);
-                        } else {
-                            counter.textContent = Math.floor(current) + suffix;
-                        }
-                    }, 20);
-                    observer.unobserve(counter);
-                }
-            });
-        });
+    // Contador animado para estatísticas
+    animateCounters: () => {},
 
-        counters.forEach(counter => observer.observe(counter));
-    },
-
-    // AnimaÃ§Ã£o de entrada dos elementos
+    // Animação de entrada dos elementos
     fadeInOnScroll: () => {
         const elements = document.querySelectorAll('.catalog-item, .stat-item, .benefit-item');
         const observer = new IntersectionObserver((entries) => {
@@ -166,7 +143,7 @@ const Animations = {
     }
 };
 
-// Funcionalidades do formulÃ¡rio de busca
+// Funcionalidades do formulário de busca
 const SearchForm = {
     init: () => {
         SearchForm.setupEventListeners();
@@ -186,7 +163,7 @@ const SearchForm = {
             }
         });
 
-        // Auto-complete para peÃ§as
+        // Auto-complete para peças
         if (partInput) {
             partInput.addEventListener('input', Utils.debounce(SearchForm.showSuggestions, 300));
         }
@@ -219,7 +196,7 @@ const SearchForm = {
 
         const suggestions = [
             'Para-choque dianteiro', 'Para-choque traseiro', 'Farol', 'Lanterna',
-            'Retrovisor', 'Filtro de ar', 'Filtro de Ã³leo', 'Vela de igniÃ§Ã£o',
+            'Retrovisor', 'Filtro de ar', 'Filtro de óleo', 'Vela de ignição',
             'Correia dentada', 'Pastilha de freio', 'Disco de freio', 'Amortecedor',
             'Mola', 'Bateria', 'Alternador', 'Motor de partida'
         ].filter(item => item.toLowerCase().includes(value));
@@ -228,7 +205,7 @@ const SearchForm = {
     },
 
     displaySuggestions: (input, suggestions) => {
-        // Remove sugestÃµes anteriores
+        // Remove sugestões anteriores
         const existingSuggestions = document.querySelector('.suggestions-list');
         if (existingSuggestions) {
             existingSuggestions.remove();
@@ -281,7 +258,7 @@ const SearchForm = {
         input.parentElement.style.position = 'relative';
         input.parentElement.appendChild(suggestionsList);
 
-        // Fechar sugestÃµes ao clicar fora
+        // Fechar sugestões ao clicar fora
         document.addEventListener('click', (e) => {
             if (!input.contains(e.target) && !suggestionsList.contains(e.target)) {
                 suggestionsList.remove();
@@ -290,45 +267,6 @@ const SearchForm = {
     }
 };
 
-// Gerenciamento de cookies
-const CookieManager = {
-    init: () => {
-        if (!CookieManager.hasConsent()) {
-            CookieManager.showNotice();
-        }
-    },
-
-    hasConsent: () => {
-        return localStorage.getItem('cookie_consent') === 'accepted';
-    },
-
-    showNotice: () => {
-        const notice = document.getElementById('cookieNotice');
-        if (notice) {
-            notice.style.display = 'block';
-        }
-    },
-
-    hideNotice: () => {
-        const notice = document.getElementById('cookieNotice');
-        if (notice) {
-            notice.style.display = 'none';
-        }
-    },
-
-    accept: () => {
-        localStorage.setItem('cookie_consent', 'accepted');
-        CookieManager.hideNotice();
-        
-        // Inicializar analytics ou outros scripts que dependem de cookies
-        CookieManager.initAnalytics();
-    },
-
-    initAnalytics: () => {
-        // Aqui vocÃª pode adicionar Google Analytics, Facebook Pixel, etc.
-        console.log('Analytics inicializado');
-    }
-};
 
 // Funcionalidades principais do site
 const SiteFeatures = {
@@ -339,22 +277,7 @@ const SiteFeatures = {
         SiteFeatures.setupTouchOptimizations();
     },
 
-    setupWhatsAppNotification: () => {
-        const badge = document.querySelector('.notification-badge');
-        if (badge) {
-            // Simular notificaÃ§Ãµes
-            setInterval(() => {
-                const currentCount = parseInt(badge.textContent);
-                if (Math.random() > 0.7) { // 30% chance de nova mensagem
-                    badge.textContent = currentCount + 1;
-                    badge.style.animation = 'pulse 0.5s ease-in-out';
-                    setTimeout(() => {
-                        badge.style.animation = '';
-                    }, 500);
-                }
-            }, 30000); // A cada 30 segundos
-        }
-    },
+    setupWhatsAppNotification: () => {},
 
     setupSmoothScrolling: () => {
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -383,10 +306,10 @@ const SiteFeatures = {
 
     setupTouchOptimizations: () => {
         if (Utils.isMobile()) {
-            // Adicionar classe para otimizaÃ§Ãµes de toque
+            // Adicionar classe para otimizações de toque
             document.body.classList.add('touch-device');
             
-            // Melhorar a experiÃªncia de toque em botÃµes
+            // Melhorar a experiência de toque em botões
             const buttons = document.querySelectorAll('.btn, .model-btn, .btn-catalog');
             buttons.forEach(button => {
                 button.addEventListener('touchstart', function() {
@@ -404,7 +327,7 @@ const SiteFeatures = {
         const formData = new FormData(form);
         const data = Object.fromEntries(formData);
         
-        // ValidaÃ§Ã£o bÃ¡sica
+        // Validação básica
         const requiredFields = form.querySelectorAll('[required]');
         let isValid = true;
         
@@ -435,14 +358,14 @@ const SiteFeatures = {
             telefone: 'Telefone',
             modelo: 'Modelo',
             ano: 'Ano',
-            peca: 'PeÃ§a',
+            peca: 'Peça',
             mensagem: 'Mensagem'
         };
         return labels[fieldName] || fieldName;
     }
 };
 
-// OtimizaÃ§Ãµes de performance
+// Otimizações de performance
 const Performance = {
     init: () => {
         Performance.lazyLoadImages();
@@ -469,7 +392,7 @@ const Performance = {
         let ticking = false;
         
         function updateScrollPosition() {
-            // Aqui vocÃª pode adicionar lÃ³gica para otimizar elementos durante o scroll
+            // Aqui você pode adicionar lógica para otimizar elementos durante o scroll
             ticking = false;
         }
         
@@ -482,83 +405,275 @@ const Performance = {
     }
 };
 
-// FunÃ§Ãµes globais chamadas pelos botÃµes
+// ===== CTAs de WhatsApp otimizados para conversão =====
+const CTA = {
+    // Monta a mensagem pronta com o contexto da intenção do clique
+    buildMessage: ({ modelo = '', ano = '', peca = '', categoria = '', origem = '' } = {}) => {
+        const linhas = ['Olá! Gostaria de um orçamento, por favor.'];
+        if (modelo) linhas.push('Modelo: ' + modelo);
+        if (ano) linhas.push('Ano: ' + ano);
+        if (peca) linhas.push('Peça: ' + peca);
+        if (categoria) linhas.push('Categoria: ' + categoria);
+        linhas.push('Pode me passar preço, estoque e prazo de entrega?');
+        if (origem) linhas.push('(Vim pelo site — ' + origem + ')');
+        return linhas.join('\n');
+    },
+    // Lê o formulário do hero (se preenchido)
+    heroData: () => {
+        const sel = document.getElementById('modelo');
+        const modelo = sel && sel.value ? sel.selectedOptions[0].text : '';
+        return {
+            modelo,
+            ano: document.getElementById('ano')?.value || '',
+            peca: document.getElementById('peca')?.value.trim() || ''
+        };
+    },
+    open: (msg) => { Utils.openWhatsApp(msg); }
+};
+
 function consultarWhatsApp(modelo, ano, peca) {
-    Utils.openWhatsApp(CONFIG.whatsappMessage);
+    const d = CTA.heroData();
+    const msg = CTA.buildMessage({
+        modelo: modelo || d.modelo,
+        ano: ano || d.ano,
+        peca: peca || d.peca,
+        origem: 'busca do hero'
+    });
+    CTA.open(msg);
 }
 
 function consultarCategoria(categoria) {
     const categorias = {
-        'carroceria': 'Carroceria (Para-choques, Retrovisores, Lanternas, FarÃ³is)',
-        'motor': 'Motor (Filtros, Correias, Velas, Ã“leo)',
-        'freios': 'Freios (Pastilhas, Discos, Tambores)',
-        'eletrica': 'ElÃ©trica (Bateria, Alternador, Motor de Partida)',
-        'ar-condicionado': 'Ar Condicionado (Compressor, Condensador, Filtros)',
-        'suspensao': 'SuspensÃ£o (Amortecedores, Molas, Buchas)'
+        'carroceria': 'Carroceria — para-choques, retrovisores, lanternas, faróis',
+        'motor': 'Motor — filtros, correias, velas, óleo',
+        'freios': 'Freios — pastilhas, discos, tambores',
+        'eletrica': 'Elétrica — bateria, alternador, motor de partida',
+        'ar-condicionado': 'Ar-condicionado — compressor, condensador, filtros',
+        'suspensao': 'Suspensão — amortecedores, molas, buchas'
     };
-    
-    Utils.openWhatsApp(CONFIG.whatsappMessage);
+    const d = CTA.heroData();
+    CTA.open(CTA.buildMessage({
+        modelo: d.modelo,
+        ano: d.ano,
+        peca: d.peca,
+        categoria: categorias[categoria] || categoria,
+        origem: 'catálogo'
+    }));
 }
 
 function solicitarOrcamento() {
-    Utils.openWhatsApp(CONFIG.whatsappMessage);
+    abrirModalOrcamento();
 }
 
 function falarEspecialista() {
-    Utils.openWhatsApp(CONFIG.whatsappMessage);
+    const d = CTA.heroData();
+    CTA.open(CTA.buildMessage({
+        modelo: d.modelo,
+        ano: d.ano,
+        peca: d.peca,
+        origem: 'falar com especialista'
+    }));
 }
 
 function selecionarModelo(modelo) {
     const modelos = {
-        'hb20': 'HB20',
-        'hb20s': 'HB20S',
-        'creta': 'Creta',
-        'tucson': 'Tucson',
-        'ix35': 'ix35',
-        'elantra': 'Elantra'
+        'hb20': 'HB20', 'hb20s': 'HB20S', 'creta': 'Creta',
+        'tucson': 'Tucson', 'ix35': 'ix35', 'elantra': 'Elantra'
     };
-    
-    // Atualizar o select do formulÃ¡rio
     const modelSelect = document.getElementById('modelo');
     if (modelSelect) {
         modelSelect.value = modelo;
         SearchForm.saveFormData();
     }
-    
-    Utils.openWhatsApp(CONFIG.whatsappMessage);
+    // Abre o modal já com o modelo preenchido — menos fricção, mais orçamentos
+    abrirModalOrcamento({ modelo: modelos[modelo] || modelo });
+}
+
+function consultarPeca(peca) {
+    const d = CTA.heroData();
+    abrirModalOrcamento({ modelo: d.modelo, ano: d.ano, peca: peca });
 }
 
 function abrirWhatsApp() {
-    Utils.openWhatsApp(CONFIG.whatsappMessage);
+    const d = CTA.heroData();
+    CTA.open(CTA.buildMessage({
+        modelo: d.modelo,
+        ano: d.ano,
+        peca: d.peca,
+        origem: 'botão flutuante'
+    }));
 }
 
-function aceitarCookies() {
-    CookieManager.accept();
+
+// ===== V5: status comercial (America/Sao_Paulo), 1-toque e UX =====
+function agoraSP() {
+    try {
+        const s = new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' });
+        return new Date(s);
+    } catch (e) { return new Date(); }
+}
+function statusLoja() {
+    const d = agoraSP(), dia = d.getDay(), h = d.getHours() + d.getMinutes() / 60;
+    if (dia >= 1 && dia <= 5) return h >= 8 && h < 18 ? { aberto: true, txt: 'Aberto agora • fecha às 18h' } : { aberto: false, txt: 'Fechado agora • abre às 8h' };
+    if (dia === 6) return h >= 8 && h < 14 ? { aberto: true, txt: 'Aberto agora • fecha às 14h' } : { aberto: false, txt: 'Fechado agora • abre seg às 8h' };
+    return { aberto: false, txt: 'Fechado agora • abre seg às 8h' };
+}
+function aplicarStatusLoja() {
+    const st = statusLoja(), el = document.getElementById('storeStatus'), txt = document.getElementById('storeStatusTxt'), hero = document.getElementById('heroStatus');
+    if (el) el.classList.toggle('is-open', st.aberto);
+    if (txt) txt.textContent = st.txt;
+    if (hero) hero.textContent = st.aberto ? 'Estamos online agora — resposta em minutos' : 'Fora do horário: deixe seu pedido e respondemos na abertura';
+}
+function buscaRapida(btn, termo) {
+    const input = document.getElementById('peca');
+    if (input) { input.value = termo; input.focus({ preventScroll: false }); }
+    document.querySelectorAll('.quick-chip').forEach(c => c.setAttribute('aria-pressed', c === btn ? 'true' : 'false'));
+}
+function consultarPecaDireto(peca) {
+    const d = CTA.heroData();
+    CTA.open(CTA.buildMessage({ modelo: d.modelo, ano: d.ano, peca: peca, origem: 'peça em destaque' }));
+}
+function marcarErro(idCampo, idErro, invalido) {
+    const campo = document.getElementById(idCampo), erro = document.getElementById(idErro);
+    if (campo) campo.classList.toggle('is-invalid', invalido);
+    if (erro) erro.classList.toggle('show', invalido);
+    return !invalido;
 }
 
-function opcoesCookies() {
-    alert('Funcionalidade de opÃ§Ãµes de cookies em desenvolvimento. Por enquanto, vocÃª pode aceitar ou recusar todos os cookies.');
+// ===== Modal de orçamento rápido =====
+function abrirModalOrcamento(prefill = {}) {
+    const modal = document.getElementById('quoteModal');
+    if (!modal) { solicitarOrcamentoDireto(); return; }
+    const d = CTA.heroData();
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
+    setVal('q-modelo', prefill.modelo || d.modelo);
+    setVal('q-ano', prefill.ano || d.ano);
+    setVal('q-peca', prefill.peca || d.peca);
+    ['q-modelo', 'q-peca'].forEach(id => marcarErro(id, 'err-' + id, false));
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    atualizarPreviewModal();
+    setTimeout(() => {
+        const faltaModelo = !document.getElementById('q-modelo')?.value;
+        const alvo = faltaModelo ? document.getElementById('q-modelo') : document.getElementById('q-peca');
+        alvo?.focus();
+    }, 60);
 }
 
-function saibaMais() {
-    alert('Usamos cookies para melhorar sua experiÃªncia de navegaÃ§Ã£o, personalizar conteÃºdo e analisar nosso trÃ¡fego. Ao continuar navegando, vocÃª concorda com nossa polÃ­tica de cookies.');
+function fecharModalOrcamento() {
+    const modal = document.getElementById('quoteModal');
+    if (modal) modal.classList.remove('open');
+    document.body.style.overflow = '';
 }
 
-// InicializaÃ§Ã£o quando o DOM estiver carregado
+function solicitarOrcamentoDireto() {
+    CTA.open(CTA.buildMessage({ origem: 'orçamento rápido' }));
+}
+
+function montarMensagemModal() {
+    const modelo = document.getElementById('q-modelo')?.value || '';
+    const ano = document.getElementById('q-ano')?.value || '';
+    const peca = document.getElementById('q-peca')?.value.trim() || '';
+    const chassi = document.getElementById('q-chassi')?.value.trim() || '';
+    const linhas = ['Olá! Gostaria de um orçamento, por favor.'];
+    if (modelo) linhas.push('Modelo: ' + modelo);
+    if (ano) linhas.push('Ano: ' + ano);
+    if (peca) linhas.push('Peça: ' + peca);
+    if (chassi) linhas.push('Chassi: ' + chassi);
+    linhas.push('Pode me passar preço, estoque e prazo de entrega?');
+    linhas.push('(Vim pelo site — orçamento rápido)');
+    return { texto: linhas.join('\n'), modelo, peca };
+}
+
+function atualizarPreviewModal() {
+    const prev = document.getElementById('q-preview-text');
+    if (!prev) return;
+    const { texto, modelo, peca } = montarMensagemModal();
+    prev.textContent = (modelo || peca)
+        ? texto
+        : 'Preencha modelo e peça para ver a mensagem pronta.';
+}
+
+function enviarOrcamentoModal() {
+    const { texto, modelo, peca } = montarMensagemModal();
+    const okModelo = marcarErro('q-modelo', 'err-q-modelo', !modelo);
+    const okPeca = marcarErro('q-peca', 'err-q-peca', !peca);
+    if (!okModelo) { document.getElementById('q-modelo')?.focus(); return; }
+    if (!okPeca) { document.getElementById('q-peca')?.focus(); return; }
+    fecharModalOrcamento();
+    CTA.open(texto);
+}
+
+// Listeners do modal (preview ao vivo, fechar no fundo/ESC, limpar erro ao digitar)
 document.addEventListener('DOMContentLoaded', () => {
-    // Inicializar todos os mÃ³dulos
+    ['q-modelo', 'q-ano', 'q-peca', 'q-chassi'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', () => { el.style.borderColor = ''; el.classList.remove('is-invalid'); const er = document.getElementById('err-' + id); if (er) er.classList.remove('show'); atualizarPreviewModal(); });
+        el.addEventListener('change', atualizarPreviewModal);
+    });
+    const overlay = document.getElementById('quoteModal');
+    if (overlay) {
+        overlay.addEventListener('click', (e) => { if (e.target === overlay) fecharModalOrcamento(); });
+    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') fecharModalOrcamento();
+        // Tecla Enter/Espaço no botão flutuante
+        if ((e.key === 'Enter' || e.key === ' ') && document.activeElement?.classList.contains('whatsapp-float')) {
+            e.preventDefault();
+            abrirWhatsApp();
+        }
+    });
+});
+
+
+// Inicialização quando o DOM estiver carregado
+document.addEventListener('DOMContentLoaded', () => {
+    aplicarStatusLoja();
+    setInterval(aplicarStatusLoja, 60000);
+    // O botão flutuante aparece na primeira tela e some quando o card
+    // “Pedir orçamento grátis” entra na área visível. A posição é calculada
+    // diretamente no scroll para funcionar de forma consistente em todos os navegadores.
+    const alvoHero = document.querySelector('.hero-v4 .search-form') || document.querySelector('.hero-v4');
+    const blocoOrcamento = document.querySelector('.part-cta-card');
+    const flutuante = document.querySelector('.whatsapp-float');
+    const stickyBar = document.querySelector('.sticky-cta');
+    let atualizacaoAgendada = false;
+    const atualizarCTAsFixos = () => {
+        atualizacaoAgendada = false;
+        const mobile = window.matchMedia('(max-width: 767px)').matches;
+        const heroRect = alvoHero?.getBoundingClientRect();
+        const orcamentoRect = blocoOrcamento?.getBoundingClientRect();
+        const heroVisivel = !!heroRect && heroRect.bottom > 0 && heroRect.top < window.innerHeight;
+        const orcamentoVisivel = !!orcamentoRect && orcamentoRect.bottom > 0 && orcamentoRect.top < window.innerHeight;
+        // Mobile: depois do hero, a barra fixa assume. No card de orçamento,
+        // barra e botão flutuante somem para destacar o CTA do próprio card.
+        const esconderFlutuante = orcamentoVisivel || (mobile && !heroVisivel);
+        flutuante?.classList.toggle('is-hidden', esconderFlutuante);
+        flutuante?.classList.toggle('show-hero', heroVisivel && !orcamentoVisivel);
+        stickyBar?.classList.toggle('is-hidden', heroVisivel || orcamentoVisivel);
+    };
+    const agendarAtualizacaoCTAs = () => {
+        if (atualizacaoAgendada) return;
+        atualizacaoAgendada = true;
+        window.requestAnimationFrame(atualizarCTAsFixos);
+    };
+    window.addEventListener('scroll', agendarAtualizacaoCTAs, { passive: true });
+    window.addEventListener('resize', agendarAtualizacaoCTAs);
+    // Define o estado correto assim que a página abre.
+    atualizarCTAsFixos();
+    // Inicializar todos os módulos
     MobileMenu.init();
     SearchForm.init();
-    CookieManager.init();
     SiteFeatures.init();
     Performance.init();
     
-    // Inicializar animaÃ§Ãµes
+    // Inicializar animações
     Animations.animateCounters();
     Animations.fadeInOnScroll();
     Animations.parallaxEffect();
     
-    // Adicionar estilos dinÃ¢micos para sugestÃµes
+    // Adicionar estilos dinâmicos para sugestões
     const style = document.createElement('style');
     style.textContent = `
         .suggestions-list::-webkit-scrollbar {
@@ -593,41 +708,43 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
     document.head.appendChild(style);
     
-    console.log('ðŸš— Casa do Hyundai - Site carregado com sucesso!');
+    console.log('🚗 Casa do Hyundai - Site carregado com sucesso!');
 });
 
-// Adicionar listener para mudanÃ§as de visibilidade da pÃ¡gina
+// Adicionar listener para mudanças de visibilidade da página
 document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
-        // PÃ¡gina ficou visÃ­vel - pode atualizar dados
-        console.log('PÃ¡gina ativa');
+        // Página ficou visível - pode atualizar dados
+        console.log('Página ativa');
     } else {
-        // PÃ¡gina ficou oculta - pode pausar animaÃ§Ãµes
-        console.log('PÃ¡gina inativa');
+        // Página ficou oculta - pode pausar animações
+        console.log('Página inativa');
     }
 });
 
 // Tratamento de erros globais
 window.addEventListener('error', (event) => {
     console.error('Erro capturado:', event.error);
-    // Aqui vocÃª pode enviar erros para um serviÃ§o de monitoramento
+    // Aqui você pode enviar erros para um serviço de monitoramento
 });
 
-// OtimizaÃ§Ã£o para orientaÃ§Ã£o da tela em dispositivos mÃ³veis
+// Otimização para orientação da tela em dispositivos móveis
 window.addEventListener('orientationchange', () => {
     setTimeout(() => {
-        // Recalcular layouts apÃ³s mudanÃ§a de orientaÃ§Ã£o
+        // Recalcular layouts após mudança de orientação
         window.dispatchEvent(new Event('resize'));
     }, 100);
 });
 
-// Exportar para uso global se necessÃ¡rio
+// Exportar para uso global se necessário
 window.HyundaiSite = {
     Utils,
     MobileMenu,
     Animations,
     SearchForm,
-    CookieManager,
     SiteFeatures,
     Performance
 };
+
+// Ano atual no rodapé
+(function(){var y=document.getElementById('year'); if(y) y.textContent = new Date().getFullYear();})();

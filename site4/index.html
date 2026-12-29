@@ -875,7 +875,7 @@ section{padding-block:var(--space-section)}
       <div class="hero-content">
         <span class="hero-badge"><i class="fas fa-store"></i> LOJA ESPECIALIZADA HYUNDAI • PEÇAS GENUÍNAS E COMPATÍVEIS</span>
         <h1>Autopeças <span class="highlight">Hyundai</span>: peça certa, sem erro</h1>
-        <p>Farol, freio, filtro, amortecedor e bateria com estoque e garantia para HB20, HB20S, Creta, Tucson, ix35 e Elantra. Envie modelo, ano ou chassi e receba preço no WhatsApp.</p>
+        <p>Estoque completo de peças originais Hyundai com garantia e nota fiscal de fábrica, entre em contato e solicite seu orçamento.</p>
         <ul class="hero-proofs" aria-label="Compromissos da loja">
           <li><i class="fas fa-barcode"></i> Peça certa pelo chassi</li>
           <li><i class="fas fa-shield-alt"></i> Garantia em todas as peças</li>
@@ -1636,7 +1636,7 @@ const CTA = {
         if (peca) linhas.push('Peça: ' + peca);
         if (categoria) linhas.push('Categoria: ' + categoria);
         linhas.push('Pode me passar preço, estoque e prazo de entrega?');
-        if (origem) linhas.push('(Vim pelo site — ' + origem + ')');
+        if (origem) linhas.push('(Vim pelo site)');
         return linhas.join('\n');
     },
     // Lê o formulário do hero (se preenchido)
@@ -1802,7 +1802,7 @@ function montarMensagemModal() {
     if (peca) linhas.push('Peça: ' + peca);
     if (chassi) linhas.push('Chassi: ' + chassi);
     linhas.push('Pode me passar preço, estoque e prazo de entrega?');
-    linhas.push('(Vim pelo site — orçamento rápido)');
+    linhas.push('(Vim pelo site)');
     return { texto: linhas.join('\n'), modelo, peca };
 }
 

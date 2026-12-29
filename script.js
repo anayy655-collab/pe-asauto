@@ -1,7 +1,7 @@
 /* ===== JS embutido (script.js) ===== */
 // Configurações globais
 const CONFIG = {
-    whatsappNumber: '5511946358091',
+    whatsappNumber: '5511951582671',
     whatsappBaseUrl: 'https://wa.me/',
     whatsappMessage: 'Olá, gostaria de solicitar um orçamento:\nAno/Modelo do Veículo:\nPeça/s:\nChassi (Opcional):',
     businessHours: {

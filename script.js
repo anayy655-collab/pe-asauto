@@ -5,10 +5,10 @@ const CONFIG = {
     whatsappBaseUrl: 'https://wa.me/',
     whatsappMessage: 'Olá, gostaria de solicitar um orçamento:\nAno/Modelo do Veículo:\nPeça/s:\nChassi (Opcional):',
     businessHours: {
-        start: 8,
-        end: 18,
-        saturday: { start: 8, end: 14 },
-        sunday: false
+        start: 7,
+        end: 21,
+        saturday: { start: 7, end: 21 },
+        sunday: { start: 7, end: 21 }
     }
 };
 
@@ -25,14 +25,12 @@ const Utils = {
         const day = now.getDay(); // 0 = domingo, 6 = sábado
         const hour = now.getHours();
 
-        if (day === 0) return false; // Domingo fechado
-        
-        if (day === 6) { // Sábado
-            return hour >= CONFIG.businessHours.saturday.start && hour < CONFIG.businessHours.saturday.end;
-        }
-        
-        // Segunda a sexta
-        return hour >= CONFIG.businessHours.start && hour < CONFIG.businessHours.end;
+        const schedule = day === 0
+            ? CONFIG.businessHours.sunday
+            : day === 6
+                ? CONFIG.businessHours.saturday
+                : CONFIG.businessHours;
+        return hour >= schedule.start && hour < schedule.end;
     },
 
     // Abrir WhatsApp
@@ -513,10 +511,10 @@ function agoraSP() {
     } catch (e) { return new Date(); }
 }
 function statusLoja() {
-    const d = agoraSP(), dia = d.getDay(), h = d.getHours() + d.getMinutes() / 60;
-    if (dia >= 1 && dia <= 5) return h >= 8 && h < 18 ? { aberto: true, txt: 'Aberto agora • fecha às 18h' } : { aberto: false, txt: 'Fechado agora • abre às 8h' };
-    if (dia === 6) return h >= 8 && h < 14 ? { aberto: true, txt: 'Aberto agora • fecha às 14h' } : { aberto: false, txt: 'Fechado agora • abre seg às 8h' };
-    return { aberto: false, txt: 'Fechado agora • abre seg às 8h' };
+    const d = agoraSP(), h = d.getHours() + d.getMinutes() / 60;
+    return h >= 7 && h < 21
+        ? { aberto: true, txt: 'Aberto agora • fecha às 21h' }
+        : { aberto: false, txt: 'Fechado agora • abre às 7h' };
 }
 function aplicarStatusLoja() {
     const st = statusLoja(), el = document.getElementById('storeStatus'), txt = document.getElementById('storeStatusTxt'), hero = document.getElementById('heroStatus');

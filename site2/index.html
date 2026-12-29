@@ -634,6 +634,142 @@ section{padding-block:clamp(2.75rem,2.2rem + 2vw,4rem)}
   .hero-store-img{min-height:260px}
 }
 
+
+/* ===== V12 — harmonização: hierarquia, ritmo e dimensões ===== */
+:root{
+  --space-section:clamp(3rem,2.6rem + 2vw,4.5rem);
+  --space-head:clamp(1.6rem,1.35rem + 1.1vw,2.25rem);
+  --fs-h2:clamp(1.6rem,1.3rem + 1.4vw,2.2rem);
+}
+section{padding-block:var(--space-section)}
+.section-header,.catalog-header{margin-bottom:var(--space-head)}
+.section-header h2,.catalog-header h2{line-height:1.22}
+.section-header p,.catalog-header p{font-size:1rem;line-height:1.6;margin-top:.65rem}
+.container{padding-inline:clamp(18px,4vw,28px)}
+/* Hero: coluna única até 1024px (tablet sem aperto), respiro equilibrado */
+.hero-v4-grid{padding-top:clamp(1.9rem,1.5rem + 2vw,3rem);padding-bottom:clamp(2.4rem,2rem + 2vw,3.4rem);gap:clamp(1.6rem,1.3rem + 1.4vw,2.4rem)}
+.hero-v4 .hero-content{max-width:720px}
+.hero-v4 h1{font-size:clamp(2.1rem,1.75rem + 2.4vw,3.1rem);line-height:1.12;margin-bottom:1rem}
+.hero-v4 .hero-content>p{font-size:clamp(1rem,.97rem + .35vw,1.12rem);line-height:1.6;margin-bottom:1.5rem}
+.hero-badge{margin-bottom:1rem}
+.search-form{padding:clamp(1.35rem,1.1rem + 1vw,2rem)}
+.search-form h3{font-size:1.22rem;margin-bottom:.3rem}
+.search-form .form-sub{margin-bottom:1.15rem}
+.form-row{gap:1rem;margin-bottom:1rem}
+.quick-chips{margin-bottom:1.1rem}
+.form-note{margin-top:.9rem;line-height:1.55}
+.hero-store-card{border-radius:18px}
+.hero-store-img{min-height:300px}
+.hero-car-badge{top:12px;left:12px}
+.hero-store-tag{left:12px;right:12px;bottom:12px;max-width:none}
+@media (min-width:768px) and (max-width:1023px){
+  .hero-v4-grid{grid-template-columns:1fr;max-width:760px;margin-inline:auto}
+  .hero-v4 .hero-content{max-width:640px}
+  .hero-store-img{min-height:320px}
+  .hero-v4 .form-row{grid-template-columns:1fr 1fr}
+  .hero-v4 .form-row .form-group:last-child{grid-column:1 / -1}
+}
+@media (min-width:1024px){
+  .hero-v4-grid{grid-template-columns:1.08fr .92fr;align-items:center;gap:2.6rem}
+  .hero-store-img{min-height:430px}
+}
+/* Cards: fotos com altura consistente, textos e botões alinhados */
+.part-photo,.cat-photo{aspect-ratio:16/10}
+.part-photo img,.cat-photo img{width:100%;height:100%;object-fit:contain}
+.part-body,.cat-body,.model-card-body{padding:1.15rem 1.2rem 1.25rem}
+.part-body h3,.cat-body h3{font-size:1.08rem;line-height:1.3;margin-bottom:.4rem}
+.part-body p,.cat-body>p{font-size:.93rem;line-height:1.6;margin-bottom:1.1rem}
+.model-card-body h3{font-size:1.12rem;margin-bottom:.3rem}
+.model-card-body p{font-size:.93rem;line-height:1.55;margin-bottom:1rem}
+.parts-grid,.cat-grid,.models-grid-photo{gap:clamp(1rem,.8rem + 1vw,1.5rem)}
+.model-img{aspect-ratio:16/9}
+/* Botões e alvos de toque uniformes */
+.btn{min-height:50px;border-radius:10px}
+.btn-whatsapp{padding:.9rem 1.4rem}
+.btn-outline,.btn-catalog{min-height:50px}
+/* Contato e rodapé com respiro consistente */
+.contact-card{padding:1.5rem 1.35rem}
+.contact-card p{margin-bottom:1.25rem}
+.footer{padding-top:clamp(2.5rem,2.1rem + 1.6vw,3.5rem)}
+.footer-grid{gap:clamp(1.6rem,1.3rem + 1.2vw,2.2rem);padding-bottom:2rem}
+@media (max-width:767px){
+  .hero-v4-grid{padding-top:1.5rem;padding-bottom:2rem;gap:1.4rem}
+  .hero-v4 h1{font-size:clamp(1.95rem,1.65rem + 1.6vw,2.3rem)}
+  .hero-badge{font-size:.72rem;padding:.42rem .8rem;line-height:1.45}
+  .search-form{padding:1.2rem 1.05rem}
+  .search-form h3{font-size:1.12rem}
+  .form-select,.form-input{min-height:52px}
+  .hero-store-img{min-height:240px}
+  .hero-store-tag{flex-wrap:nowrap;padding:.6rem .7rem;gap:.6rem}
+  .hero-store-tag img{width:48px;height:40px;flex-basis:48px}
+  .hero-store-tag strong{font-size:.82rem}
+  .hero-store-tag small{font-size:.72rem}
+  .hero-store-tag button{width:auto;margin-left:auto;padding:.55rem .7rem;font-size:.76rem;min-height:42px;white-space:nowrap}
+  .part-photo,.cat-photo{aspect-ratio:16/10}
+  section{scroll-margin-top:92px}
+}
+@media (prefers-reduced-motion:reduce){
+  .part-card:hover,.cat-card:hover,.model-card:hover{transform:none}
+}
+
+
+/* ===== V13 — faixa de confiança profissional e harmônica ===== */
+.trust-strip{background:linear-gradient(180deg,#001e42,#001a38);border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.06)}
+.trust-strip .container{padding-block:.85rem;gap:.6rem 2.4rem;font-size:.86rem;font-weight:600;letter-spacing:.01em;line-height:1.45;color:#cfe0f5}
+.trust-strip span{gap:.6rem;white-space:nowrap}
+.trust-strip i{width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:rgba(0,169,224,.16);color:#4fc3f7;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem}
+@media (min-width:1024px){
+  .trust-strip .container{justify-content:space-between;gap:1rem 2rem}
+  .trust-strip span{position:relative;padding-inline:.4rem}
+  .trust-strip span+span::before{content:'';position:absolute;left:-1.2rem;top:50%;transform:translateY(-50%);width:1px;height:18px;background:rgba(255,255,255,.18)}
+}
+@media (max-width:767px){
+  .trust-strip .container{padding-block:.7rem;gap:.45rem 1.1rem;font-size:.8rem}
+  .trust-strip span{white-space:normal}
+  .trust-strip i{width:24px;height:24px;flex-basis:24px;font-size:.66rem}
+}
+
+
+/* ===== V13b — faixa em linha única no desktop ===== */
+@media (min-width:1024px){
+  .trust-strip .container{flex-wrap:nowrap}
+  .trust-strip span{white-space:nowrap}
+}
+
+
+/* ===== V14 — menos poluição, caminho curto ao WhatsApp ===== */
+/* Topo: uma barra de utilidades só — sem repetir confiança 3x */
+.header-top .top-trust{display:none}
+.header-top{padding:.45rem 0;font-size:.8rem}
+.trust-strip{display:none}
+/* Hero compacto: título e formulário chegam rápido */
+.hero-v4-grid{padding-top:clamp(1.6rem,1.3rem + 1.6vw,2.4rem);padding-bottom:clamp(1.9rem,1.6rem + 1.4vw,2.6rem)}
+.hero-v4 h1{font-size:clamp(2rem,1.7rem + 2vw,2.85rem);margin-bottom:.85rem}
+.hero-v4 .hero-content>p{margin-bottom:1.25rem}
+.hero-badge{margin-bottom:.9rem}
+.search-form{padding:clamp(1.2rem,1rem + .9vw,1.75rem)}
+.form-row{gap:.9rem;margin-bottom:.9rem}
+.quick-chips{margin-bottom:.95rem}
+.form-note{margin-top:.8rem}
+/* Foto do hero mais baixa no desktop: menos área, foco no formulário */
+@media (min-width:1024px){
+  .hero-store-img{min-height:360px}
+}
+/* Seções mais próximas: menos rolagem vazia até o próximo CTA */
+:root{--space-section:clamp(2.6rem,2.2rem + 1.8vw,3.8rem);--space-head:clamp(1.4rem,1.2rem + 1vw,1.9rem)}
+.section-header p,.catalog-header p{margin-top:.55rem}
+.models-note{margin-top:1rem}
+/* Cards: descrições mais curtas visualmente (respiro menor) */
+.part-body p,.cat-body>p,.model-card-body p{margin-bottom:.95rem}
+.part-body,.cat-body,.model-card-body{padding:1.05rem 1.15rem 1.15rem}
+/* Um CTA flutuante por tela: no mobile a barra fixa já basta */
+@media (max-width:767px){
+  .whatsapp-float{display:none!important}
+  body{padding-bottom:70px}
+}
+/* Rodapé enxuto */
+.footer-grid{gap:1.6rem;padding-bottom:1.75rem}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
@@ -683,7 +819,7 @@ section{padding-block:clamp(2.75rem,2.2rem + 2vw,4rem)}
 <div class="trust-strip" aria-label="Vantagens da loja">
   <div class="container">
     <span><i class="fas fa-warehouse"></i> Estoque para HB20, Creta, Tucson e mais</span>
-    <span><i class="fas fa-barcode"></i> Código original confirmado pelo chassi</span>
+    <span><i class="fas fa-barcode"></i> Peça certa, confirmada pelo chassi</span>
     <span><i class="fas fa-shield-alt"></i> Garantia em todas as peças</span>
       </div>
 </div>
@@ -762,27 +898,27 @@ section{padding-block:clamp(2.75rem,2.2rem + 2vw,4rem)}
     <div class="parts-grid">
       <article class="part-card">
         <div class="part-photo"><span class="part-tag">Mais vendida</span><img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/uQaMHcr8nhkQjh88RzbPzD.jpg" alt="Farol Hyundai HB20" loading="lazy"></div>
-        <div class="part-body"><h3>Farol Hyundai HB20</h3><p>Para HB20 2023/2024 e outras gerações. Genuíno e compatível, lado esquerdo ou direito.</p><button class="btn btn-whatsapp" onclick="consultarPecaDireto('Farol Hyundai HB20')"><i class="fab fa-whatsapp"></i> Consultar preço no WhatsApp</button></div>
+        <div class="part-body"><h3>Farol Hyundai HB20</h3><p>HB20 2023/2024 e outras gerações • esquerdo ou direito</p><button class="btn btn-whatsapp" onclick="consultarPecaDireto('Farol Hyundai HB20')"><i class="fab fa-whatsapp"></i> Consultar preço no WhatsApp</button></div>
       </article>
       <article class="part-card">
         <div class="part-photo"><span class="part-tag">Freios</span><img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/WEoZbMCwonR2mhJGQjaVUo.jpg" alt="Kit disco e pastilha de freio" loading="lazy"></div>
-        <div class="part-body"><h3>Kit freio dianteiro</h3><p>Disco + pastilha para HB20, HB20S, Creta e outros. Consulte o kit ideal para o seu ano.</p><button class="btn btn-whatsapp" onclick="consultarPecaDireto('Kit freio dianteiro (disco e pastilha)')"><i class="fab fa-whatsapp"></i> Consultar preço no WhatsApp</button></div>
+        <div class="part-body"><h3>Kit freio dianteiro</h3><p>Disco + pastilha para HB20, HB20S, Creta e outros</p><button class="btn btn-whatsapp" onclick="consultarPecaDireto('Kit freio dianteiro (disco e pastilha)')"><i class="fab fa-whatsapp"></i> Consultar preço no WhatsApp</button></div>
       </article>
       <article class="part-card">
         <div class="part-photo"><span class="part-tag">Revisão</span><img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/8cCxUuMRPNaHk4B76hJmod.png" alt="Filtro de óleo do motor" loading="lazy"></div>
-        <div class="part-body"><h3>Filtro de óleo do motor</h3><p>Troca rápida e barata na revisão. Informe modelo e ano e confirmamos o filtro certo.</p><button class="btn btn-whatsapp" onclick="consultarPecaDireto('Filtro de óleo do motor')"><i class="fab fa-whatsapp"></i> Consultar preço no WhatsApp</button></div>
+        <div class="part-body"><h3>Filtro de óleo do motor</h3><p>Informe modelo e ano e confirmamos o filtro certo</p><button class="btn btn-whatsapp" onclick="consultarPecaDireto('Filtro de óleo do motor')"><i class="fab fa-whatsapp"></i> Consultar preço no WhatsApp</button></div>
       </article>
       <article class="part-card">
         <div class="part-photo"><span class="part-tag">Suspensão</span><img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/y6xFyE3Ts5sc9g4bW3FRqY.jpg" alt="Amortecedor dianteiro" loading="lazy"></div>
-        <div class="part-body"><h3>Amortecedor dianteiro</h3><p>Conforto e segurança para HB20, Creta, Tucson e ix35. Consulte par ou unidade.</p><button class="btn btn-whatsapp" onclick="consultarPecaDireto('Amortecedor dianteiro')"><i class="fab fa-whatsapp"></i> Consultar preço no WhatsApp</button></div>
+        <div class="part-body"><h3>Amortecedor dianteiro</h3><p>Para HB20, Creta, Tucson e ix35 • par ou unidade</p><button class="btn btn-whatsapp" onclick="consultarPecaDireto('Amortecedor dianteiro')"><i class="fab fa-whatsapp"></i> Consultar preço no WhatsApp</button></div>
       </article>
       <article class="part-card">
         <div class="part-photo"><span class="part-tag">Elétrica</span><img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/VwFP8W9Kxa99bnHtwu5Gn4.jpg" alt="Bateria automotiva 12V" loading="lazy"></div>
-        <div class="part-body"><h3>Bateria automotiva</h3><p>12V para linha Hyundai, com amperagem correta para o seu modelo. Consulte a ideal.</p><button class="btn btn-whatsapp" onclick="consultarPecaDireto('Bateria automotiva')"><i class="fab fa-whatsapp"></i> Consultar preço no WhatsApp</button></div>
+        <div class="part-body"><h3>Bateria automotiva</h3><p>12V para linha Hyundai, na amperagem do seu modelo</p><button class="btn btn-whatsapp" onclick="consultarPecaDireto('Bateria automotiva')"><i class="fab fa-whatsapp"></i> Consultar preço no WhatsApp</button></div>
       </article>
       <article class="part-card part-cta-card">
         <div class="part-photo"><i class="fas fa-search"></i></div>
-        <div class="part-body"><h3>Não achou a sua peça?</h3><p>Envie modelo, ano ou chassi. Localizamos qualquer peça Hyundai para você, genuína ou compatível.</p><button class="btn btn-whatsapp" onclick="abrirModalOrcamento()"><i class="fab fa-whatsapp"></i> Pedir orçamento grátis</button></div>
+        <div class="part-body"><h3>Não achou a sua peça?</h3><p>Envie modelo, ano ou chassi e localizamos para você</p><button class="btn btn-whatsapp" onclick="abrirModalOrcamento()"><i class="fab fa-whatsapp"></i> Pedir orçamento grátis</button></div>
       </article>
     </div>
   </div>

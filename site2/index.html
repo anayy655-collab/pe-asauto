@@ -566,6 +566,74 @@ section{padding-block:var(--space-section)}
 .cat-body .btn{margin-top:auto}
 .cat-photo img{object-fit:cover;background:#fff}
 
+
+/* ===== V8 — cara de loja de autopeças ===== */
+.trust-strip{background:var(--navy-dark);color:#dbe7f8;border-top:1px solid rgba(255,255,255,.12)}
+.trust-strip .container{display:flex;flex-wrap:wrap;gap:.55rem 1.6rem;justify-content:center;padding-block:.7rem;font-size:.84rem;font-weight:600}
+.trust-strip span{display:inline-flex;align-items:center;gap:.45rem}
+.trust-strip i{color:var(--hyundai)}
+.hero-v4{padding-bottom:0}
+.hero-v4 .benefits{margin-top:1.2rem;padding-bottom:2.2rem}
+.hero-store-img{width:100%;height:100%;min-height:340px;object-fit:cover;display:block}
+.hero-store-card{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.22);box-shadow:var(--shadow-lg);background:#0b1e3a}
+.hero-store-tag{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:12px;padding:.7rem .85rem;display:flex;gap:.7rem;align-items:center;box-shadow:var(--shadow);max-width:calc(100% - 28px)}
+.hero-store-tag img{width:58px;height:48px;object-fit:contain;border-radius:8px;flex:0 0 58px;background:#fff}
+.hero-store-tag strong{display:block;color:var(--navy);font-size:.9rem;line-height:1.3}
+.hero-store-tag small{display:block;color:var(--muted);font-size:.78rem}
+.hero-store-tag button{margin-left:auto;flex:0 0 auto;background:var(--green);color:#fff;border:none;border-radius:9px;font-weight:700;font-size:.82rem;padding:.65rem .8rem;cursor:pointer;font-family:inherit;min-height:44px}
+.hero-store-tag button:hover{background:var(--green-dark)}
+.hero-how{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-top:1rem;box-shadow:var(--shadow-sm)}
+.hero-how h4{font-size:.95rem;color:var(--navy);margin-bottom:.6rem;display:flex;gap:.45rem;align-items:center}
+.hero-how h4 i{color:var(--green)}
+.hero-how ol{list-style:none;display:grid;gap:.5rem;counter-reset:step}
+.hero-how li{display:flex;gap:.6rem;align-items:flex-start;font-size:var(--fs-small);color:#33415c;line-height:1.5}
+.hero-how li::before{counter-increment:step;content:counter(step);flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:.78rem;display:flex;align-items:center;justify-content:center;margin-top:.1rem}
+.wa-example{background:#e7f6ec;border:1px solid #bfe8d2;border-radius:10px;padding:.7rem .8rem;margin-top:.8rem;font-size:.82rem;color:#14532d;line-height:1.55;white-space:pre-line}
+.wa-example strong{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:#0b7a4d;margin-bottom:.25rem}
+.part-meta{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .9rem}
+.part-meta span{display:inline-flex;align-items:center;gap:.35rem;background:#eef4fb;border:1px solid var(--line);border-radius:999px;padding:.3rem .7rem;font-size:.76rem;font-weight:700;color:var(--navy)}
+.part-meta i{color:var(--green)}
+.part-body .btn{margin-top:auto}
+.store-photo{width:100%;border-radius:var(--radius-lg);aspect-ratio:4/3;object-fit:cover;display:block;border:1px solid var(--line)}
+@media (min-width:768px){
+  .hero-how ol{grid-template-columns:1fr}
+}
+@media (min-width:1024px){
+  .hero-store-img{min-height:420px}
+  .trust-strip .container{justify-content:space-between}
+}
+@media (max-width:767px){
+  .hero-store-img{min-height:240px}
+  .hero-store-tag{flex-wrap:wrap}
+  .hero-store-tag button{width:100%;margin-left:0}
+  .trust-strip .container{font-size:.78rem;gap:.4rem 1rem}
+}
+
+
+/* ===== V10 — direto ao orçamento, sem poluição ===== */
+.trust-strip .container{padding-block:.55rem;font-size:.8rem}
+.hero-v4 .hero-content{max-width:640px}
+.hero-v4-grid{gap:1.4rem}
+.hero-how,.part-meta,.benefits{display:none!important}
+section{padding-block:clamp(2.75rem,2.2rem + 2vw,4rem)}
+.section-header,.catalog-header{margin-bottom:1.6rem}
+.part-body p,.cat-body>p{margin-bottom:1rem}
+.cat-body .btn{margin-top:0}
+@media (max-width:767px){
+  .trust-strip .container{flex-wrap:nowrap;overflow:hidden;gap:.4rem 1rem;justify-content:flex-start}
+  .trust-strip span{white-space:nowrap}
+  .trust-strip span:nth-child(3){display:none}
+}
+
+
+/* ===== V11 — polimento final ===== */
+@media (max-width:767px){
+  .trust-strip .container{flex-wrap:wrap;overflow:visible;justify-content:center;gap:.35rem 1.2rem;padding-inline:18px}
+  .trust-strip span{white-space:normal;flex:0 1 auto;text-align:center}
+  .trust-strip span:nth-child(3){display:inline-flex}
+  .hero-store-img{min-height:260px}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
@@ -606,13 +674,19 @@ section{padding-block:var(--space-section)}
           <li><a href="#pecas">Peças Mais Procuradas</a></li>
           <li><a href="#modelos">Comprar por Modelo</a></li>
           <li><a href="#catalogo">Catálogo</a></li>
-          <li><a href="#sobre">Sobre</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
       </nav>
     </div>
   </div>
 </header>
+<div class="trust-strip" aria-label="Vantagens da loja">
+  <div class="container">
+    <span><i class="fas fa-warehouse"></i> Estoque para HB20, Creta, Tucson e mais</span>
+    <span><i class="fas fa-barcode"></i> Código original confirmado pelo chassi</span>
+    <span><i class="fas fa-shield-alt"></i> Garantia em todas as peças</span>
+      </div>
+</div>
 
 <main>
 <section class="hero hero-v4" id="inicio">
@@ -621,8 +695,8 @@ section{padding-block:var(--space-section)}
     <div class="hero-v4-grid">
       <div class="hero-content">
         <span class="hero-badge"><i class="fas fa-badge-check"></i> AUTOPEÇAS HYUNDAI • GENUÍNAS E COMPATÍVEIS</span>
-        <h1>Peça certa para seu Hyundai, <span class="highlight">sem erro</span></h1>
-        <p>Farol, freio, filtro, amortecedor e muito mais para HB20, HB20S, Creta, Tucson, ix35 e Elantra. Envie o modelo, ano ou chassi e receba preço e estoque no WhatsApp.</p>
+        <h1>Autopeças Hyundai: peça certa, <span class="highlight">sem erro</span></h1>
+        <p>Farol, freio, filtro, amortecedor e bateria com estoque e garantia para HB20, HB20S, Creta, Tucson, ix35 e Elantra. Envie modelo, ano ou chassi e receba preço no WhatsApp.</p>
         <div class="search-form">
           <h3>Busque sua peça agora</h3>
           <div class="form-row">
@@ -665,30 +739,24 @@ section{padding-block:var(--space-section)}
           <p class="form-note"><i class="fas fa-bolt"></i> <span class="status-inline" id="heroStatus">Resposta em minutos no horário comercial</span> • Sem compromisso • Peças com garantia</p>
         </div>
       </div>
-      <div class="hero-car-card">
-        <img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/rZ9sW42uLVxfsuaWKUV8HL.jpg" alt="Hyundai Creta — SUV Hyundai" loading="eager">
-        <span class="hero-car-badge"><i class="fas fa-check-circle"></i> Peça genuína Hyundai</span>
-        <div class="hero-car-part">
-          <img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/uQaMHcr8nhkQjh88RzbPzD.jpg" alt="Farol Hyundai HB20" loading="lazy" width="64" height="52">
-          <span><strong>Farol HB20 2023/2024</strong><span>Genuíno e compatível • consulte</span></span>
+      <div class="hero-store-card">
+        <img class="hero-store-img" src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/emiEiqNsS2o3crBXqWBGkU.jpg" alt="Prateleiras de autopeças com peças Hyundai em estoque" loading="eager">
+        <span class="hero-car-badge"><i class="fas fa-check-circle"></i> Loja de peças Hyundai</span>
+        <div class="hero-store-tag">
+          <img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/uQaMHcr8nhkQjh88RzbPzD.jpg" alt="Farol Hyundai HB20" loading="lazy" width="58" height="48">
+          <span><strong>Farol HB20 2023/2024</strong><small>Genuíno e compatível • envio rápido</small></span>
           <button onclick="consultarPecaDireto('Farol Hyundai HB20 2023/2024')" aria-label="Consultar preço do farol HB20 no WhatsApp">Preço no WhatsApp</button>
         </div>
-      </div>
-    </div>
-    <div class="benefits">
-      <div class="benefits-panel">
-        <div class="benefit-item"><div class="benefit-icon"><i class="fas fa-shield-alt"></i></div><h4>Peça Genuína Garantida</h4><p>Código original confirmado pelo chassi</p></div>
-        <div class="benefit-item"><div class="benefit-icon"><i class="fas fa-truck"></i></div><h4>Estoque e Entrega Rápida</h4><p>Consulte disponibilidade para o seu modelo</p></div>
-        <div class="benefit-item"><div class="benefit-icon"><i class="fas fa-credit-card"></i></div><h4>Pix, Cartão e Boleto</h4><p>Condições facilitadas para você</p></div>
       </div>
     </div>
   </div>
 </section>
 
+
 <section class="stats" id="pecas" style="background:#fff">
   <div class="container">
     <div class="section-header">
-      <h2>Peças em destaque para Hyundai</h2>
+      <h2>Peças em estoque para seu Hyundai</h2>
       <p>Toque em “Consultar preço no WhatsApp” e receba valor, estoque e prazo na hora — sem compromisso e sem precisar preencher formulário.</p>
     </div>
     <div class="parts-grid">
@@ -755,18 +823,7 @@ section{padding-block:var(--space-section)}
   </div>
 </section>
 
-<section class="cta-section">
-  <div class="container">
-    <div class="cta-content">
-      <h2>Não encontrou a peça que procura?</h2>
-      <p>Envie modelo, ano ou chassi — localizamos qualquer peça Hyundai para você.</p>
-      <div class="cta-buttons">
-        <button class="btn btn-whatsapp" onclick="abrirModalOrcamento()"><i class="fab fa-whatsapp"></i> Pedir orçamento grátis</button>
-      </div>
-      
-    </div>
-  </div>
-</section>
+
 
 <section class="popular-models" id="modelos">
   <div class="container">
@@ -828,92 +885,14 @@ section{padding-block:var(--space-section)}
   </div>
 </section>
 
-<section class="about" id="sobre">
-  <div class="container">
-    <div class="about-grid">
-      <div class="about-text">
-        <h2>Especialistas em peças genuínas Hyundai</h2>
-        <p>A <strong>Hyundai Autopeças</strong> trabalha exclusivamente com peças originais e compatíveis certificadas para a linha Hyundai — <strong>HB20, HB20S, Creta, Tucson, ix35, Elantra, Santa Fé, Azera, Sonata</strong> e outros modelos.</p>
-        <p>Com mais de 15 anos de experiência e milhares de clientes atendidos, nosso compromisso é simples: a peça certa, com garantia, pelo melhor custo-benefício — e um atendimento que realmente entende do seu carro.</p>
-        <button class="btn btn-whatsapp" style="width:auto" onclick="abrirModalOrcamento()"><i class="fab fa-whatsapp"></i> Pedir orçamento no WhatsApp</button>
-      </div>
-      <div class="about-highlights">
-        <div class="highlight-card"><i class="fas fa-badge-check"></i><h4>Peças Certificadas</h4><p>Originais e compatíveis de qualidade comprovada, com garantia.</p></div>
-        <div class="highlight-card"><i class="fas fa-warehouse"></i><h4>Estoque Amplo</h4><p>Mais de 50 mil peças para atender você sem demora.</p></div>
-        <div class="highlight-card"><i class="fas fa-comments"></i><h4>Atendimento Ágil</h4><p>Orçamento rápido pelo WhatsApp, sem compromisso.</p></div>
-        <div class="highlight-card"><i class="fas fa-hand-holding-dollar"></i><h4>Melhor Custo-Benefício</h4><p>Preço justo em Pix, cartão, boleto e conta.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
 
 
-<section class="how">
-  <div class="container">
-    <div class="section-header">
-      <h2>Orçamento em 3 passos</h2>
-      <p>Sem cadastro, sem complicação — direto no seu WhatsApp.</p>
-    </div>
-    <div class="how-grid">
-      <div class="how-step"><div class="how-num">1</div><h3>Envie modelo, ano e peça</h3><p>Use a busca do topo ou toque em “Ver peças do seu modelo”. Se tiver o chassi, envie junto — confirmamos a peça exata.</p></div>
-      <div class="how-step"><div class="how-num">2</div><h3>Receba preço e prazo</h3><p>Respondemos com valor, disponibilidade em estoque e condições de pagamento (Pix, cartão ou boleto).</p></div>
-      <div class="how-step"><div class="how-num">3</div><h3>Confirme e receba</h3><p>Você só confirma se o preço atender. Peça separada com garantia e atendimento especializado Hyundai.</p></div>
-    </div>
-    <div class="compare-grid">
-      <div class="compare-card genuine">
-        <h3>Peça Genuína Hyundai</h3>
-        <ul>
-          <li><i class="fas fa-check"></i> Código original da montadora</li>
-          <li><i class="fas fa-check"></i> Encaixe perfeito, sem adaptação</li>
-          <li><i class="fas fa-check"></i> Ideal para manter garantia e valor de revenda</li>
-        </ul>
-        <button class="btn btn-whatsapp" onclick="consultarPeca('Peça genuína Hyundai (confirmar pelo chassi)')"><i class="fab fa-whatsapp"></i> Consultar genuína</button>
-      </div>
-      <div class="compare-card compat">
-        <h3>Peça Compatível Certificada</h3>
-        <ul>
-          <li><i class="fas fa-check"></i> Qualidade comprovada, menor custo</li>
-          <li><i class="fas fa-check"></i> Mesmo desempenho para o dia a dia</li>
-          <li><i class="fas fa-check"></i> Garantia e troca facilitada</li>
-        </ul>
-        <button class="btn btn-outline" onclick="consultarPeca('Peça compatível certificada (melhor custo-benefício)')"><i class="fab fa-whatsapp"></i> Consultar compatível</button>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="testimonials">
-  <div class="container">
-    <div class="section-header">
-      <h2>Quem comprou, recomenda</h2>
-      <p>Avaliação média 4.9 com base em mais de 5 mil atendimentos.</p>
-    </div>
-    <div class="testi-grid">
-      <article class="testi-card"><div class="stars">★★★★★</div><blockquote>“Mandei o chassi do meu HB20 e confirmaram o farol certo antes de eu pagar. Chegou rápido e embalado. Atendimento nota dez no WhatsApp.”</blockquote><div class="testi-who"><span class="testi-avatar">CM</span><span><strong>Carlos M.</strong><span>HB20 2021 • São Paulo, SP</span></span></div></article>
-      <article class="testi-card"><div class="stars">★★★★★</div><blockquote>“Precisava do compressor do ar do Creta. Preço melhor que na concessionária, com garantia. Resolveram tudo pelo WhatsApp em minutos.”</blockquote><div class="testi-who"><span class="testi-avatar">FA</span><span><strong>Fernanda A.</strong><span>Creta 2020 • Belo Horizonte, MG</span></span></div></article>
-      <article class="testi-card"><div class="stars">★★★★★</div><blockquote>“Terceira compra já. Pastilhas e discos do Tucson com preço justo no Pix e troca tranquila quando errei o ano. Virou minha loja de peças.”</blockquote><div class="testi-who"><span class="testi-avatar">RS</span><span><strong>Roberto S.</strong><span>Tucson 2018 • Curitiba, PR</span></span></div></article>
-    </div>
-  </div>
-</section>
 
-<section class="faq">
-  <div class="container">
-    <div class="section-header">
-      <h2>Perguntas e respostas</h2>
-    </div>
-    <div class="faq-list">
-      <details class="faq-item"><summary>Como confirmo se a peça é a certa para meu Hyundai? <i class="fas fa-plus"></i></summary><div class="faq-a">Envie modelo, ano e, se possível, o chassi (17 dígitos no documento ou no painel). Confirmamos o código original da peça antes de fechar o pedido.</div></details>
-      <details class="faq-item"><summary>Vocês vendem peça genuína Hyundai? <i class="fas fa-plus"></i></summary><div class="faq-a">Sim. Trabalhamos com peças genuínas Hyundai e também com compatíveis certificadas de qualidade comprovada — você escolhe a melhor opção de custo-benefício, sempre com garantia.</div></details>
-      <details class="faq-item"><summary>Quais são as formas de pagamento? <i class="fas fa-plus"></i></summary><div class="faq-a">Pix, cartão de crédito/débito, boleto e conta, conforme as condições informadas no orçamento pelo WhatsApp.</div></details>
-      <details class="faq-item"><summary>Qual o prazo de entrega? <i class="fas fa-plus"></i></summary><div class="faq-a">Depende do estoque e da sua região. Ao pedir o orçamento, informamos a disponibilidade e o prazo estimado antes de você confirmar.</div></details>
-      <details class="faq-item"><summary>E se a peça vier errada? <i class="fas fa-plus"></i></summary><div class="faq-a">Com a confirmação pelo chassi, o risco é mínimo. Se houver qualquer problema de aplicação ou defeito, fale conosco no WhatsApp para troca facilitada dentro da garantia.</div></details>
-    </div>
-    <div class="faq-cta">
-      <button class="btn btn-whatsapp" style="width:auto" onclick="abrirModalOrcamento()"><i class="fab fa-whatsapp"></i> Tirar dúvida no WhatsApp</button>
-      
-    </div>
-  </div>
-</section>
+
+
+
+
 
 <section class="contact" id="contato">
   <div class="container">
@@ -964,7 +943,6 @@ section{padding-block:var(--space-section)}
         <ul>
           <li><a href="#inicio">Início</a></li>
           <li><a href="#catalogo">Catálogo</a></li>
-          <li><a href="#sobre">Sobre</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
       </div>

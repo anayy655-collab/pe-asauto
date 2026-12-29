@@ -3,153 +3,204 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Peças Originais e Compatíveis para seu Hyundai</title>
-<meta name="description" content="Peças originais e compatíveis para seu Hyundai com garantia de qualidade. Atendemos todos os modelos da linha Hyundai.">
+<title>Hyundai Autopeças — Peças Originais e Compatíveis para seu Hyundai</title>
+<meta name="description" content="Peças originais e compatíveis para seu Hyundai com garantia de qualidade. HB20, HB20S, Creta, Tucson, ix35, Elantra e outros modelos. Solicite um orçamento pelo WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<style>
-/* ============================================================
-   HYUNDAI AUTOPEÇAS — Layout responsivo (mobile-first)
-   Breakpoints:  <768px mobile | 768–1023px tablet | >=1024px desktop
+<style>/* ============================================================
+   HYUNDAI AUTOPEÇAS — Design System (mobile-first)
+   Breakpoints: mobile <768 | tablet >=768 | desktop >=1024
    ============================================================ */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --blue:#1e3a8a; --blue-dark:#1e40af; --blue-2:#3730a3;
-  --green:#059669; --green-2:#047857;
-  --wa1:#25d366; --wa2:#128c7e;
-  --text:#1f2937; --muted:#6b7280; --line:#e5e7eb;
-  --bg:#f8fafc; --card:#ffffff;
-  --radius:16px;
-  --shadow:0 4px 20px rgba(0,0,0,.08);
-  --shadow-lg:0 20px 50px rgba(0,0,0,.18);
+  --navy:#0a2e5c; --navy-2:#0d3b76; --navy-dark:#061d3d;
+  --blue:#2563eb; --blue-soft:#e8f0fe;
+  --green:#0f9d63; --green-dark:#0b7a4d;
+  --amber:#f5b301;
+  --ink:#16233a; --muted:#5b6b82; --line:#dfe7f1;
+  --bg:#f4f7fb; --card:#ffffff;
+  --radius:14px; --radius-lg:18px;
+  --shadow-sm:0 1px 3px rgba(10,46,92,.08),0 4px 14px rgba(10,46,92,.05);
+  --shadow:0 6px 24px rgba(10,46,92,.10);
+  --shadow-lg:0 24px 55px rgba(6,29,61,.28);
 }
 html{scroll-behavior:smooth}
-body{font-family:'Inter',system-ui,-apple-system,sans-serif;line-height:1.6;color:var(--text);overflow-x:hidden;background:#fff}
-img{max-width:100%;display:block}
-.container{width:100%;max-width:1200px;margin:0 auto;padding:0 16px}
-section{scroll-margin-top:110px}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65;color:var(--ink);background:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:2px;border-radius:4px}
+.container{width:100%;max-width:1180px;margin:0 auto;padding:0 18px}
+section{scroll-margin-top:96px}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
+.eyebrow{display:inline-block;text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:700;color:var(--blue);margin-bottom:10px}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--navy);color:#fff;padding:10px 16px;z-index:2000;border-radius:0 0 8px 0}
+.skip-link:focus{left:0}
 
 /* ---------- Botões ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border:none;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;min-height:48px;transition:transform .2s,background .2s,box-shadow .2s;text-align:center}
-.btn-primary{background:var(--blue);color:#fff}
-.btn-primary:hover{background:var(--blue-dark);transform:translateY(-2px)}
-.btn-outline{background:transparent;color:var(--blue);border:2px solid var(--blue)}
-.btn-outline:hover{background:var(--blue);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border:1px solid transparent;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;min-height:48px;transition:transform .18s,background .18s,box-shadow .18s,color .18s;font-family:inherit}
+.btn-primary{background:var(--navy);color:#fff;box-shadow:var(--shadow-sm)}
+.btn-primary:hover{background:var(--navy-2);transform:translateY(-1px)}
+.btn-outline{background:#fff;color:var(--navy);border-color:var(--navy)}
+.btn-outline:hover{background:var(--navy);color:#fff}
 .btn-secondary{background:var(--green);color:#fff}
-.btn-secondary:hover{background:var(--green-2)}
-.btn-whatsapp{background:linear-gradient(135deg,var(--wa1),var(--wa2));color:#fff;font-size:16px;padding:15px 28px;width:100%}
-.btn-whatsapp:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(37,211,102,.35)}
-.btn-catalog{width:100%;background:transparent;border:2px solid currentColor;font-weight:600;min-height:48px;margin-top:auto}
-.btn-catalog:hover{color:#fff}
+.btn-secondary:hover{background:var(--green-dark);transform:translateY(-1px)}
+.btn-whatsapp{background:linear-gradient(135deg,#22c55e,#128c7e);color:#fff;font-size:16px;font-weight:700;padding:15px 28px;width:100%;box-shadow:0 10px 24px rgba(18,140,126,.28)}
+.btn-whatsapp:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(18,140,126,.35)}
+.btn-catalog{width:100%;background:#fff;border:1.5px solid var(--navy);color:var(--navy);font-weight:600;min-height:48px;margin-top:auto}
+.btn-catalog:hover{background:var(--navy);color:#fff}
 
 /* ---------- Header ---------- */
-.header-top{background:var(--blue);color:#fff;padding:8px 0;font-size:13px}
-.header-top .container{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;text-align:center}
-.header-info{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px}
-.header-info span{display:inline-flex;align-items:center;gap:6px}
-.header-info a{color:#fff;text-decoration:none}
-.header-main{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08);position:sticky;top:0;z-index:1000}
-.header-content{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;position:relative}
-.logo h1{font-size:20px;font-weight:800;color:var(--blue);line-height:1.1}
-.logo h1 span{color:var(--green)}
-.logo p{font-size:11px;color:#666}
-.payment-methods{display:none;gap:8px;flex-wrap:wrap}
-.payment-icon{padding:6px 10px;border-radius:6px;font-size:11px;font-weight:700;color:#fff;white-space:nowrap}
-.payment-icon.pix{background:#32d74b}.payment-icon.card{background:#007aff}.payment-icon.boleto{background:#ff9500}.payment-icon.conta{background:#af52de}
-.header-actions{display:none;gap:10px}
-.mobile-menu-toggle{display:flex;flex-direction:column;gap:4px;background:none;border:none;cursor:pointer;padding:10px;margin-left:auto}
-.mobile-menu-toggle span{width:26px;height:3px;background:var(--blue);border-radius:2px;transition:.3s}
-.mobile-menu-toggle.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.header-top{background:var(--navy-dark);color:#c7d6ee;padding:8px 0;font-size:13px}
+.header-top .container{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;text-align:center}
+.header-info{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px}
+.header-info span{display:inline-flex;align-items:center;gap:7px}
+.header-info i{color:#7fb0ff;font-size:12px}
+.header-info a{color:#fff;text-decoration:none;font-weight:500}
+.header-info a:hover{text-decoration:underline}
+.header-schedule{color:#c7d6ee}
+.header-main{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1000;box-shadow:0 2px 12px rgba(10,46,92,.05)}
+.header-content{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.logo-mark{width:44px;height:44px;flex:0 0 44px;border-radius:11px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:var(--shadow-sm)}
+.logo-text h1{font-size:19px;font-weight:800;line-height:1.1;color:var(--navy)}
+.logo-text h1 span{color:var(--green)}
+.logo-text p{font-size:11px;color:var(--muted);letter-spacing:.02em}
+.header-actions{display:none;gap:10px;align-items:center}
+.header-actions .btn{min-height:44px;padding:10px 18px}
+.mobile-menu-toggle{display:flex;flex-direction:column;gap:4px;background:none;border:1px solid var(--line);border-radius:9px;cursor:pointer;padding:11px;margin-left:auto}
+.mobile-menu-toggle span{width:23px;height:2.5px;background:var(--navy);border-radius:2px;transition:.25s}
+.mobile-menu-toggle.active span:nth-child(1){transform:rotate(45deg) translate(4.5px,4.5px)}
 .mobile-menu-toggle.active span:nth-child(2){opacity:0}
-.mobile-menu-toggle.active span:nth-child(3){transform:rotate(-45deg) translate(6px,-6px)}
+.mobile-menu-toggle.active span:nth-child(3){transform:rotate(-45deg) translate(5.5px,-5.5px)}
 .main-nav{display:none;border-top:1px solid var(--line)}
 .main-nav.active{display:block}
-.main-nav ul{list-style:none;display:flex;flex-direction:column;padding:10px 0}
-.main-nav a{display:flex;align-items:center;min-height:48px;padding:10px 4px;text-decoration:none;color:#374151;font-weight:500;border-bottom:1px solid #f3f4f6}
-.main-nav a:hover{color:var(--blue)}
+.main-nav ul{list-style:none;display:flex;flex-direction:column;padding:8px 0}
+.main-nav a{display:flex;align-items:center;min-height:48px;padding:10px 4px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;border-bottom:1px solid #eef2f7}
+.main-nav a:hover{color:var(--navy)}
 .main-nav li:last-child a{border-bottom:none}
 
 /* ---------- Hero ---------- */
-.hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(135deg,var(--blue) 0%,var(--blue-2) 55%,var(--blue-dark) 100%)}
-.hero-background{position:absolute;inset:0;opacity:.35;background-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>')}
+.hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(150deg,var(--navy-dark) 0%,var(--navy) 55%,var(--navy-2) 100%)}
+.hero::after{content:'';position:absolute;inset:0;background:radial-gradient(720px 360px at 85% -10%,rgba(245,179,1,.16),transparent 60%),radial-gradient(640px 340px at -10% 110%,rgba(37,99,235,.35),transparent 60%);pointer-events:none}
+.hero-background{position:absolute;inset:0;opacity:.5;background-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>')}
 .hero .container{position:relative;z-index:1}
-.hero-content{text-align:center;max-width:820px;margin:0 auto;padding:44px 0 0}
-.hero h1{font-size:2rem;font-weight:800;line-height:1.15;margin-bottom:14px}
-.hero .highlight{color:#fbbf24}
-.hero-content>p{font-size:1rem;opacity:.92;margin-bottom:28px}
-.search-form{background:#fff;color:var(--text);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:22px;text-align:left;margin-bottom:0}
-.search-form h3{font-size:1.2rem;color:var(--blue);margin-bottom:16px;text-align:center}
-.form-row{display:grid;grid-template-columns:1fr;gap:12px}
-.form-group{position:relative}
-.form-select,.form-input{width:100%;padding:14px;border:2px solid var(--line);border-radius:10px;font-size:16px;min-height:52px;background:#fff;color:var(--text)}
-.form-select:focus,.form-input:focus{outline:none;border-color:var(--blue)}
-/* Benefícios colados no fim do hero */
-.benefits{position:relative;z-index:2;background:rgba(255,255,255,.97);margin-top:26px}
-.benefits-grid{display:grid;grid-template-columns:1fr;gap:22px;padding:26px 0}
-.benefit-item{text-align:center;color:var(--text)}
-.benefit-icon{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue-2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
-.benefit-item h4{color:var(--blue);font-size:1.05rem;margin-bottom:4px}
-.benefit-item p{color:var(--muted);font-size:.92rem}
+.hero-content{text-align:center;max-width:840px;margin:0 auto;padding:46px 0 8px}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;color:#fff;margin-bottom:16px}
+.hero h1 .highlight{color:var(--amber)}
+.hero-content>p{font-size:clamp(1rem,2.4vw,1.18rem);color:#d3e1f5;max-width:640px;margin:0 auto 30px}
+.search-form{background:#fff;color:var(--ink);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:24px;text-align:left}
+.search-form h3{font-size:1.25rem;font-weight:700;text-align:center;margin-bottom:4px}
+.search-form .form-sub{text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:20px}
+.form-row{display:grid;grid-template-columns:1fr;gap:14px}
+.form-group{display:flex;flex-direction:column;gap:6px;position:relative}
+.form-group label{font-size:13px;font-weight:600;color:var(--navy);letter-spacing:.01em}
+.form-select,.form-input{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;min-height:52px;background:#f8fafc;color:var(--ink);font-family:inherit;transition:border-color .18s,background .18s,box-shadow .18s}
+.form-select:focus,.form-input:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+.form-note{text-align:center;color:var(--muted);font-size:.83rem;margin-top:12px}
+.form-note i{color:var(--green)}
+/* Painel de benefícios */
+.benefits{position:relative;z-index:1;padding:0 0 44px;margin-top:30px}
+.benefits-panel{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);display:grid;grid-template-columns:1fr}
+.benefit-item{text-align:center;padding:24px 22px;color:var(--ink)}
+.benefit-item+.benefit-item{border-top:1px solid var(--line)}
+.benefit-icon{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;background:var(--blue-soft);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:21px}
+.benefit-item h4{font-size:1.02rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+.benefit-item p{color:var(--muted);font-size:.9rem}
 
-/* ---------- Stats ---------- */
-.stats{padding:52px 0;background:var(--bg)}
-.stats-header{text-align:center;margin-bottom:34px}
-.stats-header h2,.catalog-header h2,.popular-models h2,.cta-content h2{font-size:1.7rem;font-weight:800;color:var(--blue);line-height:1.2}
-.stats-header p,.catalog-header p{color:var(--muted);max-width:640px;margin:10px auto 0}
-.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
-.stat-item{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 14px;text-align:center;transition:transform .25s}
-.stat-item:hover{transform:translateY(-4px)}
-.stat-icon{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue-2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
-.stat-number{font-size:2rem;font-weight:800;color:var(--blue);line-height:1}
-.stat-title{font-weight:600;margin-top:6px}
+/* ---------- Seções (ritmo único) ---------- */
+.stats,.catalog,.popular-models,.about,.contact{padding:58px 0}
+.stats-header,.catalog-header,.section-header{text-align:center;margin-bottom:36px}
+.stats-header h2,.catalog-header h2,.section-header h2,.popular-models h2{font-size:clamp(1.65rem,4vw,2.3rem);font-weight:800}
+.stats-header p,.catalog-header p,.section-header p{color:var(--muted);max-width:640px;margin:10px auto 0}
+
+/* ---------- Estatísticas ---------- */
+.stats{background:var(--bg)}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+.stat-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:26px 14px;text-align:center;transition:transform .2s,box-shadow .2s}
+.stat-item:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.stat-icon{width:54px;height:54px;margin:0 auto 14px;border-radius:50%;background:var(--blue-soft);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:20px}
+.stat-number{font-size:2rem;font-weight:800;color:var(--navy);line-height:1.05;letter-spacing:-.02em}
+.stat-title{font-weight:600;margin-top:6px;font-size:.98rem}
 .stat-desc{color:var(--muted);font-size:.85rem}
-.quote{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 22px;text-align:center;max-width:820px;margin:0 auto}
-.quote blockquote{font-size:1.05rem;font-style:italic;color:#374151;margin-bottom:12px}
-.quote cite{color:var(--blue);font-weight:700;font-style:normal}
+.quote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:26px 24px;text-align:center;max-width:820px;margin:0 auto}
+.quote blockquote{font-size:1.05rem;font-style:italic;color:#33415c;margin-bottom:10px}
+.quote cite{color:var(--navy);font-weight:700;font-style:normal;font-size:.92rem}
 
 /* ---------- Catálogo ---------- */
-.catalog{padding:52px 0;background:#fff}
-.catalog-header{text-align:center;margin-bottom:34px}
+.catalog{background:#fff}
 .catalog-grid{display:grid;grid-template-columns:1fr;gap:18px}
-.catalog-item{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border-top:4px solid var(--line);padding:26px;display:flex;flex-direction:column;transition:transform .25s}
-.catalog-item:hover{transform:translateY(-4px)}
-.catalog-item.carroceria{border-top-color:#3b82f6}.catalog-item.motor{border-top-color:#10b981}.catalog-item.freios{border-top-color:#ef4444}.catalog-item.eletrica{border-top-color:#f59e0b}.catalog-item.ar-condicionado{border-top-color:#06b6d4}.catalog-item.suspensao{border-top-color:#8b5cf6}
-.catalog-icon{width:58px;height:58px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:23px;margin-bottom:16px}
-.carroceria .catalog-icon{background:#3b82f6}.motor .catalog-icon{background:#10b981}.freios .catalog-icon{background:#ef4444}.eletrica .catalog-icon{background:#f59e0b}.ar-condicionado .catalog-icon{background:#06b6d4}.suspensao .catalog-icon{background:#8b5cf6}
-.catalog-item h3{font-size:1.3rem;font-weight:700;color:var(--blue);margin-bottom:8px}
-.catalog-item>p{color:var(--muted);margin-bottom:14px}
-.catalog-item ul{list-style:none;margin-bottom:20px}
-.catalog-item li{padding:4px 0 4px 22px;position:relative;color:#374151}
-.catalog-item li::before{content:'✓';position:absolute;left:0;color:#10b981;font-weight:800}
-.carroceria .btn-catalog{border-color:#3b82f6;color:#3b82f6}.motor .btn-catalog{border-color:#10b981;color:#10b981}.freios .btn-catalog{border-color:#ef4444;color:#ef4444}.eletrica .btn-catalog{border-color:#f59e0b;color:#f59e0b}.ar-condicionado .btn-catalog{border-color:#06b6d4;color:#06b6d4}.suspensao .btn-catalog{border-color:#8b5cf6;color:#8b5cf6}
-.carroceria .btn-catalog:hover{background:#3b82f6}.motor .btn-catalog:hover{background:#10b981}.freios .btn-catalog:hover{background:#ef4444}.eletrica .btn-catalog:hover{background:#f59e0b}.ar-condicionado .btn-catalog:hover{background:#06b6d4}.suspensao .btn-catalog:hover{background:#8b5cf6}
+.catalog-item{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:26px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.catalog-item:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.catalog-item.carroceria{border-top-color:#2563eb}.catalog-item.motor{border-top-color:#0f9d63}.catalog-item.freios{border-top-color:#dc2626}.catalog-item.eletrica{border-top-color:#d97706}.catalog-item.ar-condicionado{border-top-color:#0891b2}.catalog-item.suspensao{border-top-color:#7c3aed}
+.catalog-icon{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+.carroceria .catalog-icon{background:#e8f0fe;color:#2563eb}.motor .catalog-icon{background:#e4f5ec;color:#0b7a4d}.freios .catalog-icon{background:#fdecec;color:#c81e1e}.eletrica .catalog-icon{background:#fdf1de;color:#b45309}.ar-condicionado .catalog-icon{background:#e0f5fa;color:#0e7490}.suspensao .catalog-icon{background:#f0eafd;color:#6d28d9}
+.catalog-item h3{font-size:1.22rem;font-weight:700;margin-bottom:6px}
+.catalog-item>p{color:var(--muted);font-size:.94rem;margin-bottom:14px}
+.catalog-item ul{list-style:none;margin-bottom:22px}
+.catalog-item li{padding:4px 0 4px 24px;position:relative;color:#33415c;font-size:.94rem}
+.catalog-item li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:800}
 
-/* ---------- CTA / Modelos ---------- */
-.cta-section{background:linear-gradient(135deg,var(--blue),var(--blue-2));color:#fff;padding:56px 0;text-align:center}
-.cta-section h2{color:#fff}
-.cta-content p{opacity:.92;max-width:620px;margin:14px auto 28px}
+/* ---------- CTA ---------- */
+.cta-section{background:linear-gradient(150deg,var(--navy-dark),var(--navy-2));color:#fff;padding:62px 0;text-align:center}
+.cta-content h2{color:#fff;font-size:clamp(1.65rem,4vw,2.3rem);font-weight:800}
+.cta-content .eyebrow{color:#8db4ff}
+.cta-content p{color:#d3e1f5;max-width:600px;margin:14px auto 30px}
 .cta-buttons{display:flex;flex-direction:column;gap:12px;align-items:stretch;max-width:340px;margin:0 auto}
 .cta-buttons .btn{width:100%}
-.popular-models{padding:56px 0;background:var(--bg);text-align:center}
-.popular-models h2{margin-bottom:28px}
-.models-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:860px;margin:0 auto}
-.model-btn{padding:16px 10px;border:none;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;color:#fff;min-height:56px;transition:transform .2s,box-shadow .2s}
-.model-btn.hb20{background:linear-gradient(135deg,#ec4899,#be185d)}.model-btn.hb20s{background:linear-gradient(135deg,#8b5cf6,#7c3aed)}.model-btn.creta{background:linear-gradient(135deg,#f59e0b,#d97706)}.model-btn.tucson{background:linear-gradient(135deg,#10b981,#059669)}.model-btn.ix35{background:linear-gradient(135deg,#ef4444,#dc2626)}.model-btn.elantra{background:linear-gradient(135deg,#06b6d4,#0891b2)}
-.model-btn:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(0,0,0,.22)}
+.cta-section .btn-primary{background:#fff;color:var(--navy);border-color:#fff}
+.cta-section .btn-primary:hover{background:#e8f0fe}
+
+/* ---------- Modelos ---------- */
+.popular-models{background:var(--bg);text-align:center}
+.models-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:880px;margin:0 auto}
+.model-btn{padding:18px 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:700;font-size:15.5px;cursor:pointer;color:var(--navy);min-height:58px;font-family:inherit;transition:all .18s;box-shadow:var(--shadow-sm)}
+.model-btn:hover{background:var(--navy);border-color:var(--navy);color:#fff;transform:translateY(-3px);box-shadow:var(--shadow)}
+.models-note{color:var(--muted);font-size:.9rem;margin-top:18px}
+
+/* ---------- Sobre ---------- */
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr;gap:30px;align-items:start}
+.about-text h2{font-size:clamp(1.65rem,4vw,2.3rem);font-weight:800;margin-bottom:14px}
+.about-text p{color:var(--muted);margin-bottom:14px}
+.about-text p strong{color:var(--ink)}
+.about-highlights{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.highlight-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);padding:20px 16px;text-align:left}
+.highlight-card i{color:var(--navy);font-size:20px;margin-bottom:10px;display:block}
+.highlight-card h4{font-size:.98rem;font-weight:700;color:var(--navy);margin-bottom:4px}
+.highlight-card p{color:var(--muted);font-size:.87rem;line-height:1.5}
+
+/* ---------- Contato ---------- */
+.contact{background:var(--bg)}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:16px;max-width:960px;margin:0 auto}
+.contact-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:26px 22px;text-align:center}
+.contact-icon{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:var(--blue-soft);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:21px}
+.contact-card h3{font-size:1.08rem;font-weight:700;margin-bottom:6px}
+.contact-card p{color:var(--muted);font-size:.93rem;margin-bottom:16px}
+.contact-card p a{color:var(--ink);text-decoration:none;font-weight:600}
+.contact-card p a:hover{color:var(--blue);text-decoration:underline}
+.contact-card .btn{width:100%}
+
+/* ---------- Rodapé ---------- */
+.footer{background:var(--navy-dark);color:#b9cbe6;padding:52px 0 0}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:32px;padding-bottom:38px}
+.footer-brand .logo-text h1{color:#fff}
+.footer-brand p{font-size:.92rem;margin:14px 0 18px;max-width:320px}
+.payment-methods{display:flex;gap:8px;flex-wrap:wrap}
+.payment-icon{padding:5px 11px;border-radius:6px;font-size:11px;font-weight:700;color:#fff;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08)}
+.footer h4{color:#fff;font-size:.95rem;font-weight:700;margin-bottom:14px;letter-spacing:.02em}
+.footer ul{list-style:none}
+.footer li{margin-bottom:9px}
+.footer a{color:#b9cbe6;text-decoration:none;font-size:.93rem}
+.footer a:hover{color:#fff;text-decoration:underline}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding:18px 0;font-size:.85rem;color:#8fa8cc}
+.footer-bottom .container{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center}
 
 /* ---------- Flutuantes ---------- */
-.whatsapp-float{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--wa1),var(--wa2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;box-shadow:0 6px 22px rgba(37,211,102,.45);z-index:1001}
-.notification-badge{position:absolute;top:-4px;right:-4px;background:#ef4444;color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
-.cookie-notice{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 20px rgba(0,0,0,.12);z-index:1002;padding:16px}
-.cookie-content{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:12px;text-align:center}
-.cookie-text strong{color:var(--blue)}
-.cookie-text p{color:var(--muted);font-size:.9rem}
-.cookie-text a{color:var(--blue)}
-.cookie-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.btn-accept{background:#10b981;color:#fff;padding:11px 22px;border:none;border-radius:8px;font-weight:700;cursor:pointer;min-height:44px}
-.btn-options{background:transparent;color:var(--muted);padding:11px 18px;border:1px solid #d1d5db;border-radius:8px;font-weight:600;cursor:pointer;min-height:44px}
+.whatsapp-float{position:fixed;right:18px;bottom:18px;min-width:58px;height:58px;padding:0 16px;border-radius:999px;background:linear-gradient(135deg,#22c55e,#128c7e);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:24px;cursor:pointer;box-shadow:0 10px 26px rgba(18,140,126,.4);z-index:1001;transition:transform .18s}
+.whatsapp-float:hover{transform:translateY(-2px) scale(1.03)}
+.whatsapp-float .wa-label{display:none}
+.notification-badge{position:absolute;top:-4px;right:-2px;background:#dc2626;color:#fff;border-radius:50%;width:21px;height:21px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;border:2px solid #fff}
 
 /* ============================================================
    TABLET  >= 768px
@@ -158,26 +209,25 @@ section{scroll-margin-top:110px}
   .container{padding:0 24px}
   .header-top .container{justify-content:space-between;text-align:left}
   .header-info{justify-content:flex-start}
-  .payment-methods{display:flex}
   .header-actions{display:flex}
-  .header-actions .btn{min-height:44px;padding:10px 16px;font-size:13px}
-  .logo h1{font-size:24px}
-  .hero-content{padding-top:64px}
-  .hero h1{font-size:2.7rem}
-  .hero-content>p{font-size:1.15rem}
+  .header-actions .btn-outline{display:none}
+  .hero-content{padding-top:68px}
   .search-form{padding:32px}
   .form-row{grid-template-columns:1fr 1fr}
   .form-row .form-group:last-child{grid-column:1 / -1}
-  .benefits-grid{grid-template-columns:repeat(3,1fr);gap:28px;padding:32px 0}
-  .stats,.catalog,.popular-models{padding:72px 0}
-  .cta-section{padding:72px 0}
-  .stats-header h2,.catalog-header h2,.popular-models h2,.cta-content h2{font-size:2.2rem}
-  .stats-grid{grid-template-columns:repeat(4,1fr);gap:20px}
+  .benefits-panel{grid-template-columns:repeat(3,1fr)}
+  .benefit-item+.benefit-item{border-top:none;border-left:1px solid var(--line)}
+  .stats,.catalog,.popular-models,.about,.contact{padding:76px 0}
+  .stats-header,.catalog-header,.section-header{margin-bottom:44px}
+  .stats-grid{grid-template-columns:repeat(4,1fr);gap:18px}
   .catalog-grid{grid-template-columns:1fr 1fr;gap:22px}
   .cta-buttons{flex-direction:row;max-width:none;justify-content:center}
   .cta-buttons .btn{width:auto;padding-left:28px;padding-right:28px}
   .models-grid{grid-template-columns:repeat(3,1fr);gap:16px}
-  .cookie-content{flex-direction:row;justify-content:space-between;text-align:left;align-items:center}
+  .about-grid{grid-template-columns:1fr 1fr;gap:44px}
+  .contact-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr 1.2fr}
+  .whatsapp-float .wa-label{display:inline;font-size:14px;font-weight:700}
 }
 
 /* ============================================================
@@ -186,40 +236,29 @@ section{scroll-margin-top:110px}
 @media (min-width:1024px){
   .mobile-menu-toggle{display:none}
   .main-nav{display:block}
-  .main-nav ul{flex-direction:row;justify-content:center;gap:40px;padding:0}
-  .main-nav a{min-height:auto;padding:14px 2px;border-bottom:none}
-  .header-actions .btn{font-size:14px;padding:12px 20px}
-  .hero-content{padding-top:80px}
-  .hero h1{font-size:3.4rem}
-  .search-form{padding:40px}
-  .search-form h3{font-size:1.5rem}
-  .form-row{grid-template-columns:1fr 1fr 2fr;gap:20px}
+  .main-nav ul{flex-direction:row;justify-content:center;gap:42px;padding:0}
+  .main-nav a{min-height:auto;padding:15px 2px;border-bottom:3px solid transparent;font-size:14.5px}
+  .main-nav a:hover{border-bottom-color:var(--navy)}
+  .header-actions .btn-outline{display:inline-flex}
+  .logo-text h1{font-size:22px}
+  .hero-content{padding-top:84px}
+  .search-form{padding:36px 40px}
+  .form-row{grid-template-columns:1fr 1fr 1.6fr;gap:16px}
   .form-row .form-group:last-child{grid-column:auto}
-  .benefits{margin-top:40px}
-  .benefits-grid{padding:40px 0;gap:40px}
-  .benefit-icon{width:80px;height:80px;font-size:26px}
-  .stats-grid{gap:32px;margin-bottom:40px}
-  .stat-number{font-size:2.8rem}
-  .catalog-grid{grid-template-columns:repeat(3,1fr);gap:28px}
+  .benefits{margin-top:40px;padding-bottom:56px}
+  .stats,.catalog,.popular-models,.about,.contact{padding:88px 0}
+  .catalog-grid{grid-template-columns:repeat(3,1fr);gap:26px}
   .models-grid{grid-template-columns:repeat(6,1fr)}
-  .whatsapp-float{width:62px;height:62px;right:26px;bottom:26px}
-}
-
-/* ============================================================
-   DESKTOP GRANDE >= 1280px (aproveita telas largas)
-   ============================================================ */
-@media (min-width:1280px){
-  .container{max-width:1240px}
-  .hero h1{font-size:3.8rem}
+  .stat-number{font-size:2.5rem}
 }
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
-}
-</style>
+}</style>
 </head>
 <body>
+<a class="skip-link" href="#inicio">Ir para o conteúdo</a>
 
 <header class="header">
   <div class="header-top">
@@ -227,23 +266,17 @@ section{scroll-margin-top:110px}
       <div class="header-info">
         <span><i class="fas fa-phone"></i> <a href="tel:+5511946358091">(11) 94635-8091</a></span>
         <span><i class="fas fa-envelope"></i> <a href="mailto:contato@autopecastore.com">contato@autopecastore.com</a></span>
-        <span><i class="fas fa-clock"></i> Seg a Sex, 8h–18h • Sáb, 8h–14h</span>
       </div>
+      <span class="header-schedule"><i class="fas fa-clock"></i> Seg a Sex, 8h–18h • Sáb, 8h–14h</span>
     </div>
   </div>
   <div class="header-main">
     <div class="container">
       <div class="header-content">
-        <div class="logo">
-          <h1>HYUNDAI <span>AUTOPEÇAS</span></h1>
-          <p>Peças Originais Hyundai</p>
-        </div>
-        <div class="payment-methods" aria-hidden="true">
-          <div class="payment-icon pix">Pix</div>
-          <div class="payment-icon card">Cartão</div>
-          <div class="payment-icon boleto">Boleto</div>
-          <div class="payment-icon conta">Conta</div>
-        </div>
+        <a class="logo" href="#inicio" aria-label="Hyundai Autopeças — Início">
+          <span class="logo-mark"><i class="fas fa-car"></i></span>
+          <span class="logo-text"><h1>HYUNDAI <span>AUTOPEÇAS</span></h1><p>Peças Originais Hyundai</p></span>
+        </a>
         <div class="header-actions">
           <button class="btn btn-outline" onclick="solicitarOrcamento()">Orçamento Grátis</button>
           <button class="btn btn-primary" onclick="abrirWhatsApp()"><i class="fab fa-whatsapp"></i> (11) 94635-8091</button>
@@ -264,6 +297,7 @@ section{scroll-margin-top:110px}
   </div>
 </header>
 
+<main>
 <section class="hero" id="inicio">
   <div class="hero-background"></div>
   <div class="container">
@@ -272,24 +306,22 @@ section{scroll-margin-top:110px}
       <p>Peças originais e compatíveis com garantia de qualidade. Atendemos todos os modelos da linha Hyundai.</p>
       <div class="search-form">
         <h3>Busque sua peça agora</h3>
+        <p class="form-sub">Selecione o modelo e o ano ou digite a peça — respondemos no WhatsApp.</p>
         <div class="form-row">
           <div class="form-group">
-            <select id="modelo" class="form-select" aria-label="Modelo">
+            <label for="modelo">Modelo</label>
+            <select id="modelo" class="form-select">
               <option value="">Selecione o modelo</option>
-              <option value="hb20">HB20</option>
-              <option value="hb20s">HB20S</option>
-              <option value="creta">Creta</option>
-              <option value="tucson">Tucson</option>
-              <option value="ix35">ix35</option>
-              <option value="santa-fe">Santa Fé</option>
-              <option value="azera">Azera</option>
-              <option value="sonata">Sonata</option>
-              <option value="elantra">Elantra</option>
-              <option value="outro-modelo">Outro Modelo</option>
+              <option value="hb20">HB20</option><option value="hb20s">HB20S</option>
+              <option value="creta">Creta</option><option value="tucson">Tucson</option>
+              <option value="ix35">ix35</option><option value="santa-fe">Santa Fé</option>
+              <option value="azera">Azera</option><option value="sonata">Sonata</option>
+              <option value="elantra">Elantra</option><option value="outro-modelo">Outro Modelo</option>
             </select>
           </div>
           <div class="form-group">
-            <select id="ano" class="form-select" aria-label="Ano">
+            <label for="ano">Ano</label>
+            <select id="ano" class="form-select">
               <option value="">Ano do veículo</option>
               <option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option>
               <option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option>
@@ -300,16 +332,16 @@ section{scroll-margin-top:110px}
             </select>
           </div>
           <div class="form-group">
-            <input type="text" id="peca" class="form-input" placeholder="Digite a peça que procura..." aria-label="Peça">
+            <label for="peca">Peça</label>
+            <input type="text" id="peca" class="form-input" placeholder="Ex.: para-choque dianteiro HB20">
           </div>
         </div>
         <button class="btn btn-whatsapp" onclick="consultarWhatsApp()"><i class="fab fa-whatsapp"></i> Consultar no WhatsApp</button>
+        <p class="form-note"><i class="fas fa-check-circle"></i> Resposta rápida • Sem compromisso • Peças com garantia</p>
       </div>
     </div>
-  </div>
-  <div class="benefits">
-    <div class="container">
-      <div class="benefits-grid">
+    <div class="benefits">
+      <div class="benefits-panel">
         <div class="benefit-item"><div class="benefit-icon"><i class="fas fa-shield-alt"></i></div><h4>Garantia de Qualidade</h4><p>Peças originais e compatíveis certificadas</p></div>
         <div class="benefit-item"><div class="benefit-icon"><i class="fas fa-truck"></i></div><h4>Entrega Rápida</h4><p>Estoque amplo para atender você sem demora</p></div>
         <div class="benefit-item"><div class="benefit-icon"><i class="fas fa-headset"></i></div><h4>Atendimento Especializado</h4><p>Equipe que entende de Hyundai</p></div>
@@ -321,14 +353,15 @@ section{scroll-margin-top:110px}
 <section class="stats">
   <div class="container">
     <div class="stats-header">
+      <span class="eyebrow">Nossa história em números</span>
       <h2>Sua fonte confiável para peças Hyundai</h2>
       <p>Números que comprovam nossa dedicação em fornecer o melhor atendimento e as melhores peças para seu veículo Hyundai.</p>
     </div>
     <div class="stats-grid">
-      <div class="stat-item"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-number">25K+</div><div class="stat-title">Clientes Atendidos</div><div class="stat-desc">Satisfeitos com nossos serviços</div></div>
-      <div class="stat-item"><div class="stat-icon"><i class="fas fa-box"></i></div><div class="stat-number">50K+</div><div class="stat-title">Peças em Estoque</div><div class="stat-desc">Sempre disponíveis para entrega</div></div>
-      <div class="stat-item"><div class="stat-icon"><i class="fas fa-star"></i></div><div class="stat-number">4.9</div><div class="stat-title">Avaliação Média</div><div class="stat-desc">Base em mais de 5 mil avaliações</div></div>
-      <div class="stat-item"><div class="stat-icon"><i class="fas fa-award"></i></div><div class="stat-number">15+</div><div class="stat-title">Anos de Experiência</div><div class="stat-desc">No mercado de autopeças Hyundai</div></div>
+      <div class="stat-item"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-number" data-target="25" data-suffix="K+">25K+</div><div class="stat-title">Clientes Atendidos</div><div class="stat-desc">Satisfeitos com nossos serviços</div></div>
+      <div class="stat-item"><div class="stat-icon"><i class="fas fa-box"></i></div><div class="stat-number" data-target="50" data-suffix="K+">50K+</div><div class="stat-title">Peças em Estoque</div><div class="stat-desc">Sempre disponíveis para entrega</div></div>
+      <div class="stat-item"><div class="stat-icon"><i class="fas fa-star"></i></div><div class="stat-number" data-target="4.9" data-decimals="1">4.9</div><div class="stat-title">Avaliação Média</div><div class="stat-desc">Base em mais de 5 mil avaliações</div></div>
+      <div class="stat-item"><div class="stat-icon"><i class="fas fa-award"></i></div><div class="stat-number" data-target="15" data-suffix="+">15+</div><div class="stat-title">Anos de Experiência</div><div class="stat-desc">No mercado de autopeças Hyundai</div></div>
     </div>
     <div class="quote">
       <blockquote>"Trabalhamos exclusivamente com peças originais e compatíveis certificadas, garantindo a qualidade e durabilidade que seu Hyundai merece."</blockquote>
@@ -340,6 +373,7 @@ section{scroll-margin-top:110px}
 <section class="catalog" id="catalogo">
   <div class="container">
     <div class="catalog-header">
+      <span class="eyebrow">Catálogo</span>
       <h2>Catálogo Completo de Peças</h2>
       <p>Tudo que seu Hyundai precisa em um só lugar. Peças originais e compatíveis para todos os modelos da linha.</p>
     </div>
@@ -357,11 +391,12 @@ section{scroll-margin-top:110px}
 <section class="cta-section">
   <div class="container">
     <div class="cta-content">
+      <span class="eyebrow">Não encontrou?</span>
       <h2>Não encontrou a peça que procura?</h2>
       <p>Nossa equipe especializada pode localizar qualquer peça para seu Hyundai. Entre em contato e receba um orçamento personalizado.</p>
       <div class="cta-buttons">
         <button class="btn btn-primary" onclick="solicitarOrcamento()">Solicitar Orçamento</button>
-        <button class="btn btn-secondary" onclick="falarEspecialista()">Falar com Especialista</button>
+        <button class="btn btn-secondary" onclick="falarEspecialista()"><i class="fab fa-whatsapp"></i> Falar com Especialista</button>
       </div>
     </div>
   </div>
@@ -369,55 +404,127 @@ section{scroll-margin-top:110px}
 
 <section class="popular-models">
   <div class="container">
-    <h2>Modelos Mais Procurados</h2>
+    <div class="section-header">
+      <span class="eyebrow">Modelos</span>
+      <h2>Modelos Mais Procurados</h2>
+      <p>Toque no modelo para consultar peças no WhatsApp.</p>
+    </div>
     <div class="models-grid">
-      <button class="model-btn hb20" onclick="selecionarModelo('hb20')">HB20</button>
-      <button class="model-btn hb20s" onclick="selecionarModelo('hb20s')">HB20S</button>
-      <button class="model-btn creta" onclick="selecionarModelo('creta')">Creta</button>
-      <button class="model-btn tucson" onclick="selecionarModelo('tucson')">Tucson</button>
-      <button class="model-btn ix35" onclick="selecionarModelo('ix35')">ix35</button>
-      <button class="model-btn elantra" onclick="selecionarModelo('elantra')">Elantra</button>
+      <button class="model-btn" onclick="selecionarModelo('hb20')">HB20</button>
+      <button class="model-btn" onclick="selecionarModelo('hb20s')">HB20S</button>
+      <button class="model-btn" onclick="selecionarModelo('creta')">Creta</button>
+      <button class="model-btn" onclick="selecionarModelo('tucson')">Tucson</button>
+      <button class="model-btn" onclick="selecionarModelo('ix35')">ix35</button>
+      <button class="model-btn" onclick="selecionarModelo('elantra')">Elantra</button>
     </div>
+    <p class="models-note">Também atendemos Santa Fé, Azera, Sonata e outros modelos — consulte-nos.</p>
   </div>
 </section>
 
-<section class="stats" id="sobre">
+<section class="about" id="sobre">
   <div class="container">
-    <div class="stats-header">
-      <h2>Sobre a Hyundai Autopeças</h2>
-      <p>Especialistas em peças para Hyundai. Atendemos HB20, HB20S, Creta, Tucson, ix35, Elantra, Santa Fé, Azera, Sonata e outros modelos, com peças originais e compatíveis de qualidade.</p>
-    </div>
-  </div>
-</section>
-
-<section class="cta-section" id="contato">
-  <div class="container">
-    <div class="cta-content">
-      <h2>Fale conosco</h2>
-      <p>Telefone / WhatsApp: (11) 94635-8091<br>E-mail: contato@autopecastore.com<br>Horário: Segunda a sexta, 8h às 18h • Sábado, 8h às 14h</p>
-      <div class="cta-buttons">
-        <button class="btn btn-primary" onclick="abrirWhatsApp()">Chamar no WhatsApp</button>
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="eyebrow">Sobre nós</span>
+        <h2>Especialistas em peças para Hyundai</h2>
+        <p>A <strong>Hyundai Autopeças</strong> trabalha exclusivamente com peças originais e compatíveis certificadas para a linha Hyundai — <strong>HB20, HB20S, Creta, Tucson, ix35, Elantra, Santa Fé, Azera, Sonata</strong> e outros modelos.</p>
+        <p>Com mais de 15 anos de experiência e milhares de clientes atendidos, nosso compromisso é simples: a peça certa, com garantia, pelo melhor custo-benefício — e um atendimento que realmente entende do seu carro.</p>
+        <button class="btn btn-primary" onclick="solicitarOrcamento()">Solicitar um orçamento</button>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-card"><i class="fas fa-badge-check"></i><h4>Peças Certificadas</h4><p>Originais e compatíveis de qualidade comprovada, com garantia.</p></div>
+        <div class="highlight-card"><i class="fas fa-warehouse"></i><h4>Estoque Amplo</h4><p>Mais de 50 mil peças para atender você sem demora.</p></div>
+        <div class="highlight-card"><i class="fas fa-comments"></i><h4>Atendimento Ágil</h4><p>Orçamento rápido pelo WhatsApp, sem compromisso.</p></div>
+        <div class="highlight-card"><i class="fas fa-hand-holding-dollar"></i><h4>Melhor Custo-Benefício</h4><p>Preço justo em Pix, cartão, boleto e conta.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="cookie-notice" id="cookieNotice" style="display:none;">
-  <div class="cookie-content">
-    <div class="cookie-text"><strong>🍪 Cookies</strong> <p>Usamos cookies para melhorar sua experiência. Ao continuar, você concorda com nossa política. <a href="#" onclick="saibaMais(); return false;">Saiba mais</a></p></div>
-    <div class="cookie-actions">
-      <button class="btn-options" onclick="opcoesCookies()">Opções</button>
-      <button class="btn-accept" onclick="aceitarCookies()">Aceitar</button>
+<section class="contact" id="contato">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Contato</span>
+      <h2>Fale conosco</h2>
+      <p>Escolha o canal que preferir — respondemos em horário comercial.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+        <h3>WhatsApp</h3>
+        <p><a href="https://wa.me/5511946358091" target="_blank" rel="noopener">(11) 94635-8091</a><br>Resposta rápida para orçamentos</p>
+        <button class="btn btn-whatsapp" onclick="abrirWhatsApp()"><i class="fab fa-whatsapp"></i> Chamar agora</button>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+        <h3>E-mail</h3>
+        <p><a href="mailto:contato@autopecastore.com">contato@autopecastore.com</a><br>Para dúvidas e solicitações</p>
+        <a class="btn btn-outline" href="mailto:contato@autopecastore.com">Enviar e-mail</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+        <h3>Horário de atendimento</h3>
+        <p>Segunda a sexta: 8h às 18h<br>Sábado: 8h às 14h</p>
+        <button class="btn btn-primary" onclick="solicitarOrcamento()">Solicitar orçamento</button>
+      </div>
     </div>
   </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#inicio">
+          <span class="logo-mark"><i class="fas fa-car"></i></span>
+          <span class="logo-text"><h1>HYUNDAI <span>AUTOPEÇAS</span></h1><p>Peças Originais Hyundai</p></span>
+        </a>
+        <p>Peças originais e compatíveis para seu Hyundai, com garantia de qualidade e atendimento especializado.</p>
+        <div class="payment-methods" aria-label="Formas de pagamento">
+          <span class="payment-icon">Pix</span><span class="payment-icon">Cartão</span><span class="payment-icon">Boleto</span><span class="payment-icon">Conta</span>
+        </div>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Categorias</h4>
+        <ul>
+          <li><a href="#catalogo" onclick="consultarCategoria('carroceria'); return false;">Carroceria</a></li>
+          <li><a href="#catalogo" onclick="consultarCategoria('motor'); return false;">Motor</a></li>
+          <li><a href="#catalogo" onclick="consultarCategoria('freios'); return false;">Freios</a></li>
+          <li><a href="#catalogo" onclick="consultarCategoria('eletrica'); return false;">Elétrica</a></li>
+          <li><a href="#catalogo" onclick="consultarCategoria('suspensao'); return false;">Suspensão</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="tel:+5511946358091"><i class="fas fa-phone"></i> (11) 94635-8091</a></li>
+          <li><a href="mailto:contato@autopecastore.com"><i class="fas fa-envelope"></i> contato@autopecastore.com</a></li>
+          <li><i class="fas fa-clock"></i> Seg a Sex, 8h–18h • Sáb, 8h–14h</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Hyundai Autopeças. Todos os direitos reservados.</span>
+      <span>Peças originais e compatíveis para Hyundai</span>
+    </div>
+  </div>
+</footer>
+
+<div class="whatsapp-float" onclick="abrirWhatsApp()" role="button" aria-label="Falar no WhatsApp" tabindex="0">
+  <i class="fab fa-whatsapp"></i><span class="wa-label">WhatsApp</span><span class="notification-badge">1</span>
 </div>
 
-<div class="whatsapp-float" onclick="abrirWhatsApp()" role="button" aria-label="WhatsApp">
-  <i class="fab fa-whatsapp"></i><span class="notification-badge">1</span>
-</div>
-
-<script>
-/* ===== JS embutido (script.js) ===== */
+<script>/* ===== JS embutido (script.js) ===== */
 // Configurações globais
 const CONFIG = {
     whatsappNumber: '5511946358091',
@@ -498,8 +605,9 @@ const MobileMenu = {
         
         if (toggle && nav) {
             toggle.addEventListener('click', () => {
-                toggle.classList.toggle('active');
-                nav.classList.toggle('active');
+                const aberto = nav.classList.toggle('active');
+                toggle.classList.toggle('active', aberto);
+                toggle.setAttribute('aria-expanded', aberto ? 'true' : 'false');
             });
 
             // Fechar menu ao clicar em um link
@@ -531,17 +639,18 @@ const Animations = {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     const counter = entry.target;
-                    const target = parseInt(counter.textContent.replace(/[^\d]/g, ''));
-                    const suffix = counter.textContent.replace(/[\d]/g, '');
+                    const target = parseFloat(counter.dataset.target || counter.textContent.replace(/[^\d.]/g, ''));
+                    const suffix = counter.dataset.suffix || counter.textContent.replace(/[\d.]/g, '');
+                    const decimals = parseInt(counter.dataset.decimals || '0');
                     let current = 0;
                     const increment = target / 100;
                     const timer = setInterval(() => {
                         current += increment;
                         if (current >= target) {
-                            counter.textContent = target + suffix;
+                            counter.textContent = target.toFixed(decimals) + suffix;
                             clearInterval(timer);
                         } else {
-                            counter.textContent = Math.floor(current) + suffix;
+                            counter.textContent = current.toFixed(decimals) + suffix;
                         }
                     }, 20);
                     observer.unobserve(counter);
@@ -710,45 +819,6 @@ const SearchForm = {
     }
 };
 
-// Gerenciamento de cookies
-const CookieManager = {
-    init: () => {
-        if (!CookieManager.hasConsent()) {
-            CookieManager.showNotice();
-        }
-    },
-
-    hasConsent: () => {
-        return localStorage.getItem('cookie_consent') === 'accepted';
-    },
-
-    showNotice: () => {
-        const notice = document.getElementById('cookieNotice');
-        if (notice) {
-            notice.style.display = 'block';
-        }
-    },
-
-    hideNotice: () => {
-        const notice = document.getElementById('cookieNotice');
-        if (notice) {
-            notice.style.display = 'none';
-        }
-    },
-
-    accept: () => {
-        localStorage.setItem('cookie_consent', 'accepted');
-        CookieManager.hideNotice();
-        
-        // Inicializar analytics ou outros scripts que dependem de cookies
-        CookieManager.initAnalytics();
-    },
-
-    initAnalytics: () => {
-        // Aqui você pode adicionar Google Analytics, Facebook Pixel, etc.
-        console.log('Analytics inicializado');
-    }
-};
 
 // Funcionalidades principais do site
 const SiteFeatures = {
@@ -965,24 +1035,12 @@ function abrirWhatsApp() {
     Utils.openWhatsApp(CONFIG.whatsappMessage);
 }
 
-function aceitarCookies() {
-    CookieManager.accept();
-}
-
-function opcoesCookies() {
-    alert('Funcionalidade de opções de cookies em desenvolvimento. Por enquanto, você pode aceitar ou recusar todos os cookies.');
-}
-
-function saibaMais() {
-    alert('Usamos cookies para melhorar sua experiência de navegação, personalizar conteúdo e analisar nosso tráfego. Ao continuar navegando, você concorda com nossa política de cookies.');
-}
 
 // Inicialização quando o DOM estiver carregado
 document.addEventListener('DOMContentLoaded', () => {
     // Inicializar todos os módulos
     MobileMenu.init();
     SearchForm.init();
-    CookieManager.init();
     SiteFeatures.init();
     Performance.init();
     
@@ -1060,10 +1118,11 @@ window.HyundaiSite = {
     MobileMenu,
     Animations,
     SearchForm,
-    CookieManager,
     SiteFeatures,
     Performance
 };
-</script>
+
+// Ano atual no rodapé
+(function(){var y=document.getElementById('year'); if(y) y.textContent = new Date().getFullYear();})();</script>
 </body>
 </html>

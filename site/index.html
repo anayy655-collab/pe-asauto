@@ -220,6 +220,83 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
 .cta-micro i{color:var(--green)}
 .btn-pulse{animation:ctaPulse 2.4s ease-in-out infinite}
 @keyframes ctaPulse{0%,100%{box-shadow:0 10px 24px rgba(18,140,126,.28)}50%{box-shadow:0 10px 24px rgba(18,140,126,.28),0 0 0 7px rgba(34,197,94,.18)}}
+
+/* ============================================================
+   V4 — Cara de loja de autopeças Hyundai
+   ============================================================ */
+.hero-v4{background:linear-gradient(115deg,var(--navy-dark) 0%,var(--navy) 58%,var(--navy-2) 100%)}
+.hero-v4::before{content:'';position:absolute;inset:auto -10% -55% 30%;height:420px;background:radial-gradient(closest-side,rgba(0,169,224,.28),transparent);pointer-events:none}
+.hero-v4-grid{display:grid;grid-template-columns:1fr;gap:1.6rem;padding-top:clamp(2.2rem,1.8rem + 2vw,3.6rem)}
+.hero-v4 .hero-content{text-align:left;max-width:none;margin:0;padding:0}
+.hero-v4 h1{font-size:clamp(2.05rem,1.6rem + 2.6vw,3.3rem)}
+.hero-v4 .hero-content>p{margin-inline:0;max-width:560px}
+.hero-car-card{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.22);box-shadow:var(--shadow-lg);background:#0b1e3a}
+.hero-car-card>img{width:100%;height:100%;min-height:230px;object-fit:cover;display:block}
+.hero-car-badge{position:absolute;top:14px;left:14px;background:#fff;color:var(--navy);font-weight:800;font-size:.8rem;padding:.5rem .85rem;border-radius:999px;display:inline-flex;gap:.45rem;align-items:center;box-shadow:var(--shadow)}
+.hero-car-badge i{color:var(--green)}
+.hero-car-part{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,255,255,.97);border-radius:14px;padding:.7rem .8rem;display:flex;align-items:center;gap:.8rem;box-shadow:var(--shadow)}
+.hero-car-part img{width:64px;height:52px;object-fit:contain;background:#fff;border-radius:8px;flex:0 0 64px}
+.hero-car-part strong{display:block;color:var(--navy);font-size:.92rem;line-height:1.3}
+.hero-car-part span{display:block;color:var(--muted);font-size:.8rem}
+.hero-car-part button{margin-left:auto;flex:0 0 auto;background:var(--green);color:#fff;border:none;border-radius:9px;font-weight:700;font-size:.82rem;padding:.6rem .8rem;cursor:pointer;font-family:inherit;min-height:44px}
+.hero-car-part button:hover{background:var(--green-dark)}
+/* Peças mais procuradas */
+.parts-grid{display:grid;grid-template-columns:1fr;gap:1.1rem}
+.part-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.part-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.part-photo{background:#fff;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;padding:1rem;border-bottom:1px solid var(--line);position:relative}
+.part-photo img{max-width:100%;max-height:100%;object-fit:contain}
+.part-tag{position:absolute;top:12px;left:12px;background:var(--navy);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:.35rem .65rem;border-radius:999px}
+.part-body{padding:1.1rem 1.15rem 1.2rem;display:flex;flex-direction:column;flex:1}
+.part-body h3{font-size:1.08rem;font-weight:800;margin-bottom:.35rem}
+.part-body p{color:var(--muted);font-size:var(--fs-small);line-height:1.55;margin-bottom:.9rem}
+.part-body .btn{margin-top:auto;width:100%}
+.part-cta-card{background:linear-gradient(150deg,var(--navy-dark),var(--navy-2));border:none;color:#fff;text-align:left}
+.part-cta-card .part-body h3{color:#fff}
+.part-cta-card .part-body p{color:#c7d6ee}
+.part-cta-card .part-photo{background:transparent;border-bottom:1px solid rgba(255,255,255,.15);color:var(--hyundai);font-size:3rem}
+/* Catálogo com foto */
+.cat-grid{display:grid;grid-template-columns:1fr;gap:1.1rem}
+.cat-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.cat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.cat-photo{aspect-ratio:16/8;background:#fff;display:flex;align-items:center;justify-content:center;padding:.9rem;border-bottom:1px solid var(--line)}
+.cat-photo img{max-width:100%;max-height:100%;object-fit:contain}
+.cat-photo.cover{padding:0}
+.cat-photo.cover img{width:100%;height:100%;object-fit:cover}
+.cat-body{padding:1.15rem;display:flex;flex-direction:column;flex:1}
+.cat-body h3{font-size:1.2rem;font-weight:800;margin-bottom:.35rem}
+.cat-body>p{color:var(--muted);font-size:var(--fs-small);margin-bottom:.8rem;line-height:1.55}
+.cat-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.05rem}
+.cat-chips span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:.32rem .7rem;font-size:.8rem;font-weight:600;color:#33415c}
+.cat-body .btn{margin-top:auto;width:100%}
+/* Genuína x compatível */
+.compare-grid{display:grid;grid-template-columns:1fr;gap:1.1rem;max-width:980px;margin:1.4rem auto 0}
+.compare-card{border-radius:var(--radius-lg);padding:var(--card-pad);border:1px solid var(--line)}
+.compare-card.genuine{background:var(--navy);color:#fff;border-color:var(--navy)}
+.compare-card.genuine h3{color:#fff}
+.compare-card.compat{background:#fff}
+.compare-card h3{font-size:1.15rem;font-weight:800;margin-bottom:.6rem}
+.compare-card ul{list-style:none;display:grid;gap:.45rem}
+.compare-card li{font-size:var(--fs-small);line-height:1.5}
+.compare-card.genuine li{color:#d3e1f5}
+.compare-card.compat li{color:var(--muted)}
+.compare-card li i{color:var(--hyundai);margin-right:.45rem}
+.compare-card.compat li i{color:var(--green)}
+.compare-card .btn{margin-top:1.1rem;width:100%}
+@media (min-width:768px){
+  .hero-v4-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:2.2rem}
+  .parts-grid{grid-template-columns:1fr 1fr}
+  .cat-grid{grid-template-columns:1fr 1fr}
+  .compare-grid{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1024px){
+  .parts-grid{grid-template-columns:repeat(3,1fr)}
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
+  .hero-car-card>img{min-height:380px}
+}
+
+.hero-v4 .form-row{grid-template-columns:1fr 1fr}
+.hero-v4 .form-row .form-group:last-child{grid-column:1 / -1}
 @media (prefers-reduced-motion:reduce){.btn-pulse{animation:none}}
 .btn-catalog{font-weight:700}
 .catalog-micro{color:var(--muted);font-size:var(--fs-xs);text-align:center;margin-top:.55rem}
@@ -390,7 +467,7 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
         <span><i class="fas fa-phone"></i> <a href="tel:+5511946358091">(11) 94635-8091</a></span>
         <span><i class="fas fa-envelope"></i> <a href="mailto:contato@autopecastore.com">contato@autopecastore.com</a></span>
       </div>
-      <span class="header-schedule top-trust"><i class="fas fa-shield-alt"></i> Peças genuínas e compatíveis com garantia</span>
+      <span class="header-schedule top-trust"><i class="fas fa-store"></i> Loja especializada Hyundai • Peça genuína com código original</span>
       <span class="header-schedule"><i class="fas fa-clock"></i> Seg a Sex, 8h–18h • Sáb, 8h–14h</span>
     </div>
   </div>
@@ -399,7 +476,7 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
       <div class="header-content">
         <a class="logo" href="#inicio" aria-label="Hyundai Autopeças — Início">
           <span class="logo-mark" aria-hidden="true">H</span>
-          <span class="logo-text"><h1>HYUNDAI <span>AUTOPEÇAS</span></h1><p>Peças Originais Hyundai</p></span>
+          <span class="logo-text"><h1>HYUNDAI <span>AUTOPEÇAS</span></h1><p>PEÇAS GENUÍNAS E COMPATÍVEIS</p></span>
         </a>
         <div class="header-actions">
           <button class="btn btn-outline" onclick="abrirModalOrcamento()">Orçamento Grátis</button>
@@ -412,6 +489,8 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
       <nav class="main-nav" aria-label="Principal">
         <ul>
           <li><a href="#inicio">Início</a></li>
+          <li><a href="#pecas">Peças Mais Procuradas</a></li>
+          <li><a href="#modelos">Comprar por Modelo</a></li>
           <li><a href="#catalogo">Catálogo</a></li>
           <li><a href="#sobre">Sobre</a></li>
           <li><a href="#contato">Contato</a></li>
@@ -422,47 +501,58 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
 </header>
 
 <main>
-<section class="hero" id="inicio">
+<section class="hero hero-v4" id="inicio">
   <div class="hero-background"></div>
   <div class="container">
-    <div class="hero-content">
-      <span class="hero-badge"><i class="fas fa-badge-check"></i> Especialista em peças Hyundai • Genuínas e compatíveis</span>
-      <h1>Peças genuínas para o seu <span class="highlight">Hyundai</span>, com orçamento em minutos</h1>
-      <p>HB20, HB20S, Creta, Tucson, ix35, Elantra e mais: confirme a peça pelo modelo, ano ou chassi e receba preço e estoque no WhatsApp.</p>
-      <div class="search-form">
-        <h3>Busque sua peça agora</h3>
-        <p class="form-sub">Selecione o modelo e o ano ou digite a peça — respondemos no WhatsApp.</p>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="modelo">Modelo</label>
-            <select id="modelo" class="form-select">
-              <option value="">Selecione o modelo</option>
-              <option value="hb20">HB20</option><option value="hb20s">HB20S</option>
-              <option value="creta">Creta</option><option value="tucson">Tucson</option>
-              <option value="ix35">ix35</option><option value="santa-fe">Santa Fé</option>
-              <option value="azera">Azera</option><option value="sonata">Sonata</option>
-              <option value="elantra">Elantra</option><option value="outro-modelo">Outro Modelo</option>
-            </select>
+    <div class="hero-v4-grid">
+      <div class="hero-content">
+        <span class="hero-badge"><i class="fas fa-badge-check"></i> AUTOPEÇAS HYUNDAI • GENUÍNAS E COMPATÍVEIS</span>
+        <h1>Peça certa para seu Hyundai, <span class="highlight">sem erro</span></h1>
+        <p>Farol, freio, filtro, amortecedor e muito mais para HB20, HB20S, Creta, Tucson, ix35 e Elantra. Envie o modelo, ano ou chassi e receba preço e estoque no WhatsApp.</p>
+        <div class="search-form">
+          <h3>Busque sua peça agora</h3>
+          <p class="form-sub">Selecione o modelo e o ano ou digite a peça — respondemos no WhatsApp.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="modelo">Modelo</label>
+              <select id="modelo" class="form-select">
+                <option value="">Selecione o modelo</option>
+                <option value="hb20">HB20</option><option value="hb20s">HB20S</option>
+                <option value="creta">Creta</option><option value="tucson">Tucson</option>
+                <option value="ix35">ix35</option><option value="santa-fe">Santa Fé</option>
+                <option value="azera">Azera</option><option value="sonata">Sonata</option>
+                <option value="elantra">Elantra</option><option value="outro-modelo">Outro Modelo</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ano">Ano</label>
+              <select id="ano" class="form-select">
+                <option value="">Ano do veículo</option>
+                <option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option>
+                <option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option>
+                <option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option>
+                <option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option>
+                <option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option>
+                <option value="outro-ano">Outro Ano</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="peca">Peça</label>
+              <input type="text" id="peca" class="form-input" placeholder="Ex.: farol HB20 2023">
+            </div>
           </div>
-          <div class="form-group">
-            <label for="ano">Ano</label>
-            <select id="ano" class="form-select">
-              <option value="">Ano do veículo</option>
-              <option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option>
-              <option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option>
-              <option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option>
-              <option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option>
-              <option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option>
-              <option value="outro-ano">Outro Ano</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="peca">Peça</label>
-            <input type="text" id="peca" class="form-input" placeholder="Ex.: para-choque dianteiro HB20">
-          </div>
+          <button class="btn btn-whatsapp btn-pulse" onclick="consultarWhatsApp()"><i class="fab fa-whatsapp"></i> Consultar preço no WhatsApp</button>
+          <p class="form-note"><i class="fas fa-bolt"></i> Resposta em minutos no horário comercial • Sem compromisso • Peças com garantia</p>
         </div>
-        <button class="btn btn-whatsapp btn-pulse" onclick="consultarWhatsApp()"><i class="fab fa-whatsapp"></i> Pedir orçamento no WhatsApp</button>
-        <p class="form-note"><i class="fas fa-bolt"></i> Resposta em minutos no horário comercial • Sem compromisso • Peças com garantia</p>
+      </div>
+      <div class="hero-car-card">
+        <img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/rZ9sW42uLVxfsuaWKUV8HL.jpg" alt="Hyundai Creta — SUV Hyundai" loading="eager">
+        <span class="hero-car-badge"><i class="fas fa-check-circle"></i> Peça genuína Hyundai</span>
+        <div class="hero-car-part">
+          <img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/uQaMHcr8nhkQjh88RzbPzD.jpg" alt="Farol Hyundai HB20">
+          <span><strong>Farol HB20 2023/2024</strong><span>Genuíno e compatível • consulte</span></span>
+          <button onclick="consultarPeca('Farol Hyundai HB20 2023/2024')">Preço</button>
+        </div>
       </div>
     </div>
     <div class="benefits">
@@ -495,20 +585,75 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
   </div>
 </section>
 
+
+<section class="stats" id="pecas" style="background:#fff">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Peças mais procuradas</span>
+      <h2>Peças em destaque para Hyundai</h2>
+      <p>Toque em “Consultar preço” e receba valor, estoque e prazo no WhatsApp — sem compromisso.</p>
+    </div>
+    <div class="parts-grid">
+      <article class="part-card">
+        <div class="part-photo"><span class="part-tag">Mais vendida</span><img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/uQaMHcr8nhkQjh88RzbPzD.jpg" alt="Farol Hyundai HB20" loading="lazy"></div>
+        <div class="part-body"><h3>Farol Hyundai HB20</h3><p>Para HB20 2023/2024 e outras gerações. Genuíno e compatível, lado esquerdo ou direito.</p><button class="btn btn-outline" onclick="consultarPeca('Farol Hyundai HB20')"><i class="fab fa-whatsapp"></i> Consultar preço</button></div>
+      </article>
+      <article class="part-card">
+        <div class="part-photo"><span class="part-tag">Freios</span><img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/WEoZbMCwonR2mhJGQjaVUo.jpg" alt="Kit disco e pastilha de freio" loading="lazy"></div>
+        <div class="part-body"><h3>Kit freio dianteiro</h3><p>Disco + pastilha para HB20, HB20S, Creta e outros. Consulte o kit ideal para o seu ano.</p><button class="btn btn-outline" onclick="consultarPeca('Kit freio dianteiro disco e pastilha')"><i class="fab fa-whatsapp"></i> Consultar preço</button></div>
+      </article>
+      <article class="part-card">
+        <div class="part-photo"><span class="part-tag">Revisão</span><img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/8cCxUuMRPNaHk4B76hJmod.png" alt="Filtro de óleo do motor" loading="lazy"></div>
+        <div class="part-body"><h3>Filtro de óleo do motor</h3><p>Troca rápida e barata na revisão. Informe modelo e ano e confirmamos o filtro certo.</p><button class="btn btn-outline" onclick="consultarPeca('Filtro de óleo do motor')"><i class="fab fa-whatsapp"></i> Consultar preço</button></div>
+      </article>
+      <article class="part-card">
+        <div class="part-photo"><span class="part-tag">Suspensão</span><img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/NwNUHtghFbmfsRhMpky23D.webp" alt="Amortecedor dianteiro" loading="lazy"></div>
+        <div class="part-body"><h3>Amortecedor dianteiro</h3><p>Conforto e segurança para HB20, Creta, Tucson e ix35. Consulte par ou unidade.</p><button class="btn btn-outline" onclick="consultarPeca('Amortecedor dianteiro')"><i class="fab fa-whatsapp"></i> Consultar preço</button></div>
+      </article>
+      <article class="part-card">
+        <div class="part-photo"><span class="part-tag">Elétrica</span><img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/VwFP8W9Kxa99bnHtwu5Gn4.jpg" alt="Bateria automotiva 12V" loading="lazy"></div>
+        <div class="part-body"><h3>Bateria automotiva</h3><p>12V para linha Hyundai, com amperagem correta para o seu modelo. Consulte a ideal.</p><button class="btn btn-outline" onclick="consultarPeca('Bateria automotiva')"><i class="fab fa-whatsapp"></i> Consultar preço</button></div>
+      </article>
+      <article class="part-card part-cta-card">
+        <div class="part-photo"><i class="fas fa-search"></i></div>
+        <div class="part-body"><h3>Não achou a sua peça?</h3><p>Envie modelo, ano ou chassi. Localizamos qualquer peça Hyundai para você, genuína ou compatível.</p><button class="btn btn-whatsapp" onclick="abrirModalOrcamento()"><i class="fab fa-whatsapp"></i> Pedir orçamento grátis</button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="catalog" id="catalogo">
   <div class="container">
     <div class="catalog-header">
-      <span class="eyebrow">Catálogo</span>
+      <span class="eyebrow">Catálogo por categoria</span>
       <h2>Catálogo Completo de Peças</h2>
-      <p>Tudo que seu Hyundai precisa em um só lugar. Peças originais e compatíveis para todos os modelos da linha.</p>
+      <p>Tudo que seu Hyundai precisa em um só lugar. Peças genuínas e compatíveis para todos os modelos da linha.</p>
     </div>
-    <div class="catalog-grid">
-      <div class="catalog-item carroceria"><div class="catalog-icon"><i class="fas fa-car"></i></div><h3>Carroceria</h3><p>Para-choques, retrovisores, lanternas, faróis e acabamentos</p><ul><li>Para-choques</li><li>Retrovisores</li><li>Lanternas</li><li>Faróis</li><li>Acabamentos</li></ul><button class="btn btn-catalog" onclick="consultarCategoria('carroceria')"><i class="fab fa-whatsapp"></i> Consultar preço e estoque</button><p class="catalog-micro"><i class="fas fa-check-circle"></i> Resposta rápida • Sem compromisso</p></div>
-      <div class="catalog-item motor"><div class="catalog-icon"><i class="fas fa-cog"></i></div><h3>Motor</h3><p>Filtros, correias, velas, óleo e componentes internos</p><ul><li>Filtros</li><li>Correias</li><li>Velas</li><li>Óleo</li><li>Pistões</li></ul><button class="btn btn-catalog" onclick="consultarCategoria('motor')"><i class="fab fa-whatsapp"></i> Consultar preço e estoque</button><p class="catalog-micro"><i class="fas fa-check-circle"></i> Resposta rápida • Sem compromisso</p></div>
-      <div class="catalog-item freios"><div class="catalog-icon"><i class="fas fa-circle"></i></div><h3>Freios</h3><p>Pastilhas, discos, tambores e sistema de freio completo</p><ul><li>Pastilhas</li><li>Discos</li><li>Tambores</li><li>Fluido</li><li>Mangueiras</li></ul><button class="btn btn-catalog" onclick="consultarCategoria('freios')"><i class="fab fa-whatsapp"></i> Consultar preço e estoque</button><p class="catalog-micro"><i class="fas fa-check-circle"></i> Resposta rápida • Sem compromisso</p></div>
-      <div class="catalog-item eletrica"><div class="catalog-icon"><i class="fas fa-bolt"></i></div><h3>Elétrica</h3><p>Bateria, alternador, motor de partida e componentes elétricos</p><ul><li>Bateria</li><li>Alternador</li><li>Motor Partida</li><li>Fusíveis</li><li>Chicotes</li></ul><button class="btn btn-catalog" onclick="consultarCategoria('eletrica')"><i class="fab fa-whatsapp"></i> Consultar preço e estoque</button><p class="catalog-micro"><i class="fas fa-check-circle"></i> Resposta rápida • Sem compromisso</p></div>
-      <div class="catalog-item ar-condicionado"><div class="catalog-icon"><i class="fas fa-snowflake"></i></div><h3>Ar Condicionado</h3><p>Compressor, condensador, filtros e sistema de climatização</p><ul><li>Compressor</li><li>Condensador</li><li>Filtro Cabine</li><li>Gás R134a</li><li>Sensores</li></ul><button class="btn btn-catalog" onclick="consultarCategoria('ar-condicionado')"><i class="fab fa-whatsapp"></i> Consultar preço e estoque</button><p class="catalog-micro"><i class="fas fa-check-circle"></i> Resposta rápida • Sem compromisso</p></div>
-      <div class="catalog-item suspensao"><div class="catalog-icon"><i class="fas fa-arrows-alt-v"></i></div><h3>Suspensão</h3><p>Amortecedores, molas, buchas e componentes da suspensão</p><ul><li>Amortecedores</li><li>Molas</li><li>Buchas</li><li>Pivôs</li><li>Batentes</li></ul><button class="btn btn-catalog" onclick="consultarCategoria('suspensao')"><i class="fab fa-whatsapp"></i> Consultar preço e estoque</button><p class="catalog-micro"><i class="fas fa-check-circle"></i> Resposta rápida • Sem compromisso</p></div>
+    <div class="cat-grid">
+      <article class="cat-card">
+        <div class="cat-photo"><img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/PNlFtFz6HbKh.jpg" alt="Faróis Hyundai HB20" loading="lazy"></div>
+        <div class="cat-body"><h3>Carroceria</h3><p>Para-choques, retrovisores, lanternas, faróis e acabamentos</p><div class="cat-chips"><span>Para-choques</span><span>Retrovisores</span><span>Lanternas</span><span>Faróis</span><span>Acabamentos</span></div><button class="btn btn-catalog" onclick="consultarCategoria('carroceria')"><i class="fab fa-whatsapp"></i> Consultar preço e estoque</button><p class="catalog-micro"><i class="fas fa-check-circle"></i> Resposta rápida • Sem compromisso</p></div>
+      </article>
+      <article class="cat-card">
+        <div class="cat-photo"><img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/8cCxUuMRPNaHk4B76hJmod.png" alt="Filtros para motor Hyundai" loading="lazy"></div>
+        <div class="cat-body"><h3>Motor</h3><p>Filtros, correias, velas, óleo e componentes internos</p><div class="cat-chips"><span>Filtros</span><span>Correias</span><span>Velas</span><span>Óleo</span><span>Pistões</span></div><button class="btn btn-catalog" onclick="consultarCategoria('motor')"><i class="fab fa-whatsapp"></i> Consultar preço e estoque</button><p class="catalog-micro"><i class="fas fa-check-circle"></i> Resposta rápida • Sem compromisso</p></div>
+      </article>
+      <article class="cat-card">
+        <div class="cat-photo"><img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/WEoZbMCwonR2mhJGQjaVUo.jpg" alt="Freios: disco e pastilha" loading="lazy"></div>
+        <div class="cat-body"><h3>Freios</h3><p>Pastilhas, discos, tambores e sistema de freio completo</p><div class="cat-chips"><span>Pastilhas</span><span>Discos</span><span>Tambores</span><span>Fluido</span><span>Mangueiras</span></div><button class="btn btn-catalog" onclick="consultarCategoria('freios')"><i class="fab fa-whatsapp"></i> Consultar preço e estoque</button><p class="catalog-micro"><i class="fas fa-check-circle"></i> Resposta rápida • Sem compromisso</p></div>
+      </article>
+      <article class="cat-card">
+        <div class="cat-photo"><img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/VwFP8W9Kxa99bnHtwu5Gn4.jpg" alt="Bateria e elétrica Hyundai" loading="lazy"></div>
+        <div class="cat-body"><h3>Elétrica</h3><p>Bateria, alternador, motor de partida e componentes elétricos</p><div class="cat-chips"><span>Bateria</span><span>Alternador</span><span>Motor Partida</span><span>Fusíveis</span><span>Chicotes</span></div><button class="btn btn-catalog" onclick="consultarCategoria('eletrica')"><i class="fab fa-whatsapp"></i> Consultar preço e estoque</button><p class="catalog-micro"><i class="fas fa-check-circle"></i> Resposta rápida • Sem compromisso</p></div>
+      </article>
+      <article class="cat-card">
+        <div class="cat-photo cover"><img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/y6xFyE3Ts5sc9g4bW3FRqY.jpg" alt="Peças de ar-condicionado automotivo" loading="lazy"></div>
+        <div class="cat-body"><h3>Ar Condicionado</h3><p>Compressor, condensador, filtros e sistema de climatização</p><div class="cat-chips"><span>Compressor</span><span>Condensador</span><span>Filtro Cabine</span><span>Gás R134a</span><span>Sensores</span></div><button class="btn btn-catalog" onclick="consultarCategoria('ar-condicionado')"><i class="fab fa-whatsapp"></i> Consultar preço e estoque</button><p class="catalog-micro"><i class="fas fa-check-circle"></i> Resposta rápida • Sem compromisso</p></div>
+      </article>
+      <article class="cat-card">
+        <div class="cat-photo"><img src="https://files.manuscdn.com/search-media/310519664042695721/2QrK9jhxt9WxIvcVLr5CKA/NwNUHtghFbmfsRhMpky23D.webp" alt="Amortecedor de suspensão" loading="lazy"></div>
+        <div class="cat-body"><h3>Suspensão</h3><p>Amortecedores, molas, buchas e componentes da suspensão</p><div class="cat-chips"><span>Amortecedores</span><span>Molas</span><span>Buchas</span><span>Pivôs</span><span>Batentes</span></div><button class="btn btn-catalog" onclick="consultarCategoria('suspensao')"><i class="fab fa-whatsapp"></i> Consultar preço e estoque</button><p class="catalog-micro"><i class="fas fa-check-circle"></i> Resposta rápida • Sem compromisso</p></div>
+      </article>
     </div>
   </div>
 </section>
@@ -528,7 +673,7 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
   </div>
 </section>
 
-<section class="popular-models">
+<section class="popular-models" id="modelos">
   <div class="container">
     <div class="section-header">
       <span class="eyebrow">Modelos</span>
@@ -641,6 +786,26 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.18;color:var(--navy)}
           <span><i class="fas fa-check"></i> Troca facilitada</span>
         </div>
         <button class="btn btn-whatsapp" style="margin-top:1.1rem" onclick="abrirModalOrcamento()"><i class="fab fa-whatsapp"></i> Confirmar minha peça pelo chassi</button>
+      </div>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-card genuine">
+        <h3>Peça Genuína Hyundai</h3>
+        <ul>
+          <li><i class="fas fa-check"></i> Código original da montadora</li>
+          <li><i class="fas fa-check"></i> Encaixe perfeito, sem adaptação</li>
+          <li><i class="fas fa-check"></i> Ideal para manter garantia e valor de revenda</li>
+        </ul>
+        <button class="btn btn-whatsapp" onclick="consultarPeca('Peça genuína Hyundai (confirmar pelo chassi)')"><i class="fab fa-whatsapp"></i> Consultar genuína</button>
+      </div>
+      <div class="compare-card compat">
+        <h3>Peça Compatível Certificada</h3>
+        <ul>
+          <li><i class="fas fa-check"></i> Qualidade comprovada, menor custo</li>
+          <li><i class="fas fa-check"></i> Mesmo desempenho para o dia a dia</li>
+          <li><i class="fas fa-check"></i> Garantia e troca facilitada</li>
+        </ul>
+        <button class="btn btn-outline" onclick="consultarPeca('Peça compatível certificada (melhor custo-benefício)')"><i class="fab fa-whatsapp"></i> Consultar compatível</button>
       </div>
     </div>
   </div>
@@ -1354,6 +1519,11 @@ function selecionarModelo(modelo) {
     }
     // Abre o modal já com o modelo preenchido — menos fricção, mais orçamentos
     abrirModalOrcamento({ modelo: modelos[modelo] || modelo });
+}
+
+function consultarPeca(peca) {
+    const d = CTA.heroData();
+    abrirModalOrcamento({ modelo: d.modelo, ano: d.ano, peca: peca });
 }
 
 function abrirWhatsApp() {

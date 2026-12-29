@@ -1852,21 +1852,38 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
     aplicarStatusLoja();
     setInterval(aplicarStatusLoja, 60000);
-    // Flutuante visível na primeira tela (hero). Some quando o formulário do hero
-    // sai da tela — a partir daí os CTAs dos cards e o sticky mobile assumem.
+    // O botão flutuante aparece na primeira tela e some quando o card
+    // “Pedir orçamento grátis” entrar no campo de visão, evitando CTAs duplicados.
     const alvoHero = document.querySelector('.hero-v4 .search-form') || document.querySelector('.hero-v4');
+    const blocoOrcamento = document.querySelector('.part-cta-card');
     const flutuante = document.querySelector('.whatsapp-float');
     const stickyBar = document.querySelector('.sticky-cta');
-    if (alvoHero && 'IntersectionObserver' in window) {
-        const obs = new IntersectionObserver((entries) => {
-            const formVisivel = entries[0].isIntersecting;
-            // Na 1ª tela: flutuante aparece (inclusive no mobile, sobre o hero).
-            // Após a rolagem: flutuante some; no mobile, a barra fixa assume.
-            flutuante?.classList.toggle('is-hidden', !formVisivel);
-            stickyBar?.classList.toggle('is-hidden', formVisivel);
-            flutuante?.classList.toggle('show-hero', formVisivel);
-        }, { threshold: 0.08 });
-        obs.observe(alvoHero);
+    let heroVisivel = false;
+    let orcamentoVisivel = false;
+    const atualizarCTAsFixos = () => {
+        const mobile = window.matchMedia('(max-width: 767px)').matches;
+        // Mobile: o botão redondo fica só na primeira tela; depois o sticky assume.
+        // No card de orçamento, ambos somem para deixar o CTA do próprio card em foco.
+        const esconderFlutuante = orcamentoVisivel || (mobile && !heroVisivel);
+        flutuante?.classList.toggle('is-hidden', esconderFlutuante);
+        flutuante?.classList.toggle('show-hero', heroVisivel && !orcamentoVisivel);
+        stickyBar?.classList.toggle('is-hidden', heroVisivel || orcamentoVisivel);
+    };
+    if ('IntersectionObserver' in window) {
+        if (alvoHero) {
+            const heroObserver = new IntersectionObserver((entries) => {
+                heroVisivel = entries[0].isIntersecting;
+                atualizarCTAsFixos();
+            }, { threshold: 0.08 });
+            heroObserver.observe(alvoHero);
+        }
+        if (blocoOrcamento) {
+            const orcamentoObserver = new IntersectionObserver((entries) => {
+                orcamentoVisivel = entries[0].isIntersecting;
+                atualizarCTAsFixos();
+            }, { threshold: 0.12 });
+            orcamentoObserver.observe(blocoOrcamento);
+        }
     }
     // Inicializar todos os módulos
     MobileMenu.init();

@@ -975,41 +975,47 @@ section{padding-block:var(--space-section)}
   }
 }
 
-/* Hero enxuto: CTA secundário e navegação direta até a busca */
-.hero-v4 .hero-proofs {
-  margin-bottom: .65rem;
-}
-
+/* CTA secundário do hero para contato direto pelo WhatsApp */
 .hero-search-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: .55rem;
-  min-height: 44px;
-  margin: 0 0 1rem;
-  padding: .55rem .9rem;
-  border: 1px solid rgba(255,255,255,.42);
-  border-radius: 9px;
-  background: rgba(255,255,255,.045);
-  color: #f4f8ff;
-  font-size: .88rem;
-  font-weight: 600;
+  min-height: 46px;
+  margin: 0 0 1.25rem;
+  padding: .62rem 1rem;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 10px;
+  background: #087a50;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  font-size: .9rem;
+  font-weight: 700;
   line-height: 1.2;
   font-family: inherit;
   cursor: pointer;
-  transition: background .18s, border-color .18s;
+  transition: transform .18s, background .18s, box-shadow .18s;
 }
 
-.hero-search-link:hover,
+.hero-search-link:hover {
+  background: #076747;
+  transform: translateY(-1px);
+  box-shadow: 0 7px 18px rgba(0,0,0,.22);
+}
+
 .hero-search-link:focus-visible {
-  border-color: rgba(255,255,255,.72);
-  background: rgba(255,255,255,.11);
-  color: #fff;
+  outline: 3px solid rgba(134,239,172,.9);
+  outline-offset: 3px;
+}
+
+.hero-search-link:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
 }
 
 .hero-search-link i {
-  color: #4ade80;
-  font-size: .94rem;
+  color: #fff;
+  font-size: 1rem;
 }
 
 #busca-peca {
@@ -1026,13 +1032,8 @@ section{padding-block:var(--space-section)}
 }
 
 @media (max-width: 767px) {
-  .hero-v4 .hero-proofs {
-    gap: .38rem .65rem;
-    margin-bottom: .6rem;
-  }
-
   .hero-search-link {
-    margin-bottom: .85rem;
+    margin-bottom: 1.1rem;
   }
 }
 

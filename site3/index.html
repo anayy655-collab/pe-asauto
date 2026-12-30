@@ -833,22 +833,6 @@ section{padding-block:var(--space-section)}
   text-align: left;
 }
 
-.search-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: .45rem;
-  margin-bottom: .5rem;
-  color: #0878a8;
-  font-size: .72rem;
-  font-weight: 800;
-  letter-spacing: .09em;
-  line-height: 1.3;
-}
-
-.search-kicker i {
-  font-size: .78rem;
-}
-
 .hero-v4 .search-form h3 {
   margin: 0 0 .4rem;
   color: var(--navy);
@@ -990,6 +974,78 @@ section{padding-block:var(--space-section)}
     text-align: left;
   }
 }
+
+/* Hero enxuto: CTA secundário e navegação direta até a busca */
+.hero-v4 .hero-proofs {
+  margin-bottom: .65rem;
+}
+
+.hero-search-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 44px;
+  margin: 0 0 1rem;
+  padding: .55rem .9rem;
+  border: 1px solid rgba(255,255,255,.42);
+  border-radius: 9px;
+  background: rgba(255,255,255,.045);
+  color: #f4f8ff;
+  font-size: .88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .18s, border-color .18s;
+}
+
+.hero-search-link:hover,
+.hero-search-link:focus-visible {
+  border-color: rgba(255,255,255,.72);
+  background: rgba(255,255,255,.11);
+  color: #fff;
+}
+
+.hero-search-link i {
+  color: #4ade80;
+  font-size: .94rem;
+}
+
+#busca-peca {
+  scroll-margin-top: 100px;
+}
+
+.search-head {
+  margin-bottom: .95rem;
+}
+
+.search-intro {
+  max-width: 52ch;
+  font-size: .88rem;
+}
+
+@media (max-width: 767px) {
+  .hero-v4 .hero-proofs {
+    gap: .38rem .65rem;
+    margin-bottom: .6rem;
+  }
+
+  .hero-search-link {
+    margin-bottom: .85rem;
+  }
+}
+
+
+/* Menos repetição e textura mais discreta no hero */
+.trust-strip {
+  display: none !important;
+}
+
+.hero-background {
+  opacity: .18;
+}
+
 </style>
 </head>
 <body>
@@ -1069,16 +1125,13 @@ section{padding-block:var(--space-section)}
         <span class="hero-badge"><i class="fas fa-store"></i> LOJA AUTORIZADA • HYUNDAI</span>
         <h1>Autopeças <span class="highlight">Hyundai</span>: peças originais com garantia</h1>
         <p>Estoque completo de peças originais Hyundai com garantia e nota fiscal de fábrica, entre em contato e solicite seu orçamento.</p>
-        <ul class="hero-proofs" aria-label="Compromissos da loja">
-          <li><i class="fas fa-barcode"></i> Peça certa pelo chassi</li>
-          <li><i class="fas fa-shield-alt"></i> Garantia em todas as peças</li>
-          <li><i class="fas fa-truck"></i> Envio rápido para todo o Brasil</li>
-        </ul>
-        <div class="search-form" aria-labelledby="search-title">
+        <button type="button" class="hero-search-link" onclick="abrirWhatsApp()" aria-label="Solicitar orçamento pelo WhatsApp">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> Pedir orçamento pelo WhatsApp
+        </button>
+        <div class="search-form" id="busca-peca" aria-labelledby="search-title">
   <div class="search-head">
-    <span class="search-kicker"><i class="fas fa-magnifying-glass" aria-hidden="true"></i> ORÇAMENTO DIRETO</span>
     <h3 id="search-title">Busque sua peça agora</h3>
-    <p class="search-intro">Informe o modelo, o ano e a peça. Confirmamos a aplicação pelo chassi antes do orçamento.</p>
+    <p class="search-intro">Informe modelo, ano e peça. Confirmamos a aplicação pelo chassi.</p>
   </div>
 
   <div class="form-row">
